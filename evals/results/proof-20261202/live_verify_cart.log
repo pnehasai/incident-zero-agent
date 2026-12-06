@@ -1,0 +1,8 @@
+22:56:35 docker stop cart
+22:59:58 baseline while down: {('cart', 'container_last_seen_age_s'): 206.012, ('cart', 'error_rate'): None}
+22:59:58 phase 1: no fix applied, service stays stopped
+23:02:29 phase 1 verdict: NOT_RECOVERED | cart.container_last_seen_age_s: persisting (baseline 206.012, after [326.855, 357.343], target <= 150.0); cart.error_rate: unmeasurable (baseline None, after [None, None], target <= 0.05) [request rate below 0.05/s: cannot judge]
+23:02:29 docker start cart
+23:02:31 phase 2: service started again (the restart)
+23:05:02 phase 2 verdict: VERIFIED_RECOVERY | cart.container_last_seen_age_s: recovered (baseline 206.012, after [9.656, 10.162], target <= 150.0); cart.error_rate: recovered (baseline None, after [0.0, 0.0], target <= 0.05)
+23:05:02 PASS -> evals/results/proof-20261202/live_verify_cart.json

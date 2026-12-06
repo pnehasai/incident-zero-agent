@@ -1,0 +1,114 @@
+OpenSearch: http://localhost:53684 (was unset; update .env to skip this lookup)
+
+===== N1: none    (no fault: expects no alert)
+  [22:34:18] over threshold: nothing
+  [22:34:35] over threshold: nothing
+  [22:34:51] over threshold: nothing
+  [22:35:08] over threshold: nothing
+  shop quiet after 51 s
+  [22:35:09] over threshold: nothing
+  [22:35:25] over threshold: nothing
+  [22:35:42] over threshold: nothing
+  [22:35:59] over threshold: nothing
+  [22:36:15] over threshold: nothing
+  [22:36:31] over threshold: nothing
+  [22:36:48] over threshold: nothing
+  [22:37:04] over threshold: nothing
+  [22:37:21] over threshold: nothing
+  [22:37:38] over threshold: nothing
+  [22:37:55] over threshold: nothing
+  [22:38:11] over threshold: nothing
+  [22:38:28] over threshold: nothing
+  [22:38:44] over threshold: nothing
+  [22:39:01] over threshold: nothing
+  [22:39:18] over threshold: nothing
+  [22:39:35] over threshold: nothing
+  [22:39:52] over threshold: nothing
+  [22:40:09] over threshold: nothing
+  [22:40:25] over threshold: nothing
+  [22:40:42] over threshold: nothing
+  [22:40:58] over threshold: nothing
+  [22:41:14] over threshold: nothing
+  [22:41:30] over threshold: nothing
+  [22:41:47] over threshold: nothing
+  [22:42:03] over threshold: nothing
+  [22:42:20] over threshold: nothing
+  [22:42:36] over threshold: nothing
+  [22:42:52] over threshold: nothing
+  [22:43:09] over threshold: nothing
+  [22:43:25] over threshold: nothing
+  [22:43:43] over threshold: nothing
+  [22:44:00] over threshold: nothing
+  [22:44:16] over threshold: nothing
+  [22:44:32] over threshold: nothing
+  [22:44:49] over threshold: nothing
+  [22:45:04] over threshold: nothing
+  no alert
+
+N1: PASS {'detection': True, 'diagnosis': True, 'fix': True} said=None confidence=None proposals=[]
+
+===== N2: none    (no fault, at the end of the run)
+  [22:45:23] over threshold: nothing
+  [22:45:39] over threshold: nothing
+  [22:45:55] over threshold: nothing
+  [22:46:11] over threshold: nothing
+  shop quiet after 50 s
+  [22:46:14] over threshold: nothing
+  [22:46:29] over threshold: nothing
+  [22:46:46] over threshold: nothing
+  [22:47:02] over threshold: nothing
+  [22:47:29] over threshold: nothing
+  [22:47:46] over threshold: nothing
+  [22:48:02] over threshold: nothing
+  [22:48:19] over threshold: nothing
+  [22:48:35] over threshold: nothing
+  [22:48:51] over threshold: nothing
+  [22:49:08] over threshold: nothing
+  [22:49:24] over threshold: nothing
+  [22:49:41] over threshold: nothing
+  [22:49:57] over threshold: nothing
+  [22:50:13] over threshold: nothing
+  [22:50:29] over threshold: nothing
+  [22:50:46] over threshold: nothing
+  [22:51:01] over threshold: nothing
+  [22:51:18] over threshold: nothing
+  [22:51:34] over threshold: nothing
+  [22:51:51] over threshold: nothing
+  [22:52:07] over threshold: nothing
+  [22:52:23] over threshold: nothing
+  [22:52:39] over threshold: nothing
+  [22:52:55] over threshold: nothing
+  [22:53:13] over threshold: nothing
+  [22:53:29] over threshold: nothing
+  [22:53:46] over threshold: nothing
+  [22:54:03] over threshold: nothing
+  [22:54:20] over threshold: nothing
+  [22:54:36] over threshold: nothing
+  [22:54:53] over threshold: nothing
+  [22:55:09] over threshold: nothing
+  [22:55:26] over threshold: nothing
+  [22:55:43] over threshold: nothing
+  [22:55:59] over threshold: nothing
+  no alert
+
+N2: PASS {'detection': True, 'diagnosis': True, 'fix': True} said=None confidence=None proposals=[]
+
+# Live suite 20261202b
+
+| Case | Fault | Expected | Said (confidence) | Detect s | Investigate s | Detected | Diagnosis | Fix | Pass |
+|---|---|---|---|---|---|---|---|---|---|
+| N1 | none | no alert | - (-) | - | 0 | yes | yes | yes | PASS |
+| N2 | none | no alert | - (-) | - | 0 | yes | yes | yes | PASS |
+
+Passed 2 / 2.
+Faults detected 0 / 0.
+Correct service named 0 / 0; correct fix decision 0 / 0.
+No-fault runs without a false alarm 2 / 2.
+
+## Confidence vs correctness (faults that were investigated)
+
+| Confidence | Runs | Correct service | Share correct |
+|---|---|---|---|
+
+Confident (high) and wrong: none.
+

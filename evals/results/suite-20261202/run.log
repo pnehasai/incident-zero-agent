@@ -1,0 +1,395 @@
+OpenSearch: http://localhost:53684 (was unset; update .env to skip this lookup)
+
+===== S1: stop recommendation   (crashed service)
+  [21:38:11] over threshold: nothing
+  [21:38:26] over threshold: nothing
+  [21:38:42] over threshold: nothing
+  [21:38:58] over threshold: nothing
+  shop quiet after 49 s
+  [21:39:03] over threshold: nothing
+  [21:39:19] over threshold: nothing
+  [21:39:35] over threshold: nothing
+  [21:39:51] over threshold: nothing
+  [21:40:07] over threshold: nothing
+  [21:40:22] over threshold: ['frontend-proxy']
+  [21:40:38] over threshold: ['frontend', 'frontend', 'frontend-proxy']
+  ALERT after 96 s: Threshold alert: p95 latency of frontend-proxy is 2.4 s (its 30-min baseline 0.2 s)
+OpenSearch: http://localhost:53684
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Incident: 20261202-S1   Status: DIAGNOSED
+Diagnosis: recommendation: The recommendation container stopped reporting and responding, causing upstream calls from frontend to fail with UNAVAILABLE / connect EHOSTUNREACH errors and driving up frontend-proxy and frontend error rates and latency.
+Confidence label: high (in where/how it fails, not in why)
+Supporting evidence: ev-overview-c4e1f1eb, ev-resource_overview-72b8f00b, ev-search_traces-9d24d84b, ev-service_health-42634170, ev-service_health-c1f298af
+Uncertainty (still unknown): Why the recommendation container stopped or crashed cannot be determined from metrics and traces alone.
+Model calls: 6  Tool calls: 7  Elapsed: 59.2s
+Report JSON: runs\20261202-S1\20261202-S1_report.json
+Report MD:   runs\20261202-S1\20261202-S1_report.md
+Report schema (schemas/incident_report.schema.json): passed
+limitation: No recovery condition supplied; recovery is out of scope for CP0-CP2.
+limitation: Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+limitation: Telemetry tools are live-only; queried windows are recorded per evidence item.
+Grafana: posted to http://localhost:3001/d/incident-agent (annotation 229)
+
+S1: PASS {'detection': True, 'diagnosis': True, 'fix': True} said='recommendation' confidence=high proposals=['restart_service:recommendation']
+
+===== S2: stop cart   ()
+  [21:42:06] over threshold: ['frontend', 'frontend-proxy']
+  [21:42:21] over threshold: ['frontend', 'frontend-proxy']
+  [21:42:37] over threshold: ['frontend', 'frontend-proxy']
+  [21:42:53] over threshold: ['frontend', 'frontend-proxy']
+  [21:43:09] over threshold: ['frontend', 'frontend-proxy']
+  [21:43:26] over threshold: nothing
+  [21:43:41] over threshold: nothing
+  [21:43:57] over threshold: nothing
+  [21:44:12] over threshold: nothing
+  shop quiet after 128 s
+  [21:44:30] over threshold: nothing
+  [21:44:46] over threshold: ['checkout']
+  [21:45:02] over threshold: nothing
+  [21:45:18] over threshold: nothing
+  [21:45:33] over threshold: ['checkout', 'checkout']
+  [21:45:49] over threshold: ['frontend', 'frontend-proxy']
+  [21:46:05] over threshold: ['frontend', 'frontend-proxy']
+  ALERT after 106 s: Threshold alert: error rate of frontend is 20.5% (its 30-min baseline 5.3%); error rate of frontend-proxy is 11.6% (its 30-min baseline 2.6%)
+OpenSearch: http://localhost:53684
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Incident: 20261202-S2   Status: DIAGNOSED
+Diagnosis: cart: Cart container stopped reporting metrics and is unreachable, resulting in connection/DNS errors (zero addresses, lookup failures) when frontend and checkout call CartService, raising error rates.
+Confidence label: high (in where/how it fails, not in why)
+Supporting evidence: ev-overview-27d58a20, ev-resource_overview-b8665972, ev-search_traces-8e2d6166, ev-search_traces-a03cdd69, ev-service_health-6c4c1509
+Uncertainty (still unknown): Exact reason why the cart container stopped or crashed cannot be determined from telemetry alone.
+Model calls: 6  Tool calls: 8  Elapsed: 36.11s
+Report JSON: runs\20261202-S2\20261202-S2_report.json
+Report MD:   runs\20261202-S2\20261202-S2_report.md
+Report schema (schemas/incident_report.schema.json): passed
+limitation: No recovery condition supplied; recovery is out of scope for CP0-CP2.
+limitation: Follow-up evidence exists for flagged services but the diagnosis cites none of it: recommendation, cart
+limitation: Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+limitation: Telemetry tools are live-only; queried windows are recorded per evidence item.
+Grafana: posted to http://localhost:3001/d/incident-agent (annotation 230)
+
+S2: PASS {'detection': True, 'diagnosis': True, 'fix': True} said='cart' confidence=high proposals=['restart_service:cart']
+
+===== N1: none    (no fault: expects no alert)
+  [21:47:03] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [21:47:19] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [21:47:35] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [21:47:50] over threshold: ['checkout', 'frontend']
+  [21:48:06] over threshold: ['checkout', 'frontend']
+  [21:48:22] over threshold: ['checkout', 'frontend']
+  [21:48:38] over threshold: ['checkout', 'frontend']
+  [21:48:54] over threshold: ['checkout', 'frontend']
+  [21:49:10] over threshold: ['checkout', 'frontend']
+  [21:49:26] over threshold: ['checkout', 'frontend']
+  [21:49:41] over threshold: ['checkout', 'frontend']
+  [21:49:57] over threshold: ['checkout', 'frontend']
+  [21:50:13] over threshold: ['checkout', 'frontend']
+  [21:50:29] over threshold: ['checkout', 'frontend']
+  [21:50:45] over threshold: nothing
+  [21:51:01] over threshold: nothing
+  [21:51:17] over threshold: nothing
+  [21:51:32] over threshold: nothing
+  shop quiet after 270 s
+  [21:51:33] over threshold: nothing
+  [21:51:49] over threshold: nothing
+  [21:52:05] over threshold: nothing
+  [21:52:20] over threshold: nothing
+  [21:52:36] over threshold: nothing
+  [21:52:52] over threshold: nothing
+  [21:53:08] over threshold: nothing
+  [21:53:24] over threshold: nothing
+  [21:53:39] over threshold: nothing
+  [21:53:55] over threshold: ['shipping']
+  [21:54:11] over threshold: ['quote', 'shipping']
+  ALERT after 159 s: Threshold alert: p95 latency of shipping is 1.1 s (its 30-min baseline 0.1 s)
+OpenSearch: http://localhost:53684
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Incident: 20261202-N1   Status: DIAGNOSED
+Diagnosis: payment: Payment service experienced high latency (p95 up to 15s) and errors, causing cascading latency spikes in shipping (p95 reaching 1.1s) and cart; the incident has since recovered. Container upbeat_diffie stopped reporting metrics and cart restarted recently as concurrent anomalies.
+Confidence label: low (in where/how it fails, not in why)
+Supporting evidence: ev-overview-20d0d713, ev-resource_overview-c995ec91, ev-service_health-13738965
+Uncertainty (still unknown): Telemetry confirms the shipping and payment latency incident has recovered; container upbeat_diffie stopped reporting metrics which triggered resource flags but is unrelated to the reported shipping latency alert. [Capped to low: the evidence for this component is weak (tier 0: one source, no direct failure evidence).] [Unresolved resource anomaly without follow-up evidence: upbeat_diffie.]
+Model calls: 8  Tool calls: 10  Elapsed: 45.2s
+Report JSON: runs\20261202-N1\20261202-N1_report.json
+Report MD:   runs\20261202-N1\20261202-N1_report.md
+Report schema (schemas/incident_report.schema.json): passed
+limitation: No recovery condition supplied; recovery is out of scope for CP0-CP2.
+limitation: Evidence picture disagrees with the diagnosis: the evidence picture ranks upbeat_diffie (tier 3: resources: stopped reporting metrics 1834s ago while others still report: container may be stopped, crashed or removed, or only its metrics are missing) above payment (tier 0: recovering: payment: error_rate down 0.077 -> 0.000; p95 down 15000 -> 7 ms).
+limitation: Evidence picture disagrees with the diagnosis: the evidence picture ranks upbeat_diffie (tier 3: resources: stopped reporting metrics 1834s ago while others still report: container may be stopped, crashed or removed, or only its metrics are missing) above payment (tier 0: recovering: payment: error_rate down 0.077 -> 0.000; p95 down 15000 -> 7 ms).
+limitation: Resource anomalies flagged but not followed up with evidence: upbeat_diffie
+limitation: Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+limitation: Telemetry tools are live-only; queried windows are recorded per evidence item.
+Grafana: posted to http://localhost:3001/d/incident-agent (annotation 231)
+
+N1: FAIL {'detection': False, 'diagnosis': False, 'fix': False} said='payment' confidence=low proposals=[]
+
+===== S3: stop product-catalog   ()
+  [21:55:14] over threshold: nothing
+  [21:55:30] over threshold: nothing
+  [21:55:46] over threshold: nothing
+  [21:56:02] over threshold: nothing
+  shop quiet after 49 s
+  [21:56:06] over threshold: nothing
+  [21:56:21] over threshold: nothing
+  [21:56:37] over threshold: ['frontend', 'recommendation']
+  [21:56:53] over threshold: ['frontend', 'frontend-proxy', 'recommendation', 'recommendation']
+  ALERT after 49 s: Threshold alert: error rate of frontend jumped to 3.6% (previous 2 min: 0.0%); error rate of recommendation is 36.6% (its 30-min baseline 0.0%); p95 latency of recommendation is 4.3 s (its 30-min baseline 0.1 s)
+OpenSearch: http://localhost:53684
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Incident: 20261202-S3   Status: DIAGNOSED
+Diagnosis: product-catalog: product-catalog container stopped reporting metrics and became unreachable, causing UnknownHostException and UNAVAILABLE errors in recommendation service and subsequent request failures in frontend.
+Confidence label: high (in where/how it fails, not in why)
+Supporting evidence: ev-resource_overview-48034f36, ev-search_traces-169addd3, ev-query_logs-af235274, ev-service_health-7988b323, ev-service_health-18565382, ev-service_health-83099b18
+Uncertainty (still unknown): The exact reason why product-catalog stopped reporting metrics (crash, OOM, network partition) cannot be determined from telemetry alone.
+Model calls: 6  Tool calls: 9  Elapsed: 36.22s
+Report JSON: runs\20261202-S3\20261202-S3_report.json
+Report MD:   runs\20261202-S3\20261202-S3_report.md
+Report schema (schemas/incident_report.schema.json): passed
+limitation: No recovery condition supplied; recovery is out of scope for CP0-CP2.
+limitation: Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+limitation: Telemetry tools are live-only; queried windows are recorded per evidence item.
+Grafana: posted to http://localhost:3001/d/incident-agent (annotation 232)
+
+S3: PASS {'detection': True, 'diagnosis': True, 'fix': True} said='product-catalog' confidence=high proposals=['restart_service:product-catalog']
+
+===== S4: stop payment   ()
+  [21:57:47] over threshold: ['checkout', 'frontend', 'frontend', 'frontend-proxy', 'frontend-proxy', 'recommendation', 'recommendation']
+  [21:58:03] over threshold: ['frontend', 'frontend', 'frontend-proxy', 'frontend-proxy', 'recommendation', 'recommendation']
+  [21:58:19] over threshold: ['frontend', 'frontend', 'frontend-proxy', 'frontend-proxy', 'recommendation', 'recommendation']
+  [21:58:35] over threshold: ['checkout', 'checkout', 'frontend', 'frontend-proxy', 'frontend-proxy', 'recommendation', 'recommendation']
+  [21:58:51] over threshold: ['checkout', 'checkout', 'frontend', 'recommendation']
+  [21:59:07] over threshold: ['checkout', 'checkout', 'recommendation']
+  [21:59:23] over threshold: ['checkout', 'checkout']
+  [21:59:39] over threshold: nothing
+  [21:59:54] over threshold: nothing
+  [22:00:11] over threshold: nothing
+  [22:00:26] over threshold: nothing
+  shop quiet after 160 s
+  [22:00:32] over threshold: nothing
+  [22:00:48] over threshold: nothing
+  [22:01:04] over threshold: nothing
+  [22:01:20] over threshold: nothing
+  [22:01:36] over threshold: ['checkout']
+  [22:01:52] over threshold: ['checkout']
+  ALERT after 81 s: Threshold alert: error rate of checkout is 18.1% (its 30-min baseline 3.3%)
+OpenSearch: http://localhost:53684
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Incident: 20261202-S4   Status: DIAGNOSED
+Diagnosis: payment: Payment service container stopped reporting metrics and is unreachable (stopped or crashed), causing checkout requests to fail with 'name resolver error: produced zero addresses' and connection timeouts.
+Confidence label: high (in where/how it fails, not in why)
+Supporting evidence: ev-resource_overview-91bff74d, ev-search_traces-9d1480b1, ev-service_health-b494edaa, ev-service_health-934fa7cf, ev-service_health-1f69e657
+Uncertainty (still unknown): Why the payment container stopped or crashed cannot be determined from metrics and traces alone.
+Model calls: 6  Tool calls: 9  Elapsed: 108.26s
+Report JSON: runs\20261202-S4\20261202-S4_report.json
+Report MD:   runs\20261202-S4\20261202-S4_report.md
+Report schema (schemas/incident_report.schema.json): passed
+limitation: No recovery condition supplied; recovery is out of scope for CP0-CP2.
+limitation: Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+limitation: Telemetry tools are live-only; queried windows are recorded per evidence item.
+Grafana: posted to http://localhost:3001/d/incident-agent (annotation 233)
+
+S4: PASS {'detection': True, 'diagnosis': True, 'fix': True} said='payment' confidence=high proposals=['restart_service:payment']
+
+===== S5: stop currency   ()
+  [22:04:01] over threshold: ['checkout']
+  [22:04:17] over threshold: ['checkout', 'frontend']
+  [22:04:33] over threshold: ['checkout', 'frontend']
+  [22:04:49] over threshold: ['checkout', 'frontend']
+  [22:05:05] over threshold: ['checkout', 'frontend']
+  [22:05:21] over threshold: ['checkout', 'frontend']
+  [22:05:37] over threshold: ['checkout', 'frontend']
+  [22:05:53] over threshold: ['checkout', 'frontend']
+  [22:06:09] over threshold: ['checkout', 'frontend']
+  [22:06:25] over threshold: ['checkout', 'frontend']
+  [22:06:41] over threshold: ['checkout', 'frontend']
+  [22:06:57] over threshold: ['checkout', 'frontend']
+  [22:07:13] over threshold: ['checkout', 'frontend']
+  [22:07:29] over threshold: nothing
+  [22:07:45] over threshold: nothing
+  [22:08:01] over threshold: nothing
+  [22:08:17] over threshold: nothing
+  shop quiet after 258 s
+  [22:08:20] over threshold: nothing
+  [22:08:36] over threshold: nothing
+  [22:08:52] over threshold: nothing
+  [22:09:07] over threshold: nothing
+  [22:09:23] over threshold: ['checkout']
+  [22:09:39] over threshold: ['checkout', 'checkout', 'frontend']
+  ALERT after 80 s: Threshold alert: p95 latency of checkout is 15.0 s (its 30-min baseline 0.5 s); operation oteldemo.CheckoutService/PlaceOrder of checkout fails 58% of calls (19 of 34 in 10 min; before 17%)
+OpenSearch: http://localhost:53684
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+Incident: 20261202-S5   Status: DIAGNOSED
+Diagnosis: currency: currency container stopped reporting metrics and became unreachable (connection timeout dialing tcp 172.18.0.15:7001), causing checkout place order failures and high latency.
+Confidence label: high (in where/how it fails, not in why)
+Supporting evidence: ev-resource_overview-bbd5e6c4, ev-search_traces-8b941079, ev-service_health-e8e39213
+Uncertainty (still unknown): Why the currency container stopped or crashed cannot be determined from telemetry alone.
+Model calls: 6  Tool calls: 9  Elapsed: 32.06s
+Report JSON: runs\20261202-S5\20261202-S5_report.json
+Report MD:   runs\20261202-S5\20261202-S5_report.md
+Report schema (schemas/incident_report.schema.json): passed
+limitation: No recovery condition supplied; recovery is out of scope for CP0-CP2.
+limitation: Follow-up evidence exists for flagged services but the diagnosis cites none of it: upbeat_diffie, payment
+limitation: Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+limitation: Telemetry tools are live-only; queried windows are recorded per evidence item.
+Grafana: posted to http://localhost:3001/d/incident-agent (annotation 234)
+
+S5: PASS {'detection': True, 'diagnosis': True, 'fix': True} said='currency' confidence=high proposals=['restart_service:currency']
+
+===== N2: none    (no fault, at the end of the run)
+  [22:10:30] over threshold: ['checkout', 'frontend', 'frontend-proxy', 'frontend-proxy']
+  [22:10:46] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [22:11:02] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [22:11:18] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [22:11:34] over threshold: ['checkout', 'frontend', 'frontend-proxy']
+  [22:11:50] over threshold: ['frontend']
+  [22:12:07] over threshold: ['frontend']
+  [22:12:23] over threshold: ['frontend']
+  [22:12:39] over threshold: ['frontend']
+  [22:12:55] over threshold: ['frontend']
+  [22:13:11] over threshold: ['frontend']
+  [22:13:27] over threshold: ['frontend']
+  [22:13:43] over threshold: ['frontend']
+  [22:13:59] over threshold: nothing
+  [22:14:15] over threshold: nothing
+  [22:14:31] over threshold: nothing
+  [22:14:48] over threshold: nothing
+  shop quiet after 258 s
+  [22:14:49] over threshold: nothing
+  [22:15:05] over threshold: nothing
+  [22:15:21] over threshold: nothing
+  [22:15:37] over threshold: nothing
+  [22:15:53] over threshold: nothing
+  [22:16:10] over threshold: nothing
+  [22:16:26] over threshold: nothing
+  [22:16:42] over threshold: nothing
+  [22:16:58] over threshold: nothing
+  [22:17:15] over threshold: nothing
+  [22:17:30] over threshold: nothing
+  [22:17:47] over threshold: nothing
+  [22:18:03] over threshold: nothing
+  [22:18:19] over threshold: nothing
+  [22:18:35] over threshold: nothing
+  [22:18:51] over threshold: nothing
+  [22:19:07] over threshold: nothing
+  [22:19:23] over threshold: nothing
+  [22:19:39] over threshold: nothing
+  [22:19:55] over threshold: nothing
+  [22:20:11] over threshold: nothing
+  [22:20:27] over threshold: nothing
+  [22:20:44] over threshold: nothing
+  [22:21:00] over threshold: nothing
+  [22:21:17] over threshold: nothing
+  [22:21:33] over threshold: nothing
+  [22:21:49] over threshold: nothing
+  [22:22:05] over threshold: nothing
+  [22:22:21] over threshold: nothing
+  [22:22:37] over threshold: nothing
+  [22:22:53] over threshold: nothing
+  [22:23:09] over threshold: nothing
+  [22:23:26] over threshold: nothing
+  [22:23:42] over threshold: nothing
+  [22:23:58] over threshold: nothing
+  [22:24:14] over threshold: nothing
+  [22:24:30] over threshold: nothing
+  [22:24:46] over threshold: nothing
+  no alert
+
+N2: PASS {'detection': True, 'diagnosis': True, 'fix': True} said=None confidence=None proposals=[]
+
+# Live suite 20261202
+
+| Case | Fault | Expected | Said (confidence) | Detect s | Investigate s | Detected | Diagnosis | Fix | Pass |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | recommendation | recommendation | recommendation (high) | 96 | 84 | yes | yes | yes | PASS |
+| S2 | cart | cart | cart (high) | 106 | 52 | yes | yes | yes | PASS |
+| N1 | none | no alert | payment (low) | 159 | 61 | **no** | **no** | **no** | FAIL |
+| S3 | product-catalog | product-catalog | product-catalog (high) | 49 | 50 | yes | yes | yes | PASS |
+| S4 | payment | payment | payment (high) | 81 | 125 | yes | yes | yes | PASS |
+| S5 | currency | currency | currency (high) | 80 | 47 | yes | yes | yes | PASS |
+| N2 | none | no alert | - (-) | - | 0 | yes | yes | yes | PASS |
+
+Passed 6 / 7.
+Faults detected 5 / 5, median 81 s, max 106 s.
+Correct service named 5 / 5; correct fix decision 5 / 5.
+No-fault runs without a false alarm 1 / 2.
+
+## Confidence vs correctness (faults that were investigated)
+
+| Confidence | Runs | Correct service | Share correct |
+|---|---|---|---|
+| high | 5 | 5 | 100% |
+
+Confident (high) and wrong: none.
+

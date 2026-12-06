@@ -1,0 +1,17 @@
+{
+  "service": "cart",
+  "started": "2026-12-02T22:56:35",
+  "phases": {
+    "left_stopped": {
+      "expected": "NOT_RECOVERED",
+      "got": "NOT_RECOVERED",
+      "details": "cart.container_last_seen_age_s: persisting (baseline 206.012, after [326.855, 357.343], target <= 150.0); cart.error_rate: unmeasurable (baseline None, after [None, None], target <= 0.05) [request rate below 0.05/s: cannot judge]"
+    },
+    "restarted": {
+      "expected": "VERIFIED_RECOVERY",
+      "got": "VERIFIED_RECOVERY",
+      "details": "cart.container_last_seen_age_s: recovered (baseline 206.012, after [9.656, 10.162], target <= 150.0); cart.error_rate: recovered (baseline None, after [0.0, 0.0], target <= 0.05)"
+    }
+  },
+  "passed": true
+}

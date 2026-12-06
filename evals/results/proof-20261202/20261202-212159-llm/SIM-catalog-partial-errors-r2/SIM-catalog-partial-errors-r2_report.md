@@ -1,0 +1,85 @@
+# Incident Response Report: SIM-catalog-partial-errors-r2
+
+**Status**: `DIAGNOSED`  
+**Remediation Outcome**: `not attempted`  
+**Affected Service**: `Unknown`  
+**Detection Time (UTC)**: `2026-12-02T16:02:36.615372+00:00`  
+**Observation Window**: `2026-12-02T15:59:36.615372+00:00` to `2026-12-02T16:02:36.615372+00:00`
+
+## 1. Symptom & Recovery Condition
+- **Symptom**: Threshold alert: error rate of checkout is 20.0% (its 30-min baseline 0.0%); error rate of frontend is 5.0% (its 30-min baseline 0.4%); error rate of product-catalog is 4.0% (its 30-min baseline 0.0%)
+- **Recovery Condition**: not provided - diagnosis only (CP0-CP2, no remediation)
+
+## 2. Investigation Timeline
+| Timestamp (UTC) | State | Description |
+| --- | --- | --- |
+| 2026-12-02T16:02:40.449292+00:00 | `RECEIVED` | Incident received from threshold-alert |
+| 2026-12-02T16:02:40.449315+00:00 | `INVESTIGATING` | Investigation started |
+| 2026-12-02T16:02:47.674228+00:00 | `INVESTIGATING` | Model requested 3 tool call(s):  |
+| 2026-12-02T16:02:47.715786+00:00 | `INVESTIGATING` | overview({'window_minutes': 3}) -> ok [ev-overview-b1edc60c] |
+| 2026-12-02T16:02:47.746110+00:00 | `INVESTIGATING` | resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-78dfda22] |
+| 2026-12-02T16:02:47.757312+00:00 | `INVESTIGATING` | log_overview({'window_minutes': 3}) -> ok [ev-log_overview-7dfecc2d] |
+| 2026-12-02T16:02:50.051256+00:00 | `INVESTIGATING` | Model requested 5 tool call(s):  |
+| 2026-12-02T16:02:50.082495+00:00 | `INVESTIGATING` | search_traces({'service': 'checkout', 'window_minutes': 3, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-5de36a38] |
+| 2026-12-02T16:02:50.120183+00:00 | `INVESTIGATING` | search_traces({'service': 'frontend', 'window_minutes': 3, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-d6c31791] |
+| 2026-12-02T16:02:50.158963+00:00 | `INVESTIGATING` | search_traces({'service': 'product-catalog', 'window_minutes': 3, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-f1345e74] |
+| 2026-12-02T16:02:50.170564+00:00 | `INVESTIGATING` | query_logs({'service': 'checkout', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 10}) -> empty [ev-query_logs-de60e95f] |
+| 2026-12-02T16:02:50.184685+00:00 | `INVESTIGATING` | query_logs({'service': 'product-catalog', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 10}) -> empty [ev-query_logs-070a9f38] |
+| 2026-12-02T16:02:54.145220+00:00 | `INVESTIGATING` | Model requested 1 tool call(s):  |
+| 2026-12-02T16:02:54.153982+00:00 | `INVESTIGATING` | query_logs({'service': 'frontend', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 10}) -> ok [ev-query_logs-445a0885] |
+| 2026-12-02T16:03:09.818024+00:00 | `INVESTIGATING` | Model requested 1 tool call(s):  |
+| 2026-12-02T16:03:09.857141+00:00 | `INVESTIGATING` | service_health({'service': 'product-catalog', 'window_minutes': 3}) -> ok [ev-service_health-a4e3b966] |
+| 2026-12-02T16:03:15.834184+00:00 | `DIAGNOSED` | Diagnosis validated: product-catalog (confidence high) |
+| 2026-12-02T16:03:15.834275+00:00 | `DIAGNOSED` | Finished: diagnosed; 5 model calls, 10 tool calls, 35.4s |
+
+## 3. Evidence Collection
+| ID | Source | Service | Status | Tool / Query | Observed / Capture |
+| --- | --- | --- | --- | --- | --- |
+| `ev-overview-b1edc60c` | `prometheus` | `-` | `ok` | `overview: {"request_rate": "sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))", "error_rate": "(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\"STATUS_CODE_ERROR\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))", "p95_ms": "histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))", "request_rate_before": "sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))", "error_rate_before": "(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\"STATUS_CODE_ERROR\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))", "p95_ms_before": "histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))", "request_rate_baseline": "sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))", "error_rate_baseline": "(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\"STATUS_CODE_ERROR\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))", "p95_ms_baseline": "histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))", "operation_request_rate": "sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m]))", "operation_error_rate": "(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m]))", "operation_p95_ms": "histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\"}[3m])))", "operation_request_rate_before": "sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m))", "operation_error_rate_before": "(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m))", "operation_p95_ms_before": "histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m)))", "operation_request_rate_baseline": "sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m))", "operation_error_rate_baseline": "(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m))", "operation_p95_ms_baseline": "histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m)))"}` | changed_since_previous_window: ["checkout: error_rate up 0.000 -> 0.200", "frontend: error_rate up 0.004 -> 0.050", "product-catalog: error_rate up 0.000 -> ... (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-overview-b1edc60c.json`) |
+| `ev-resource_overview-78dfda22` | `prometheus` | `-` | `ok` | `resource_overview: cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])` | {"fleet": {"cpu_median_pct": 6.0, "uptime_median_s": 3600.0, "containers": 22}, "flagged": [], "flagged_total": 0, "restart_clusters": [], "telemetry_silence... (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-resource_overview-78dfda22.json`) |
+| `ev-log_overview-7dfecc2d` | `opensearch` | `-` | `ok` | `` log_overview: {"now": "source=otel-logs-* \| where `@timestamp` >= '2026-12-02 15:59:47' and `severity.number` >= 13 \| stats count() as n by `resource.service.name`, `severity.text`, body \| sort - n \| head 200", "history": "source=otel-logs-* \| where `@timestamp` >= '2026-12-02 15:29:47' and `severity.number` >= 13 \| stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body \| sort - n \| head 200"} `` | {"logging_now": [{"service": "frontend", "severity": "ERROR", "message": "[message text withheld by policy]", "count_now": 15, "count_last_33m": 90, "first_s... (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-log_overview-7dfecc2d.json`) |
+| `ev-search_traces-5de36a38` | `jaeger` | `checkout` | `ok` | `search_traces: GET /jaeger/ui/api/v3/traces {"query.service_name": "checkout", "query.num_traces": 10, "query.start_time_min": "2026-12-02T15:59:50Z", "query.start_time_max": "2026-12-02T16:02:50Z", "query.attributes": "{\"error\": \"true\"}"} + GET /jaeger/ui/api/v3/traces {"query.service_name": "checkout", "query.num_traces": 20, "query.start_time_min": "2026-12-02T15:59:50Z", "query.start_time_max": "2026-12-02T16:02:50Z"}` | error_origin_counts: {"product-catalog": 3} (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-search_traces-5de36a38.json`) |
+| `ev-search_traces-d6c31791` | `jaeger` | `frontend` | `ok` | `search_traces: GET /jaeger/ui/api/v3/traces {"query.service_name": "frontend", "query.num_traces": 10, "query.start_time_min": "2026-12-02T15:59:50Z", "query.start_time_max": "2026-12-02T16:02:50Z", "query.attributes": "{\"error\": \"true\"}"} + GET /jaeger/ui/api/v3/traces {"query.service_name": "frontend", "query.num_traces": 20, "query.start_time_min": "2026-12-02T15:59:50Z", "query.start_time_max": "2026-12-02T16:02:50Z"}` | error_origin_counts: {"product-catalog": 9} (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-search_traces-d6c31791.json`) |
+| `ev-search_traces-f1345e74` | `jaeger` | `product-catalog` | `ok` | `search_traces: GET /jaeger/ui/api/v3/traces {"query.service_name": "product-catalog", "query.num_traces": 10, "query.start_time_min": "2026-12-02T15:59:50Z", "query.start_time_max": "2026-12-02T16:02:50Z", "query.attributes": "{\"error\": \"true\"}"} + GET /jaeger/ui/api/v3/traces {"query.service_name": "product-catalog", "query.num_traces": 20, "query.start_time_min": "2026-12-02T15:59:50Z", "query.start_time_max": "2026-12-02T16:02:50Z"}` | error_origin_counts: {"product-catalog": 9} (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-search_traces-f1345e74.json`) |
+| `ev-query_logs-de60e95f` | `opensearch` | `checkout` | `empty` | `` query_logs: source=otel-logs-* \| where resource.service.name = 'checkout' and `@timestamp` >= '2026-12-02 15:59:50' and `severity.number` >= 13 \| sort - `@timestamp` \| head 20 \| fields `@timestamp`, severity, body, traceId, _id `` | no WARN+ logs in window (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-query_logs-de60e95f.json`) |
+| `ev-query_logs-070a9f38` | `opensearch` | `product-catalog` | `empty` | `` query_logs: source=otel-logs-* \| where resource.service.name = 'product-catalog' and `@timestamp` >= '2026-12-02 15:59:50' and `severity.number` >= 13 \| sort - `@timestamp` \| head 20 \| fields `@timestamp`, severity, body, traceId, _id `` | no WARN+ logs in window (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-query_logs-070a9f38.json`) |
+| `ev-query_logs-445a0885` | `opensearch` | `frontend` | `ok` | `` query_logs: source=otel-logs-* \| where resource.service.name = 'frontend' and `@timestamp` >= '2026-12-02 15:59:54' and `severity.number` >= 13 \| sort - `@timestamp` \| head 20 \| fields `@timestamp`, severity, body, traceId, _id `` | [message text withheld by policy] (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-query_logs-445a0885.json`) |
+| `ev-service_health-a4e3b966` | `derived` | `product-catalog` | `ok` | `service_health: request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s` | summary: {"request_rate": 6.0, "error_rate": 0.04, "p95_latency_ms": 6.0, "container_cpu": 60.0, "container_memory": [{"__name__": "container_memory_usage_to... (`evals\results\proof-20261202\20261202-212159-llm\SIM-catalog-partial-errors-r2\evidence\ev-service_health-a4e3b966.json`) |
+
+**Navigate to the evidence** (backend URLs from the operator's .env):
+- `ev-overview-b1edc60c`: <http://localhost:9090/query?g0.expr=sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%5B3m%5D%29%29&g0.tab=table>
+- `ev-overview-b1edc60c`: <http://localhost:9090/query?g0.expr=%28sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%7Bstatus_code%3D%22STATUS_CODE_ERROR%22%7D%5B3m%5D%29%29+or+sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%5B3m%5D%29%29+%2A+0%29+%2F+sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%5B3m%5D%29%29&g0.tab=table>
+- `ev-overview-b1edc60c`: <http://localhost:9090/query?g0.expr=histogram_quantile%280.95%2C+sum+by+%28le%2C+service_name%29+%28rate%28traces_span_metrics_duration_milliseconds_bucket%5B3m%5D%29%29%29&g0.tab=table>
+- `ev-resource_overview-78dfda22`: <http://localhost:9090/query?g0.expr=rate%28container_cpu_usage_nanoseconds_total%5B3m%5D%29+%2F+1e7&g0.tab=table>
+- `ev-resource_overview-78dfda22`: <http://localhost:9090/query?g0.expr=avg_over_time%28%28rate%28container_cpu_usage_nanoseconds_total%5B3m%5D%29+%2F+1e7%29%5B30m%3A1m%5D+offset+3m%29&g0.tab=table>
+- `ev-resource_overview-78dfda22`: <http://localhost:9090/query?g0.expr=avg_over_time%28%28rate%28container_cpu_usage_nanoseconds_total%5B3m%5D%29+%2F+1e7%29%5B30m%3A1m%5D+offset+33m%29&g0.tab=table>
+- `ev-search_traces-5de36a38`: <http://localhost:8080/jaeger/ui/trace/df285f16641631d9f655436c60ce7489>
+- `ev-search_traces-5de36a38`: <http://localhost:8080/jaeger/ui/trace/f219f8f7b93d68b7fe3d28c072cd2607>
+- `ev-search_traces-5de36a38`: <http://localhost:8080/jaeger/ui/trace/418a95151bf70362f619a1899b9156d9>
+- `ev-search_traces-d6c31791`: <http://localhost:8080/jaeger/ui/trace/df285f16641631d9f655436c60ce7489>
+- `ev-search_traces-d6c31791`: <http://localhost:8080/jaeger/ui/trace/ba7a24a9317506c03ccdb997f8af207a>
+- `ev-search_traces-d6c31791`: <http://localhost:8080/jaeger/ui/trace/f219f8f7b93d68b7fe3d28c072cd2607>
+- `ev-search_traces-f1345e74`: <http://localhost:8080/jaeger/ui/trace/df285f16641631d9f655436c60ce7489>
+- `ev-search_traces-f1345e74`: <http://localhost:8080/jaeger/ui/trace/ba7a24a9317506c03ccdb997f8af207a>
+- `ev-search_traces-f1345e74`: <http://localhost:8080/jaeger/ui/trace/f219f8f7b93d68b7fe3d28c072cd2607>
+
+## 4. Diagnosis
+- **Suspected Component**: `product-catalog`
+- **Suspected Root Cause**: product-catalog error rate increased to 4.0% (specifically GetProduct operation error rate up to 6.0%), causing downstream errors in checkout and frontend.
+- **Confidence**: `high`
+- **Uncertainty / Notes**: The exact internal code reason for product-catalog failing on GetProduct calls is withheld by policy.
+- **Supporting Evidence**: `ev-overview-b1edc60c`, `ev-search_traces-5de36a38`, `ev-search_traces-d6c31791`, `ev-service_health-a4e3b966`
+- **Conflicting Evidence**: None
+- **Alternative Hypotheses**: also active: checkout - error rate up 0.200 (symptom of product-catalog failures), also active: frontend - error rate up 0.050 (symptom of product-catalog failures)
+- **Next Step**: Inspect product-catalog implementation / error logs for GetProduct calls returning failures.
+
+## 5. Action Proposals & Approvals
+No remediation actions proposed.
+
+## 6. Verification
+Verification not performed or pending.
+
+## 7. Known Limitations & Escalation Notes
+- No recovery condition supplied; recovery is out of scope for CP0-CP2.
+- Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+- Telemetry tools are live-only; queried windows are recorded per evidence item.

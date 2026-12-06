@@ -11,7 +11,7 @@ def test_error_and_latency_thresholds_against_own_baseline():
     t = table(**{"svc-a": {"err": 0.30, "err_base": 0.01, "rate": 0.5},        # errors jumped (60 requests)
                  "svc-b": {"err": 0.06, "err_base": 0.05, "rate": 5.0},        # high but normal for it
                  "svc-g": {"err": 0.04, "err_base": 0.0, "rate": 7.0},         # partial fault: 4% from ~0
-                 "svc-c": {"p95": 4200.0, "p95_base": 900.0, "rate": 2.0},     # latency 4.7x
+                 "svc-c": {"p95": 4200.0, "p95_base": 900.0, "rate": 2.0, "slow_calls": 30.0},  # latency 4.7x
                  "svc-f": {"p95": 1900.0, "p95_base": 500.0, "rate": 0.03},    # 4x, but from ~5 requests
                  "svc-d": {"p95": 1500.0, "p95_base": 1000.0},                 # slow but its usual
                  "svc-e": {"err": 0.50, "err_base": 0.0, "rate": 0.01},        # 1 failed call: a blip
@@ -149,7 +149,7 @@ def test_latency_spike_within_a_services_usual_peaks_does_not_alert():
     # email, ~30 requests per 2 min: p95 jumps to 0.7-0.9 s every few minutes; 1.1 s is one of those
     jitter = table(svc={"p95": 1120.0, "p95_base": 200.0, "p95_peak": 880.0, "rate": 0.28})
     assert d.breaches(jitter) == []
-    fault = table(svc={"p95": 4000.0, "p95_base": 200.0, "p95_peak": 880.0, "rate": 0.28})
+    fault = table(svc={"p95": 4000.0, "p95_base": 200.0, "p95_peak": 880.0, "rate": 0.28, "slow_calls": 30.0})
     assert [b.signal for b in d.breaches(fault)] == ["p95_latency"]
     assert "p95_peak" in d.QUERIES and "p95_peak_warmup" in d.QUERIES
 
@@ -163,8 +163,22 @@ def test_recovery_back_to_the_old_level_is_not_a_flood_but_a_real_flood_is():
 
 
 def test_peak_check_only_for_low_traffic_and_no_baseline_from_an_outage():
-    busy = table(svc={"p95": 2600.0, "p95_base": 100.0, "p95_peak": 2000.0, "rate": 5.0})   # 600 requests: stable p95
+    busy = table(svc={"p95": 2600.0, "p95_base": 100.0, "p95_peak": 2000.0, "rate": 5.0, "slow_calls": 60.0})   # 600 requests: stable p95
     assert [b.signal for b in d.breaches(busy)] == ["p95_latency"]
     # down 10 min ago (traffic then 0) and no 30-min history: no baseline at all
     m = {"served": 1.0, "rate": 8.2, "rate_base_warmup": 1.6, "history_warmup": 0.0, "rate_peak_warmup": 0.7}
     assert d.breaches({"svc": m}) == []
+
+
+# ---- fixes after the proof run of 2 Dec (no-fault live run N1 and 15 h of replayed normal traffic)
+def test_one_slow_request_on_a_quiet_service_does_not_alert():
+    # shipping, 16 requests in 2 min, no fault: one took 1.1 s, so the p95 was 1.1 s against a 0.1 s baseline
+    blip = table(svc={"p95": 1100.0, "p95_base": 100.0, "rate": 0.25, "slow_calls": 1.1})
+    assert d.breaches(blip) == []
+    slow = table(svc={"p95": 4000.0, "p95_base": 100.0, "rate": 0.25, "slow_calls": 12.0})  # a real slowdown
+    assert [b.signal for b in d.breaches(slow)] == ["p95_latency"]
+    assert 'le="1000"' in d.QUERIES["slow_calls"] and "SPAN_KIND_SERVER" in d.QUERIES["slow_calls"]
+
+
+def test_load_generator_cpu_is_not_a_shop_incident():
+    assert "load-generator" in d.NOT_SHOP_CONTAINERS

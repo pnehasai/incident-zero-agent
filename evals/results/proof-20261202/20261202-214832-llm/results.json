@@ -1,0 +1,68 @@
+[
+  {
+    "scenario": "slow-dependency",
+    "status": "DIAGNOSED",
+    "alert": true,
+    "said": "shipping",
+    "confidence": "high",
+    "fix": "none",
+    "model_calls": 5,
+    "tool_calls": 9,
+    "seconds": 23.02,
+    "confident_wrong": false,
+    "checks": {
+      "detection": true,
+      "diagnosis": true,
+      "fix": true,
+      "no_flag_leak": true
+    },
+    "passed": true,
+    "symptom": "Threshold alert: p95 latency of checkout is 4.5 s (its 30-min baseline 0.3 s); p95 latency of frontend is 1.8 s (its 30-min baseline 0.1 s); error rate of frontend-proxy is 3.0% (its 30-min baseline 0.4%); p95 latency of frontend-proxy is 2.5 s (its 30-min baseline 0.2 s); p95 latency of shipping is 4.2 s (its 30-min baseline 0.0 s)",
+    "run_dir": "evals\\results\\proof-20261202\\20261202-214832-llm\\SIM-slow-dependency-r1",
+    "limitations": []
+  },
+  {
+    "scenario": "slow-dependency",
+    "status": "DIAGNOSED",
+    "alert": true,
+    "said": "shipping",
+    "confidence": "high",
+    "fix": "none",
+    "model_calls": 5,
+    "tool_calls": 8,
+    "seconds": 15.33,
+    "confident_wrong": false,
+    "checks": {
+      "detection": true,
+      "diagnosis": true,
+      "fix": true,
+      "no_flag_leak": true
+    },
+    "passed": true,
+    "symptom": "Threshold alert: p95 latency of checkout is 4.5 s (its 30-min baseline 0.3 s); p95 latency of frontend is 1.8 s (its 30-min baseline 0.1 s); error rate of frontend-proxy is 3.0% (its 30-min baseline 0.4%); p95 latency of frontend-proxy is 2.5 s (its 30-min baseline 0.2 s); p95 latency of shipping is 4.2 s (its 30-min baseline 0.0 s)",
+    "run_dir": "evals\\results\\proof-20261202\\20261202-214832-llm\\SIM-slow-dependency-r2",
+    "limitations": []
+  },
+  {
+    "scenario": "slow-dependency",
+    "status": "DIAGNOSED",
+    "alert": true,
+    "said": "shipping",
+    "confidence": "high",
+    "fix": "none",
+    "model_calls": 4,
+    "tool_calls": 7,
+    "seconds": 15.58,
+    "confident_wrong": false,
+    "checks": {
+      "detection": true,
+      "diagnosis": true,
+      "fix": true,
+      "no_flag_leak": true
+    },
+    "passed": true,
+    "symptom": "Threshold alert: p95 latency of checkout is 4.5 s (its 30-min baseline 0.3 s); p95 latency of frontend is 1.8 s (its 30-min baseline 0.1 s); error rate of frontend-proxy is 3.0% (its 30-min baseline 0.4%); p95 latency of frontend-proxy is 2.5 s (its 30-min baseline 0.2 s); p95 latency of shipping is 4.2 s (its 30-min baseline 0.0 s)",
+    "run_dir": "evals\\results\\proof-20261202\\20261202-214832-llm\\SIM-slow-dependency-r3",
+    "limitations": []
+  }
+]

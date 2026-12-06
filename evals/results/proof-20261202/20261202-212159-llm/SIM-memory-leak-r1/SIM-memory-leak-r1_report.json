@@ -1,0 +1,1153 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-memory-leak-r1",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-memory-leak-r1",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: p95 latency of checkout is 1.7 s (its 30-min baseline 0.3 s); p95 latency of email is 1.4 s (its 30-min baseline 0.0 s)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:01:27.885782Z",
+    "observation_window": {
+      "start_time": "2026-12-02T15:58:27.885782Z",
+      "end_time": "2026-12-02T16:01:27.885782Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:01:31.623400Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:31.623424Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:40.004953Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:40.171428Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-3fa9f3ac]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:40.080543+00:00",
+        "window_end": "2026-12-02T16:01:40.080543+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:40.296443Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-38a88a49]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:40.243536+00:00",
+        "window_end": "2026-12-02T16:01:40.243536+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:40.350958Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-e052a229]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:40.298788+00:00",
+        "window_end": "2026-12-02T16:01:40.298788+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:44.856838Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:44.881580Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'email', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-07e8e5b0]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:44.858098+00:00",
+        "window_end": "2026-12-02T16:01:44.858098+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:44.916199Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'checkout', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-e1011b92]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:44.886100+00:00",
+        "window_end": "2026-12-02T16:01:44.886100+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:44.932882Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'email', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> empty [ev-query_logs-48ce2c44]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:44.924413+00:00",
+        "window_end": "2026-12-02T16:01:44.924413+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:46.495511Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:46.606732Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'email', 'window_minutes': 3}) -> ok [ev-service_health-449ca1d5]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:46.500606+00:00",
+        "window_end": "2026-12-02T16:01:46.500606+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:46.638498Z",
+      "status": "INVESTIGATING",
+      "description": "query_metrics({'service': 'email', 'metric': 'container_memory', 'window_minutes': 3}) -> ok [ev-query_metrics-0cc30a56]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:46.618854+00:00",
+        "window_end": "2026-12-02T16:01:46.618854+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:46.654220Z",
+      "status": "INVESTIGATING",
+      "description": "query_metrics({'service': 'email', 'metric': 'container_memory_trend', 'window_minutes': 3}) -> ok [ev-query_metrics-aff9b60d]",
+      "metadata": {
+        "window_start": "2026-12-02T15:58:46.645149+00:00",
+        "window_end": "2026-12-02T16:01:46.645149+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:01:52.797058Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: email (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:52.803949Z",
+      "status": "ACTION_PROPOSED",
+      "description": "Proposed restart_service on email: Restarting email service clears memory pressure and restores normal latency. (awaiting human approval; not executed)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:01:52.804061Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 4 model calls, 9 tool calls, 21.2s",
+      "metadata": {
+        "model_calls": 4,
+        "tool_calls": 9,
+        "tool_requests_rejected": 0,
+        "tokens": 29379,
+        "elapsed_s": 21.18,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 9,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-3fa9f3ac",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:40.080543Z",
+        "end_time": "2026-12-02T16:01:40.080543Z"
+      },
+      "collection_time": "2026-12-02T16:01:40.164629Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "email: p95 up 45 -> 1400 ms",
+            "checkout: p95 up 320 -> 1700 ms"
+          ],
+          "operations_changed": [
+            "checkout \"checkout.Handle\": p95 up 320 -> 1700 ms (now 0.300 req/s, error_rate 0.000, p95 1700 ms)",
+            "email \"email.Handle\": p95 up 45 -> 1400 ms (now 0.300 req/s, error_rate 0.000, p95 1400 ms)"
+          ],
+          "services": [
+            {
+              "service": "email",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 1400.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": [
+                "p95 up 45 -> 1400 ms"
+              ]
+            },
+            {
+              "service": "checkout",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 1700.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "p95 up 320 -> 1700 ms"
+              ]
+            },
+            {
+              "service": "load-generator",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "frontend-proxy",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "frontend",
+              "request_rate": 5.0,
+              "error_rate": 0.004,
+              "p95_ms": 130.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": []
+            },
+            {
+              "service": "payment",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": []
+            },
+            {
+              "service": "cart",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "product-catalog",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "currency",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "shipping",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "quote",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "recommendation",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "ad",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "image-provider",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "accounting",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "fraud-detection",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-overview-3fa9f3ac.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-38a88a49",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:40.243536Z",
+        "end_time": "2026-12-02T16:01:40.243536Z"
+      },
+      "collection_time": "2026-12-02T16:01:40.290887Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [
+            {
+              "container": "email",
+              "reasons": [
+                "memory 93% of limit, up from 62% in the prior window (prior peak 66%)",
+                "memory grew 25% over the window"
+              ],
+              "severity": 3
+            }
+          ],
+          "flagged_total": 1,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "accounting",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "ad",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "cart",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "checkout",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "currency",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "email",
+                6.0,
+                6.0,
+                93.0,
+                62.0,
+                0.25,
+                3600.0,
+                0
+              ],
+              [
+                "fraud-detection",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend-proxy",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "image-provider",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "load-generator",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "payment",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "postgresql",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "product-catalog",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "quote",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "recommendation",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "shipping",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "valkey-cart",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [
+            "jaeger",
+            "opensearch",
+            "otel-collector",
+            "prometheus"
+          ],
+          "baseline_available": true
+        },
+        "excerpt": "email: memory 93% of limit, up from 62% in the prior window (prior peak 66%), memory grew 25% over the window",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-resource_overview-38a88a49.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-e052a229",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:40.298788Z",
+        "end_time": "2026-12-02T16:01:40.298788Z"
+      },
+      "collection_time": "2026-12-02T16:01:40.301124Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:58:40' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:28:40' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "load-generator",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.2,
+              "last_seen_min_ago": 0.2,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-log_overview-e052a229.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-07e8e5b0",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "email",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:44.858098Z",
+        "end_time": "2026-12-02T16:01:44.858098Z"
+      },
+      "collection_time": "2026-12-02T16:01:44.875346Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"email\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T15:58:44Z\", \"query.start_time_max\": \"2026-12-02T16:01:44Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"email\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T15:58:44Z\", \"query.start_time_max\": \"2026-12-02T16:01:44Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 8,
+          "error_origin_counts": {},
+          "latency_origin_counts": {
+            "email": 5
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 8,
+            "frontend -> checkout": 8,
+            "checkout -> email": 8
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": null,
+              "origin_operation": null,
+              "error_message": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0
+              },
+              "error_services": [],
+              "newest_age_s": 31,
+              "example_trace_ids": [
+                "fa8d1a2d7a7d1b73daa475cc2ab93179",
+                "efa4e75fe5212dd2e283c28194990ed1",
+                "ca9de8bc0ba842065e8bec3acb0a7f27"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "fa8d1a2d7a7d1b73daa475cc2ab93179",
+              "age_s": 31,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 1312.0,
+              "services": [
+                "checkout",
+                "email",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0,
+                "trace_duration_ms": 1312.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call email",
+                  "email: email.Handle"
+                ]
+              }
+            },
+            {
+              "trace_id": "efa4e75fe5212dd2e283c28194990ed1",
+              "age_s": 45,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 1312.0,
+              "services": [
+                "checkout",
+                "email",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0,
+                "trace_duration_ms": 1312.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call email",
+                  "email: email.Handle"
+                ]
+              }
+            },
+            {
+              "trace_id": "ca9de8bc0ba842065e8bec3acb0a7f27",
+              "age_s": 59,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 1312.0,
+              "services": [
+                "checkout",
+                "email",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0,
+                "trace_duration_ms": 1312.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call email",
+                  "email: email.Handle"
+                ]
+              }
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "fa8d1a2d7a7d1b73daa475cc2ab93179",
+        "efa4e75fe5212dd2e283c28194990ed1",
+        "ca9de8bc0ba842065e8bec3acb0a7f27",
+        "bdec6da7634f0925fac7550eb680a785",
+        "19b0d365520282fc312c48c2c546fa82"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-search_traces-07e8e5b0.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-e1011b92",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:44.886100Z",
+        "end_time": "2026-12-02T16:01:44.886100Z"
+      },
+      "collection_time": "2026-12-02T16:01:44.908522Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T15:58:44Z\", \"query.start_time_max\": \"2026-12-02T16:01:44Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T15:58:44Z\", \"query.start_time_max\": \"2026-12-02T16:01:44Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 14,
+          "error_origin_counts": {},
+          "latency_origin_counts": {
+            "email": 5
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 14,
+            "frontend -> checkout": 14,
+            "checkout -> email": 8,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": null,
+              "origin_operation": null,
+              "error_message": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0
+              },
+              "error_services": [],
+              "newest_age_s": 31,
+              "example_trace_ids": [
+                "fa8d1a2d7a7d1b73daa475cc2ab93179",
+                "efa4e75fe5212dd2e283c28194990ed1",
+                "ca9de8bc0ba842065e8bec3acb0a7f27"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "fa8d1a2d7a7d1b73daa475cc2ab93179",
+              "age_s": 31,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 1312.0,
+              "services": [
+                "checkout",
+                "email",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0,
+                "trace_duration_ms": 1312.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call email",
+                  "email: email.Handle"
+                ]
+              }
+            },
+            {
+              "trace_id": "efa4e75fe5212dd2e283c28194990ed1",
+              "age_s": 45,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 1312.0,
+              "services": [
+                "checkout",
+                "email",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0,
+                "trace_duration_ms": 1312.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call email",
+                  "email: email.Handle"
+                ]
+              }
+            },
+            {
+              "trace_id": "ca9de8bc0ba842065e8bec3acb0a7f27",
+              "age_s": 59,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 1312.0,
+              "services": [
+                "checkout",
+                "email",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "email",
+                "operation": "email.Handle",
+                "duration_ms": 1300.0,
+                "trace_duration_ms": 1312.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call email",
+                  "email: email.Handle"
+                ]
+              }
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "fa8d1a2d7a7d1b73daa475cc2ab93179",
+        "efa4e75fe5212dd2e283c28194990ed1",
+        "ca9de8bc0ba842065e8bec3acb0a7f27",
+        "bdec6da7634f0925fac7550eb680a785",
+        "19b0d365520282fc312c48c2c546fa82"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-search_traces-e1011b92.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-48ce2c44",
+      "status": "empty",
+      "source": "opensearch",
+      "service": "email",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:44.924413Z",
+        "end_time": "2026-12-02T16:01:44.924413Z"
+      },
+      "collection_time": "2026-12-02T16:01:44.926584Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'email' and `@timestamp` >= '2026-12-02 15:58:44' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": null,
+        "excerpt": null,
+        "message": "no WARN+ logs in window"
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-query_logs-48ce2c44.json"
+    },
+    {
+      "evidence_id": "ev-service_health-449ca1d5",
+      "status": "ok",
+      "source": "derived",
+      "service": "email",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:46.500606Z",
+        "end_time": "2026-12-02T16:01:46.500606Z"
+      },
+      "collection_time": "2026-12-02T16:01:46.600865Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 0.3,
+            "error_rate": 0.0,
+            "p95_latency_ms": 1400.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 280000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 93.0
+              }
+            ],
+            "container_memory_trend": 0.25,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-service_health-449ca1d5.json"
+    },
+    {
+      "evidence_id": "ev-query_metrics-0cc30a56",
+      "status": "ok",
+      "source": "prometheus",
+      "service": "email",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:46.618854Z",
+        "end_time": "2026-12-02T16:01:46.618854Z"
+      },
+      "collection_time": "2026-12-02T16:01:46.625968Z",
+      "tool": "query_metrics",
+      "query": "{__name__=~\"container_memory_(usage_total|percent|rss).*\",container_name=\"email\"}",
+      "observed_value": {
+        "value": {
+          "metric": "container_memory",
+          "unit": "bytes/percent",
+          "series": [
+            {
+              "__name__": "container_memory_usage_total_bytes",
+              "value": 280000000.0
+            },
+            {
+              "__name__": "container_memory_percent_ratio",
+              "value": 93.0
+            }
+          ]
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-query_metrics-0cc30a56.json"
+    },
+    {
+      "evidence_id": "ev-query_metrics-aff9b60d",
+      "status": "ok",
+      "source": "prometheus",
+      "service": "email",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:58:46.645149Z",
+        "end_time": "2026-12-02T16:01:46.645149Z"
+      },
+      "collection_time": "2026-12-02T16:01:46.648182Z",
+      "tool": "query_metrics",
+      "query": "deriv({__name__=~\"container_memory_usage_total.*\",container_name=\"email\"}[3m])",
+      "observed_value": {
+        "value": {
+          "metric": "container_memory_trend",
+          "unit": "bytes/s (positive = growing)",
+          "value": 0.25
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-memory-leak-r1\\evidence\\ev-query_metrics-aff9b60d.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "email",
+    "suspected_cause": "email container memory usage reached 93% of limit (up from 62%), growing 25% over the window, causing p95 latency to increase to 1400 ms and driving up checkout p95 latency.",
+    "supporting_evidence_ids": [
+      "ev-overview-3fa9f3ac",
+      "ev-resource_overview-38a88a49",
+      "ev-search_traces-07e8e5b0",
+      "ev-service_health-449ca1d5"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [
+      "also active: checkout - p95 latency up due to downstream calls to email"
+    ],
+    "uncertainty": "Exact internal code path or allocation causing the memory accumulation in email cannot be determined from metrics and traces alone.",
+    "confidence_label": "high",
+    "next_step": "Monitor email container memory and investigate application memory leak if recurrence happens after restart."
+  },
+  "proposals": [
+    {
+      "incident_id": "SIM-memory-leak-r1",
+      "revision": 1,
+      "runbook_id": "restart_service",
+      "action": "restart_service",
+      "target_service": "email",
+      "parameters": {
+        "grace_period_seconds": 10
+      },
+      "reason": "Restarting email service clears memory pressure and restores normal latency.",
+      "risk": "In-flight requests to the service fail while it restarts (typically 5-20s). Does not fix bad code, configuration, dependencies or network faults.",
+      "expected_effect": "The container restarts and resumes reporting; faults caused by a crashed, stopped or hung process clear.",
+      "verification_plan": "Compare the service's error rate, p95 latency, CPU/memory and restarts with the pre-incident baseline for 3-5 min after the restart; if they do not return to baseline, escalate.",
+      "supporting_evidence_ids": [],
+      "rollback": null,
+      "catalog_provenance": null,
+      "verification_checks": []
+    }
+  ],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

@@ -5,8 +5,9 @@
 
 Generic thresholds per service, each against that service's own 30-min baseline (no service or fault names):
   error rate   >= 2%, > 3x baseline + 1 point, and >= 3 failed calls in the 2-min window
-  p95 latency  >= 1000 ms, >= 3x baseline and, below 100 requests in the window, >= 2x its usual peaks (90th
-               percentile of its 2-min p95s over the baseline): there p95 is set by the 2nd-slowest request and spikes
+  p95 latency  >= 1000 ms, >= 3x baseline, >= 3 served requests slower than 1000 ms in the window and, below 100
+               requests in the window, >= 2x its usual peaks (90th percentile of its 2-min p95s over the baseline):
+               there p95 is set by the 2nd-slowest request and spikes
   both need >= 20 requests in the window (rates from a handful of requests are noise)
 A service needs traffic a full 30 min ago (no alerts during the demo's warm-up after a restart).
 Only services that SERVE requests (server or consumer spans) can alert: pure traffic sources (a load generator, a
@@ -27,6 +28,9 @@ Three more rules, added after the live suite of 22 Nov missed faults that reques
              (its average is pulled down by the outage, its peaks are not) and is not a flood
 Fixed after the live run of 24 Nov (evals/results/suite-20261123): the usual-peaks condition (false alarm on
 email, 1.1 s vs 0.2 s with no fault) and the baseline floor for floods (product-catalog recovering looked like one).
+Fixed after the proof run of 2 Dec (evals/results/proof-20261202): >= 3 slow requests for a p95 alert (one slow
+request on a quiet service set its p95) and no resource alerts for the load generator (the simulated customers burn
+~2 cores whenever the demo resumes). Replaying 15 h of traffic with no injected fault: 3 false alarms instead of 21.
 """
 from __future__ import annotations
 
@@ -43,6 +47,10 @@ P95_MIN_MS, P95_FACTOR, P95_PEAK_FACTOR = 1000.0, 3.0, 2.0
 # Above this many requests per window a p95 is stable; the usual-peaks check would only delay alerts there (replay
 # 22 Nov: peaks inflated by the previous fault delayed busy services by a check)
 P95_PEAK_MAX_REQUESTS = 100
+# A p95 over the floor needs at least this many requests slower than the floor (served spans only: one slow request
+# also shows as its own slow client span). Like ERR_MIN_CALLS for errors: on a quiet service one slow request sets the
+# p95 (2 Dec, no fault: shipping 1.1 s from 1 slow request of 16; replay 25-26 Nov: checkout and email likewise).
+P95_MIN_SLOW_CALLS = 3
 JUMP_MIN_CALLS = 10  # the 2-min vs 2-min comparison swings on a few calls (seen live: 1.5% -> 5.7% from noise)
 MIN_REQUESTS = 20  # per window: below this, error rates and p95 swing on a few requests
 CONSECUTIVE = 2
@@ -57,10 +65,14 @@ CPU_MIN_PCT, CPU_FACTOR, CPU_POINTS = 80.0, 4.0, 20.0
 MEM_MIN_PCT, MEM_POINTS, MEM_RISE_POINTS = 85.0, 10.0, 2.0
 MIN_UPTIME_S = 600
 SURGE_FACTOR, SURGE_MIN_RPS, SURGE_MIN_BASE_RPS, SURGE_PEAK_FACTOR = 3.0, 5.0, 1.0, 2.0
-# Not the shop: the observability stack never raises resource alerts.
-NOT_SHOP_CONTAINERS = {"opensearch", "prometheus", "grafana", "jaeger", "otel-collector", "opamp-server", "telemetry-docs"}
+# Not the shop: the observability stack never raises resource alerts. Nor does the load generator: it is the simulated
+# customers, and it burns ~2 cores for a minute whenever the demo resumes (4 of 7 false alarms replaying 25-27 Nov).
+# A real traffic flood is caught by the traffic rule on the services it hits.
+NOT_SHOP_CONTAINERS = {"opensearch", "prometheus", "grafana", "jaeger", "otel-collector", "opamp-server", "telemetry-docs",
+                       "load-generator"}
 
 _C, _D = "traces_span_metrics_calls_total", "traces_span_metrics_duration_milliseconds_bucket"
+_SERVED = 'span_kind=~"SPAN_KIND_SERVER|SPAN_KIND_CONSUMER"'
 
 
 def _queries(BASELINE_MIN: int) -> dict[str, str]:
@@ -81,6 +93,8 @@ def _queries(BASELINE_MIN: int) -> dict[str, str]:
         "err_base": (f'sum by (service_name) (rate({_C}{{status_code="STATUS_CODE_ERROR"}}[{BASELINE_MIN}m] offset {WINDOW_MIN}m))'
                      f" / sum by (service_name) (rate({_C}[{BASELINE_MIN}m] offset {WINDOW_MIN}m))"),
         "p95": f"histogram_quantile(0.95, sum by (le, service_name) (rate({_D}[{WINDOW_MIN}m])))",
+        "slow_calls": (f'sum by (service_name) (increase({_D}{{{_SERVED},le="+Inf"}}[{WINDOW_MIN}m]))'
+                       f' - sum by (service_name) (increase({_D}{{{_SERVED},le="{P95_MIN_MS:g}"}}[{WINDOW_MIN}m]))'),
         "p95_base": f"histogram_quantile(0.95, sum by (le, service_name) (rate({_D}[{BASELINE_MIN}m] offset {WINDOW_MIN}m)))",
         "p95_peak": (f"quantile_over_time(0.9, (histogram_quantile(0.95, sum by (le, service_name) "
                      f"(rate({_D}[{WINDOW_MIN}m]))))[{BASELINE_MIN}m:1m] offset {WINDOW_MIN}m)"),
@@ -102,8 +116,7 @@ def _all_queries(baseline: int) -> dict[str, str]:
 
 QUERIES = _all_queries(BASELINE_MIN)
 
-_SERVED = 'span_kind=~"SPAN_KIND_SERVER|SPAN_KIND_CONSUMER"'
-_ERR = 'status_code="STATUS_CODE_ERROR"'
+_ERR ='status_code="STATUS_CODE_ERROR"'
 _CPU = "rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7"
 # Per served operation, over a longer window (rare calls), against the same operation's own earlier 30 min.
 OP_QUERIES = {
@@ -244,6 +257,7 @@ def _request_breaches(svc: str, m: dict) -> list[Breach]:
     p95, p95b, peak = m.get("p95"), m.get("p95_base"), m.get("p95_peak")
     enough = rate * WINDOW_MIN * 60 >= MIN_REQUESTS  # a rate or p95 from a handful of requests is noise
     if p95 is not None and p95b and enough and p95 >= P95_MIN_MS and p95 >= P95_FACTOR * p95b \
+            and (m.get("slow_calls") or 0.0) >= P95_MIN_SLOW_CALLS \
             and (peak is None or rate * WINDOW_MIN * 60 >= P95_PEAK_MAX_REQUESTS or p95 >= P95_PEAK_FACTOR * peak):
         out.append(Breach(svc, f"p95 latency of {svc} is {p95 / 1000:.1f} s (its {base_min}-min baseline {p95b / 1000:.1f} s)",
                           "p95_latency", _promql("p95_latency", svc)))

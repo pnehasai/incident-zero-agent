@@ -1,0 +1,21 @@
+
+=== baseline 30 min: 14 alert(s), 2 false alarm(s)
+  21:31:30 FALSE operation GET /api/recommendations of frontend fails 66% of calls (147 of 222 in 10 min; before 0%); error rate of frontend-proxy is 8.6% (its 10-min 
+  21:36:30 FALSE operation GET /api/recommendations of frontend fails 80% of calls (337 of 422 in 10 min; before 8%)
+  21:40:45 true  p95 latency of frontend-proxy is 2.4 s (its 30-min baseline 0.2 s)
+  21:41:30 true  error rate of frontend is 14.8% (its 30-min baseline 3.3%); p95 latency of frontend is 4.4 s (its 30-min baseline 0.2 s)
+  21:45:45 true  error rate of checkout is 37.8% (its 30-min baseline 0.3%)
+  21:46:15 true  error rate of frontend-proxy is 11.7% (its 30-min baseline 2.6%)
+  21:46:30 true  error rate of frontend is 23.5% (its 30-min baseline 5.4%)
+  21:57:00 true  error rate of frontend jumped to 3.6% (previous 2 min: 0.0%); error rate of recommendation is 40.7% (its 30-min baseline 0.0%); p95 latency of recomme
+  21:57:15 true  error rate of frontend-proxy jumped to 3.8% (previous 2 min: 0.0%)
+  21:59:00 true  error rate of checkout is 21.7% (its 30-min baseline 3.0%)
+  22:04:00 true  error rate of checkout is 22.2% (its 30-min baseline 5.2%)
+  22:04:45 true  operation POST /api/checkout of frontend fails 61% of calls (38 of 63 in 10 min; before 17%)
+  22:10:00 true  operation oteldemo.CheckoutService/PlaceOrder of checkout fails 58% of calls (19 of 34 in 10 min; before 17%); operation POST /api/checkout of fronten
+  22:10:15 true  error rate of frontend-proxy jumped to 3.8% (previous 2 min: 0.0%); p95 latency of frontend-proxy is 3.2 s (its 30-min baseline 0.2 s)
+  fault 21:39:02-21:42:17: detected after 103 s
+  fault 21:44:19-21:47:12: detected after 86 s
+  fault 21:56:05-21:57:59: detected after 55 s
+  fault 22:00:31-22:04:12: detected after 209 s
+  fault 22:08:19-22:10:41: detected after 101 s

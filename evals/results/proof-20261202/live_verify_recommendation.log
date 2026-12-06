@@ -1,0 +1,8 @@
+21:22:52 docker stop recommendation
+21:31:30 baseline while down: {('recommendation', 'container_last_seen_age_s'): 512.946, ('recommendation', 'error_rate'): None}
+21:31:30 phase 1: no fix applied, service stays stopped
+21:34:01 phase 1 verdict: NOT_RECOVERED | recommendation.container_last_seen_age_s: persisting (baseline 512.946, after [633.118, 663.221], target <= 150.0); recommendation.error_rate: unmeasurable (baseline None, after [None, None], target <= 0.05) [request rate below 0.05/s: cannot judge]
+21:34:01 docker start recommendation
+21:34:03 phase 2: service started again (the restart)
+21:36:33 phase 2 verdict: VERIFIED_RECOVERY | recommendation.container_last_seen_age_s: recovered (baseline 512.946, after [10.526, 10.623], target <= 150.0); recommendation.error_rate: recovered (baseline None, after [0.0, 0.0], target <= 0.05)
+21:36:33 PASS -> evals/results/proof-20261202/live_verify_recommendation.json

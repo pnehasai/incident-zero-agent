@@ -360,3 +360,30 @@ def test_application_error_without_process_evidence_escalates_instead_of_restart
     out = respond(rep, FAST, response_deps(tmp_path, tel, reg, planner, client=client, answer=approve_shown_code))
     assert out.remediation_outcome == "ESCALATED" and out.approval is None and client.calls == []
     assert "process-level evidence" in planner.calls[1] and "process-level evidence" in out.escalation_reason
+
+
+# INC-20261203-092246: a just-stopped service reads 0 errors and a fresh last-seen age, so only the alerted caller
+# shows the symptom. The services the alert named are verified too, so the action is not refused for "no symptom".
+def test_alerted_services_are_verified_when_the_target_reads_clean(tmp_path):
+    from models import TimelineEvent
+    tel = payment_fault(tmp_path)
+    tel.metrics["before"][("payment", "error_rate")] = 0.0
+    rep, reg = diagnosed(tmp_path, tel, "payment", "payment rejects requests; checkout errors are a downstream symptom",
+                         [("overview", {})], [("search_traces", {"service": "checkout"}), ("query_logs", {"service": "payment"})],
+                         ["search_traces", "query_logs"])
+    assert rep.incident.affected_service is None  # the watcher names no single service
+
+    plain = respond(rep, FAST, response_deps(tmp_path / "a", tel, reg, Planner(plan()), client=Client(tel), answer=approve_shown_code))
+    assert "no symptom at baseline" in plain.escalation_reason
+
+    alerts = [{"service": "checkout", "signal": "error_rate"}, {"service": "nope", "signal": "error_rate"},
+              {"service": "payment", "signal": "container_cpu"}]
+    rep = rep.model_copy(update={"timeline": [TimelineEvent(timestamp=rep.incident.detection_time, status=IncidentStatus.RECEIVED,
+                                                            description="alert", metadata={"alerts": alerts})] + list(rep.timeline)})
+    tel.phase = "before"
+    client = Client(tel)
+    out = respond(rep, FAST, response_deps(tmp_path / "b", tel, reg, Planner(plan()), client=client, answer=approve_shown_code))
+    checks = {(c["service"], c["metric"]) for c in out.proposals[0].verification_checks}
+    assert ("checkout", "error_rate") in checks and not any(s == "nope" for s, _ in checks)
+    assert ("payment", "container_cpu") not in checks  # only error-rate and latency alerts become checks
+    assert out.remediation_outcome == "VERIFIED_RECOVERY" and len(client.calls) == 1

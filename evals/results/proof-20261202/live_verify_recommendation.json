@@ -1,0 +1,17 @@
+{
+  "service": "recommendation",
+  "started": "2026-12-02T21:22:52",
+  "phases": {
+    "left_stopped": {
+      "expected": "NOT_RECOVERED",
+      "got": "NOT_RECOVERED",
+      "details": "recommendation.container_last_seen_age_s: persisting (baseline 512.946, after [633.118, 663.221], target <= 150.0); recommendation.error_rate: unmeasurable (baseline None, after [None, None], target <= 0.05) [request rate below 0.05/s: cannot judge]"
+    },
+    "restarted": {
+      "expected": "VERIFIED_RECOVERY",
+      "got": "VERIFIED_RECOVERY",
+      "details": "recommendation.container_last_seen_age_s: recovered (baseline 512.946, after [10.526, 10.623], target <= 150.0); recommendation.error_rate: recovered (baseline None, after [0.0, 0.0], target <= 0.05)"
+    }
+  },
+  "passed": true
+}

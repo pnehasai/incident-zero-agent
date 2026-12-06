@@ -20,10 +20,27 @@ from models import ConfidenceLabel, Incident, IncidentReport, IncidentStatus, Ti
 from remediation import Planner, PlannerOutputError
 from action_api_client import ActionApiError
 from safety import (
-    AuditJournal, DispatchLock, Escalation, KillSwitch, PlannedAction, VerificationCheck, evaluate, proposal_digest,
-    request_approval, request_server_approval, wait_for_page_approval,
+    BLOCKED_TARGETS, AuditJournal, DispatchLock, Escalation, KillSwitch, PlannedAction, VerificationCheck, evaluate,
+    proposal_digest, request_approval, request_server_approval, wait_for_page_approval,
 )
 import verify
+
+# Detector signal -> verification metric. A stopped service sends no spans, so its own error rate reads 0 and its
+# last-seen age stays under the bound for the first minutes; the alerted callers show the symptom from the start.
+ALERT_METRICS = {"error_rate": "error_rate", "p95_latency": "p95_latency_ms"}
+MAX_ALERT_CHECKS = 3
+
+
+def alert_checks(report: IncidentReport, inventory: list[str]) -> list[VerificationCheck]:
+    """Verification checks on the services the threshold alert named (from the watcher's RECEIVED event)."""
+    checks: list[VerificationCheck] = []
+    for t in report.timeline:
+        for a in (t.metadata or {}).get("alerts") or []:
+            svc, metric = a.get("service"), ALERT_METRICS.get(a.get("signal") or "")
+            if (metric and svc in inventory and svc not in BLOCKED_TARGETS and len(checks) < MAX_ALERT_CHECKS
+                    and not any(c.service == svc and c.metric == metric for c in checks)):
+                checks.append(VerificationCheck(service=svc, metric=metric))
+    return checks
 
 OUTCOME_STATUS = {
     "VERIFIED_RECOVERY": IncidentStatus.RECOVERED,
@@ -116,6 +133,7 @@ def respond(report: IncidentReport, cfg: ResponseConfig, deps: ResponseDeps) -> 
     try:
         # ---- plan (bounded: one correction round) and deterministic policy
         decision, feedback, plan = None, None, None
+        from_alert = alert_checks(report, deps.inventory)
         for attempt in range(cfg.max_planner_calls):
             try:
                 plan = deps.planner.plan(incident, diagnosis, deps.registry.all(), deps.catalog, deps.inventory, feedback)
@@ -127,6 +145,9 @@ def respond(report: IncidentReport, cfg: ResponseConfig, deps: ResponseDeps) -> 
                 limitations.append("Planner escalated: " + plan.reason +
                                    (" Recommended steps: " + "; ".join(plan.recommended_human_steps) if plan.recommended_human_steps else ""))
                 return finish(IncidentStatus.ESCALATED, "ESCALATED", "No safe supported remediation was proposed.")
+            extra = [c for c in from_alert if not any(x.service == c.service and x.metric == c.metric
+                                                       for x in plan.verification_checks)]
+            plan = plan.model_copy(update={"verification_checks": list(plan.verification_checks) + extra})
             decision = evaluate(plan, catalog=deps.catalog, diagnosis=diagnosis, evidence=deps.registry.all(),
                                 inventory=deps.inventory, incident_id=incident.id,
                                 affected_service=incident.affected_service, revision=attempt + 1)
@@ -148,7 +169,8 @@ def respond(report: IncidentReport, cfg: ResponseConfig, deps: ResponseDeps) -> 
 
         # ---- baseline before approval
         baseline, base_traffic, base_ids = verify.collect(checks, deps.run_tool, register, cfg.window_minutes)
-        observed_services = sorted({s for s in (proposal.target_service, incident.affected_service) if s and s in deps.inventory})
+        observed_services = sorted({s for s in (proposal.target_service, incident.affected_service, *(c.service for c in from_alert))
+                                    if s and s in deps.inventory})
         obs_before, obs_ids = verify.observe(observed_services, deps.run_tool, register, cfg.window_minutes)
         base_ids += obs_ids
         symptoms = {c.service + "." + c.metric: verify.symptomatic(c, baseline.get((c.service, c.metric))) for c in checks}

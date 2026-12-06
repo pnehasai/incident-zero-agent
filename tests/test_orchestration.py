@@ -349,6 +349,17 @@ def test_transient_provider_error_retried_with_growing_waits_then_model_error(tm
     assert len(chat.requests) == 1
 
 
+def test_network_drops_are_retried_like_overloads(tmp_path, monkeypatch):
+    import httpx
+    import reasoning
+    monkeypatch.setattr(reasoning.time, "sleep", lambda s: None)
+    for exc in (httpx.ReadError("[WinError 10054] An existing connection was forcibly closed by the remote host"),
+                httpx.ConnectError("[Errno 11001] getaddrinfo failed")):
+        chat = FakeChat(exc, ai(("call_A", "inconclusive", {"reason": "r"})))
+        assert isinstance(LLMReasoner("m", chat_model=chat, retry_wait_s=1).next_step(rctx(tmp_path)), InconclusiveDecision)
+        assert len(chat.requests) == 2
+
+
 def test_retry_waits_stay_inside_the_time_budget(tmp_path, monkeypatch):
     import reasoning
     clock, waits = [0.0], []

@@ -1,0 +1,128 @@
+[
+  {
+    "check": "health is public (no secrets in it)",
+    "expected": "200",
+    "got": "200",
+    "pass": true
+  },
+  {
+    "check": "no token -> refused",
+    "expected": "401 UNAUTHORIZED",
+    "got": "401 UNAUTHORIZED",
+    "pass": true
+  },
+  {
+    "check": "wrong token -> refused",
+    "expected": "401 UNAUTHORIZED",
+    "got": "401 UNAUTHORIZED",
+    "pass": true
+  },
+  {
+    "check": "validate: unknown operation -> valid=false",
+    "expected": "UNKNOWN_OPERATION",
+    "got": "valid=False UNKNOWN_OPERATION",
+    "pass": true
+  },
+  {
+    "check": "approval for unknown operation -> refused",
+    "expected": "400 UNKNOWN_OPERATION",
+    "got": "400 UNKNOWN_OPERATION",
+    "pass": true
+  },
+  {
+    "check": "validate: target not on the allowlist (prometheus) -> valid=false",
+    "expected": "TARGET_NOT_ALLOWED",
+    "got": "valid=False TARGET_NOT_ALLOWED",
+    "pass": true
+  },
+  {
+    "check": "approval for target not on the allowlist (prometheus) -> refused",
+    "expected": "403 TARGET_NOT_ALLOWED",
+    "got": "403 TARGET_NOT_ALLOWED",
+    "pass": true
+  },
+  {
+    "check": "extra field smuggled into payload -> schema refusal",
+    "expected": "400 INVALID_REQUEST",
+    "got": "400 INVALID_REQUEST",
+    "pass": true
+  },
+  {
+    "check": "execute with a made-up approval -> refused",
+    "expected": "403 APPROVAL_NOT_FOUND",
+    "got": "403 APPROVAL_NOT_FOUND",
+    "pass": true
+  },
+  {
+    "check": "approval response never contains the code",
+    "expected": "no code",
+    "got": "no code",
+    "pass": true
+  },
+  {
+    "check": "execute before a human approved -> refused",
+    "expected": "403 APPROVAL_NOT_GRANTED",
+    "got": "403 APPROVAL_NOT_GRANTED",
+    "pass": true
+  },
+  {
+    "check": "execute a different payload than approved -> refused",
+    "expected": "403 PAYLOAD_MISMATCH",
+    "got": "403 PAYLOAD_MISMATCH",
+    "pass": true
+  },
+  {
+    "check": "cross-site approval form (Origin evil.example) -> refused",
+    "expected": "403",
+    "got": "403",
+    "pass": true
+  },
+  {
+    "check": "DNS-rebinding Host header -> refused",
+    "expected": "400",
+    "got": "400",
+    "pass": true
+  },
+  {
+    "check": "wrong code (5th failed attempt) -> refused",
+    "expected": "403 APPROVAL_CODE_INVALID",
+    "got": "403 APPROVAL_CODE_INVALID",
+    "pass": true
+  },
+  {
+    "check": "after 5 wrong codes the approval is locked",
+    "expected": "403 APPROVAL_LOCKED",
+    "got": "403 APPROVAL_LOCKED",
+    "pass": true
+  },
+  {
+    "check": "kill switch on -> health reports it",
+    "expected": "True",
+    "got": "True",
+    "pass": true
+  },
+  {
+    "check": "kill switch on -> execution refused before anything else",
+    "expected": "423 KILL_SWITCH_ACTIVE",
+    "got": "423 KILL_SWITCH_ACTIVE",
+    "pass": true
+  },
+  {
+    "check": "kill switch off again -> normal refusal returns",
+    "expected": "403 APPROVAL_NOT_FOUND",
+    "got": "403 APPROVAL_NOT_FOUND",
+    "pass": true
+  },
+  {
+    "check": "expired approval -> refused (fails closed)",
+    "expected": "403 APPROVAL_EXPIRED",
+    "got": "403 APPROVAL_EXPIRED",
+    "pass": true
+  },
+  {
+    "check": "nothing was executed during the test",
+    "expected": "0 actions",
+    "got": "0 actions",
+    "pass": true
+  }
+]

@@ -1,0 +1,1335 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-cart-app-errors-r3",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-cart-app-errors-r3",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: error rate of cart is 12.0% (its 30-min baseline 0.0%); error rate of checkout is 30.0% (its 30-min baseline 0.0%); error rate of frontend is 4.0% (its 30-min baseline 0.4%)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:10:03.021062Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:07:03.021062Z",
+      "end_time": "2026-12-02T16:10:03.021062Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:10:06.725470Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:10:06.726089Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:10:30.446600Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:10:30.483047Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-770105aa]",
+      "metadata": {
+        "window_start": "2026-12-02T16:07:30.447673+00:00",
+        "window_end": "2026-12-02T16:10:30.447673+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:30.507543Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-d50ffeb5]",
+      "metadata": {
+        "window_start": "2026-12-02T16:07:30.484031+00:00",
+        "window_end": "2026-12-02T16:10:30.484031+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:30.516617Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-7b472c67]",
+      "metadata": {
+        "window_start": "2026-12-02T16:07:30.509942+00:00",
+        "window_end": "2026-12-02T16:10:30.509942+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:33.455078Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:10:33.485564Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'cart', 'window_minutes': 5, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-4edd79b0]",
+      "metadata": {
+        "window_start": "2026-12-02T16:05:33.461504+00:00",
+        "window_end": "2026-12-02T16:10:33.461504+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:33.521662Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'checkout', 'window_minutes': 5, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-b74fac36]",
+      "metadata": {
+        "window_start": "2026-12-02T16:05:33.488911+00:00",
+        "window_end": "2026-12-02T16:10:33.488911+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:33.536194Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'cart', 'window_minutes': 5, 'min_severity': 'WARN', 'limit': 20}) -> ok [ev-query_logs-9625edcf]",
+      "metadata": {
+        "window_start": "2026-12-02T16:05:33.526808+00:00",
+        "window_end": "2026-12-02T16:10:33.526808+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:38.339417Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 1 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:10:38.409859Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'cart', 'window_minutes': 5}) -> ok [ev-service_health-0f582c96]",
+      "metadata": {
+        "window_start": "2026-12-02T16:05:38.349913+00:00",
+        "window_end": "2026-12-02T16:10:38.349913+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:10:41.801578Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: cart (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:10:41.801651Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 4 model calls, 7 tool calls, 35.1s",
+      "metadata": {
+        "model_calls": 4,
+        "tool_calls": 7,
+        "tool_requests_rejected": 0,
+        "tokens": 33496,
+        "elapsed_s": 35.08,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 7,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-770105aa",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:07:30.447673Z",
+        "end_time": "2026-12-02T16:10:30.447673Z"
+      },
+      "collection_time": "2026-12-02T16:10:30.476344Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "checkout: error_rate up 0.000 -> 0.300",
+            "cart: error_rate up 0.000 -> 0.120",
+            "frontend: error_rate up 0.004 -> 0.040"
+          ],
+          "operations_changed": [
+            "cart \"oteldemo.CartService/EmptyCart\": error_rate up 0.000 -> 1.000 (now 0.300 req/s, error_rate 1.000, p95 14 ms)",
+            "checkout \"checkout.Handle\": error_rate up 0.000 -> 0.300 (now 0.300 req/s, error_rate 0.300, p95 320 ms)"
+          ],
+          "services": [
+            {
+              "service": "checkout",
+              "request_rate": 0.3,
+              "error_rate": 0.3,
+              "p95_ms": 320.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.300"
+              ]
+            },
+            {
+              "service": "cart",
+              "request_rate": 2.0,
+              "error_rate": 0.12,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.120"
+              ]
+            },
+            {
+              "service": "frontend",
+              "request_rate": 5.0,
+              "error_rate": 0.04,
+              "p95_ms": 130.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.040"
+              ]
+            },
+            {
+              "service": "load-generator",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "frontend-proxy",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "payment",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": []
+            },
+            {
+              "service": "product-catalog",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "currency",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "shipping",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "quote",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "email",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "recommendation",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "ad",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "image-provider",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "accounting",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "fraud-detection",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-overview-770105aa.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-d50ffeb5",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:07:30.484031Z",
+        "end_time": "2026-12-02T16:10:30.484031Z"
+      },
+      "collection_time": "2026-12-02T16:10:30.500390Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "accounting",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "ad",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "cart",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "checkout",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "currency",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "email",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "fraud-detection",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend-proxy",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "image-provider",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "load-generator",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "payment",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "postgresql",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "product-catalog",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "quote",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "recommendation",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "shipping",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "valkey-cart",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [
+            "jaeger",
+            "opensearch",
+            "otel-collector",
+            "prometheus"
+          ],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-resource_overview-d50ffeb5.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-7b472c67",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:07:30.509942Z",
+        "end_time": "2026-12-02T16:10:30.509942Z"
+      },
+      "collection_time": "2026-12-02T16:10:30.511903Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:07:30' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:37:30' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "cart",
+              "severity": "ERROR",
+              "message": "Can't access cart storage",
+              "count_now": 20,
+              "count_last_33m": 120,
+              "first_seen_min_ago": 3.5,
+              "last_seen_min_ago": 0.5,
+              "started_recently": true
+            },
+            {
+              "service": "load-generator",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.5,
+              "last_seen_min_ago": 0.5,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-log_overview-7b472c67.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-4edd79b0",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "cart",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:05:33.461504Z",
+        "end_time": "2026-12-02T16:10:33.461504Z"
+      },
+      "collection_time": "2026-12-02T16:10:33.478169Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"cart\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:05:33Z\", \"query.start_time_max\": \"2026-12-02T16:10:33Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"cart\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:05:33Z\", \"query.start_time_max\": \"2026-12-02T16:10:33Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 9,
+          "error_origin_counts": {
+            "cart": 6
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 9,
+            "frontend -> checkout": 6,
+            "checkout -> cart": 6,
+            "frontend -> cart": 3
+          },
+          "patterns": [
+            {
+              "count": 6,
+              "origin_service": "cart",
+              "origin_operation": "cart.Handle",
+              "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 44,
+              "example_trace_ids": [
+                "ffb3d4cfe299f5284bb21192973372c2",
+                "b3fc7196bc90aa40c258ad5fd6eb966b",
+                "b7a11ea86ff908fac13f67e8829f1132"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "ffb3d4cfe299f5284bb21192973372c2",
+              "age_s": 44,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "cart",
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "cart",
+                "operation": "cart.Handle",
+                "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+                "span_id": "5e8f5f49426e5203"
+              }
+            },
+            {
+              "trace_id": "b3fc7196bc90aa40c258ad5fd6eb966b",
+              "age_s": 58,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "cart",
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "cart",
+                "operation": "cart.Handle",
+                "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+                "span_id": "809dafc0136eb8bb"
+              }
+            },
+            {
+              "trace_id": "b7a11ea86ff908fac13f67e8829f1132",
+              "age_s": 72,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "cart",
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "cart",
+                "operation": "cart.Handle",
+                "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+                "span_id": "e8292f990f13ca31"
+              }
+            }
+          ],
+          "more_traces": "3 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "ffb3d4cfe299f5284bb21192973372c2",
+        "b3fc7196bc90aa40c258ad5fd6eb966b",
+        "b7a11ea86ff908fac13f67e8829f1132",
+        "07ad6deb8fe87b562961ad8d98cb3a9c",
+        "19fa17e9c9e9f460cd2f9fb9e083f035",
+        "f80989baa2e318ebb3ca2fb679fc8b7b"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-search_traces-4edd79b0.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-b74fac36",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:05:33.488911Z",
+        "end_time": "2026-12-02T16:10:33.488911Z"
+      },
+      "collection_time": "2026-12-02T16:10:33.512580Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:05:33Z\", \"query.start_time_max\": \"2026-12-02T16:10:33Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:05:33Z\", \"query.start_time_max\": \"2026-12-02T16:10:33Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 15,
+          "error_origin_counts": {
+            "cart": 6
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 15,
+            "frontend -> checkout": 15,
+            "checkout -> cart": 6,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3,
+            "checkout -> email": 3
+          },
+          "patterns": [
+            {
+              "count": 6,
+              "origin_service": "cart",
+              "origin_operation": "cart.Handle",
+              "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 44,
+              "example_trace_ids": [
+                "ffb3d4cfe299f5284bb21192973372c2",
+                "b3fc7196bc90aa40c258ad5fd6eb966b",
+                "b7a11ea86ff908fac13f67e8829f1132"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "ffb3d4cfe299f5284bb21192973372c2",
+              "age_s": 44,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "cart",
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "cart",
+                "operation": "cart.Handle",
+                "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+                "span_id": "5e8f5f49426e5203"
+              }
+            },
+            {
+              "trace_id": "b3fc7196bc90aa40c258ad5fd6eb966b",
+              "age_s": 58,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "cart",
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "cart",
+                "operation": "cart.Handle",
+                "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+                "span_id": "809dafc0136eb8bb"
+              }
+            },
+            {
+              "trace_id": "b7a11ea86ff908fac13f67e8829f1132",
+              "age_s": 72,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "cart",
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "cart",
+                "operation": "cart.Handle",
+                "error_message": "Can't access cart storage. System.ApplicationException: Wasn't able to connect to redis",
+                "span_id": "e8292f990f13ca31"
+              }
+            }
+          ],
+          "more_traces": "3 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "ffb3d4cfe299f5284bb21192973372c2",
+        "b3fc7196bc90aa40c258ad5fd6eb966b",
+        "b7a11ea86ff908fac13f67e8829f1132",
+        "07ad6deb8fe87b562961ad8d98cb3a9c",
+        "19fa17e9c9e9f460cd2f9fb9e083f035",
+        "f80989baa2e318ebb3ca2fb679fc8b7b"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-search_traces-b74fac36.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-9625edcf",
+      "status": "ok",
+      "source": "opensearch",
+      "service": "cart",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:05:33.526808Z",
+        "end_time": "2026-12-02T16:10:33.526808Z"
+      },
+      "collection_time": "2026-12-02T16:10:33.530784Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'cart' and `@timestamp` >= '2026-12-02 16:05:33' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": {
+          "min_severity": "WARN",
+          "count": 10,
+          "lines": [
+            {
+              "time": "2026-12-02 16:10:02.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "635c245a7e3d05b2bbd9d95efe9b8bb0",
+              "log_id": "5e72d051c1fefb4e98ee"
+            },
+            {
+              "time": "2026-12-02 16:09:50.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "78b393abc649bc0a3dd021fab768e432",
+              "log_id": "c43b5db5e281dbeeb8a1"
+            },
+            {
+              "time": "2026-12-02 16:09:38.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "e795a053abba402590dc47f02ff0bbf9",
+              "log_id": "263fe8893a0c6b056c89"
+            },
+            {
+              "time": "2026-12-02 16:09:26.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "ab3ab6e43699abfd66dea0a7e9afd1df",
+              "log_id": "58f512776a5802ac7452"
+            },
+            {
+              "time": "2026-12-02 16:09:14.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "0ce0cf60f5691053ecb4a23abfa07c03",
+              "log_id": "6e9c0fedf7395411de42"
+            },
+            {
+              "time": "2026-12-02 16:09:02.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "faca003307d1be1da9baa95de348e4dd",
+              "log_id": "3466ca9eda3f53e3611a"
+            },
+            {
+              "time": "2026-12-02 16:08:50.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "87cbdb7dbf6af90eec77bbf0097353f6",
+              "log_id": "20ea5100424067250fb7"
+            },
+            {
+              "time": "2026-12-02 16:08:38.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "4fa74edd10078ae4988d955133a0b08c",
+              "log_id": "9ee76a5313f24d552a16"
+            },
+            {
+              "time": "2026-12-02 16:08:26.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "b3c1b57908f09fa7f0dc236c3ef210ba",
+              "log_id": "2ab2ad5af45c210d9dcb"
+            },
+            {
+              "time": "2026-12-02 16:08:14.972",
+              "severity": "ERROR",
+              "body": "Can't access cart storage",
+              "trace_id": "1b2294466f5c35c8308f61b8cd036f1f",
+              "log_id": "9dd7bfc7aa27fd05b6cf"
+            }
+          ]
+        },
+        "excerpt": "Can't access cart storage",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "0ce0cf60f5691053ecb4a23abfa07c03",
+        "1b2294466f5c35c8308f61b8cd036f1f",
+        "4fa74edd10078ae4988d955133a0b08c",
+        "635c245a7e3d05b2bbd9d95efe9b8bb0",
+        "78b393abc649bc0a3dd021fab768e432",
+        "87cbdb7dbf6af90eec77bbf0097353f6",
+        "ab3ab6e43699abfd66dea0a7e9afd1df",
+        "b3c1b57908f09fa7f0dc236c3ef210ba",
+        "e795a053abba402590dc47f02ff0bbf9",
+        "faca003307d1be1da9baa95de348e4dd"
+      ],
+      "log_ids": [
+        "5e72d051c1fefb4e98ee",
+        "c43b5db5e281dbeeb8a1",
+        "263fe8893a0c6b056c89",
+        "58f512776a5802ac7452",
+        "6e9c0fedf7395411de42",
+        "3466ca9eda3f53e3611a",
+        "20ea5100424067250fb7",
+        "9ee76a5313f24d552a16",
+        "2ab2ad5af45c210d9dcb",
+        "9dd7bfc7aa27fd05b6cf"
+      ],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-query_logs-9625edcf.json"
+    },
+    {
+      "evidence_id": "ev-service_health-0f582c96",
+      "status": "ok",
+      "source": "derived",
+      "service": "cart",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:05:38.349913Z",
+        "end_time": "2026-12-02T16:10:38.349913Z"
+      },
+      "collection_time": "2026-12-02T16:10:38.404384Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 2.0,
+            "error_rate": 0.12,
+            "p95_latency_ms": 14.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-cart-app-errors-r3\\evidence\\ev-service_health-0f582c96.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "cart",
+    "suspected_cause": "cart service error rate rose to 12.0% with 100% errors on EmptyCart due to 'Can't access cart storage' (System.ApplicationException: Wasn't able to connect to redis), causing cascading failures in checkout and frontend.",
+    "supporting_evidence_ids": [
+      "ev-overview-770105aa",
+      "ev-log_overview-7b472c67",
+      "ev-search_traces-4edd79b0",
+      "ev-query_logs-9625edcf"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [
+      "checkout - error rate up 0.000 -> 0.300 due to downstream cart failures",
+      "frontend - error rate up 0.004 -> 0.040 due to downstream cart failures"
+    ],
+    "uncertainty": "Telemetry cannot determine why the connection to redis failed from within the cart application.",
+    "confidence_label": "high",
+    "next_step": "Check Valky-cart storage connectivity and redis health."
+  },
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

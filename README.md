@@ -50,16 +50,27 @@ More detail: [INTEGRATION.md](INTEGRATION.md) (full chain), [docs/ACTION_API_ARC
 
 Full numbers and method: [EVALUATION.md](EVALUATION.md). Raw logs: [evals/results/](evals/results/).
 
-| Test | Result |
-|---|---|
-| 10 simulated incidents × 4 runs (incl. invented service names) | **40 / 40** correct, 0 confident-and-wrong |
-| Live demo, latest run per case: 5 crashed services + 2 no-fault runs (23–25 Nov) | **7 / 7** pass: every crash found (median ~1 min), right service, right fix, 0 false alarms |
-| Detector replays of recorded live data with the current rules | 24 Nov: 0 false alarms; 22 Nov: 18 / 18 faults detected, 1 false alarm |
-| Automated tests (`pytest`) | 341 pass |
+Every part of the chain was tested again on the final code on 2-5 Dec 2026 (EVALUATION.md, sections 4 and 5):
 
-What the results do **not** show: each live case ran once or twice on one laptop, the feature-flag faults
-(partial failures, slowdowns) have not been re-run live with the current rules, and the agent depends on one free LLM
-provider (Gemini). Details in [EVALUATION.md](EVALUATION.md).
+| Part | Test | Result |
+|---|---|---|
+| Whole chain | `docker stop cart` on the live shop, `watch --execute`, a person approves | diagnosed in 28 s, approved, restarted, **VERIFIED_RECOVERY** 4.6 min after the alert |
+| Detect + diagnose | Feature-flag faults on the live shop (partial failures, slowdowns, leaks, CPU, flood) + stopped services + no-fault runs | **15 / 18** pass; 0 confident-and-wrong after one fix. Misses: a fault too small to alert on (diagnosis still right), one that barely fires in this shop, a database lock blamed on the database. 2 more flags never took effect in this demo, 2 need Kafka |
+| Detect | 5 services crashed on the live shop | **5 / 5** found, median 81 s |
+| Detect | No-fault runs on the live shop | **2 / 2** without a false alarm |
+| Detect | Replay of 15 h of recorded normal traffic | **3** false alarms, all in one slow spell after a laptop wake-up (old rules: 21) |
+| Diagnose | 11 simulated incidents × 4 runs, incl. invented names and a prompt-injection attack | **43 / 44**, the miss was a laptop standby (re-run 3/3); 0 confident-and-wrong |
+| Diagnose | The 5 live crashes | **5 / 5** right service, all high confidence |
+| Propose a fix | Planner tests + every simulated and live run | right in every case |
+| Approve and execute | 21 attacks on the real Action API (bad tokens, forged approvals, wrong codes, kill switch...) | **21 / 21** refused, nothing executed |
+| Verify | Service left stopped, then restarted, on the live shop (2 services) | NOT_RECOVERED, then VERIFIED_RECOVERY, both times |
+| Report and Grafana | Schema check of every report; Grafana read back through its API | **203 / 203** valid; every diagnosis in Grafana |
+| Install | Fresh clone from GitHub on Python 3.11 (Linux container) | all tests pass, 85% coverage |
+| Automated tests (`pytest`, Windows) | | **354** pass, 1 skipped |
+
+What the results do **not** show: each live case ran once or twice on one laptop; the Kafka faults were not run;
+small faults (about 1 failed call per 2 minutes) are not alerted on by design; and the agent depends on one free LLM
+provider (Gemini; one live case escalated during a Gemini outage). Details in [EVALUATION.md](EVALUATION.md).
 
 ---
 
@@ -146,10 +157,13 @@ Each investigation writes `runs/<id>/` containing:
 | What | Command | Needs |
 |---|---|---|
 | Unit and end-to-end tests (simulated telemetry, no LLM) | `python -m pytest -q tests` | nothing |
-| Full agent on 10 simulated incidents | `python evals/run_scenarios.py` (add `--rename` for invented names) | LLM key |
+| Full agent on 11 simulated incidents (incl. a prompt-injection attack) | `python evals/run_scenarios.py` (add `--rename` for invented names) | LLM key |
 | Tools-only ceiling (fixed policy, no LLM) | `python evals/run_scenarios.py --mode oracle` | nothing |
 | Live suite: inject real faults, detect, investigate, score | `python evals/live_suite.py --run ID [--only S1 S2] [--flags file]`; resume with the same ID | running demo |
-| Replay the detector on recorded Prometheus data | `python evals/replay_detector.py --date YYYY-MM-DD` | running demo with history |
+| Replay the detector on recorded Prometheus data | `python evals/replay_detector.py --date YYYY-MM-DD --start HH:MM --end HH:MM [--fault HH:MM-HH:MM]` | running demo with history |
+| Recovery check on the live shop (stops, then starts one service) | `python evals/live_verify.py --service cart` | running demo |
+| Attack the Action API (isolated server, simulated executor, nothing runs) | `python evals/live_action_api_security.py` | nothing |
+| One metrics table from simulated and live results | `python evals/proof_metrics.py --sim evals/results/proof-20261202 --live evals/results/suite-20261202` | - |
 
 The simulator (`evals/sim_world.py`) answers the agent's real Prometheus / Jaeger / OpenSearch HTTP queries, so
 everything above the HTTP layer is the real agent. The live suite marks a case INVALID (not counted, re-run on resume)
@@ -177,7 +191,7 @@ if the laptop slept during it.
 | Data contracts | Pydantic, JSON Schema | Every report, evidence item and Action API request is validated |
 | Action API | Python standard-library HTTP server | Small and auditable. It is the only process allowed to touch Docker |
 | Dashboards | Grafana (own container) | Shows every stage of an incident next to the demo's metrics |
-| Tests | pytest | 341 tests, no network or LLM needed |
+| Tests | pytest | 355 tests, no network or LLM needed |
 
 ## Project layout
 

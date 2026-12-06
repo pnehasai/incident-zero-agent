@@ -20,6 +20,11 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 STRONG_RESOURCE_SEVERITY = 3
+# A latency-only change counts as current only at a level the detector would alert on (detector.P95_MIN_MS, a test
+# keeps them equal) and measured over enough requests: below ~20 requests a p95 is just the slowest one or two.
+# 3 Dec live run (F13): email "p95 up 300 -> 860 ms" from ~5 requests outranked the real 3.4 s proxy delay.
+LATENCY_FLOOR_MS = 1000
+MIN_LATENCY_REQUESTS = 20
 SOURCE_OF = {"overview": "prometheus", "resource_overview": "prometheus", "query_metrics": "prometheus",
              "service_health": "prometheus", "search_traces": "jaeger", "query_logs": "opensearch",
              "log_overview": "opensearch"}
@@ -30,6 +35,7 @@ class Candidate:
     service: str
     direct: list[str] = field(default_factory=list)
     current: list[str] = field(default_factory=list)
+    minor: list[str] = field(default_factory=list)  # latency-only changes below the alert level: listed, not ranked
     old: list[str] = field(default_factory=list)
     symptom_of: dict[str, int] = field(default_factory=dict)
     own_origin_traces: int = 0
@@ -102,6 +108,25 @@ def _lead(text: str) -> str:
     return re.split(r'[\s:"]', str(text).strip(), maxsplit=1)[0]
 
 
+def _window_s(ev: Any) -> float:
+    w = getattr(ev, "event_time_window", None)
+    try:
+        return max((w.end_time - w.start_time).total_seconds(), 1.0)
+    except (AttributeError, TypeError):
+        return 180.0  # the tools' default 3-min window
+
+
+def _minor_latency(text: str, rate: float | None, window_s: float) -> bool:
+    """A change that is only a p95 rise, to below the alert level or measured over too few requests."""
+    change = text.split(" (now ", 1)[0]  # operation lines end with the current levels, error_rate included
+    if "p95 up" not in change or "error_rate" in change:
+        return False
+    m = re.search(r"p95 up \d+(?:\.\d+)? -> (\d+(?:\.\d+)?) ms", text)
+    if m and float(m.group(1)) < LATENCY_FLOOR_MS:
+        return True
+    return rate is not None and rate * window_s < MIN_LATENCY_REQUESTS
+
+
 def observed_services(evidence: Iterable[Any]) -> set[str]:
     """Services the telemetry itself reports (per-service evidence, overview rows, container rows)."""
     out: set[str] = set()
@@ -135,13 +160,21 @@ def build(evidence: Iterable[Any], known: set[str] | None = None) -> dict[str, C
             continue
         v = _value(ev)
         if ev.tool == "overview":
+            rates = {r.get("service"): r.get("request_rate") for r in v.get("services") or [] if isinstance(r, dict)}
+            win = _window_s(ev)
             for key in ("changed_since_previous_window", "operations_changed"):
                 for x in v.get(key) or []:
                     x = str(x)
                     if x.startswith(("NO BASELINE", "no ")):
                         continue
                     if (cand := c(_lead(x))) is not None:
-                        cand.add("current", x[:160], ev)
+                        now = re.search(r"\(now (\d+(?:\.\d+)?) req/s", x)
+                        rate = float(now.group(1)) if now else rates.get(cand.service)
+                        if _minor_latency(x, rate, win):
+                            cand.minor.append(x[:160])
+                            cand.evidence_ids.add(ev.evidence_id)
+                        else:
+                            cand.add("current", x[:160], ev)
             for key in ("recovering_since_previous_window", "operations_recovering"):
                 for x in v.get(key) or []:
                     if (cand := c(_lead(str(x)))) is not None:
@@ -201,11 +234,22 @@ def build(evidence: Iterable[Any], known: set[str] | None = None) -> dict[str, C
             for svc, n in (v.get("calls_with_no_response_from") or {}).items():
                 if (cand := c(svc)) is not None:
                     cand.add("direct", f"{n} call(s) to it got no response (searched from {ev.service})", ev)
+            # Slow paths shorter than the alert level are ordinary request times, not a fault (F13: one 874 ms email
+            # call). Durations come from patterns; older outputs without them keep the counts as they were.
+            fast = {}
+            for _, slow, _, n in groups:
+                if slow.get("service") and (slow.get("duration_ms") or LATENCY_FLOOR_MS) < LATENCY_FLOOR_MS:
+                    fast[slow["service"]] = fast.get(slow["service"], 0) + n
             for svc, n in (v.get("latency_origin_counts") or {}).items():
                 name = svc.replace(" (unexplained)", "")
                 if (cand := c(name)) is not None:
                     tag = " (time not explained by finished spans)" if name != svc else ""
-                    cand.add("current", f"slow path ends here in {n} trace(s){tag}", ev)
+                    text = f"slow path ends here in {n} trace(s){tag}"
+                    if fast.get(name, 0) >= n:
+                        cand.minor.append(f"{text}, each under {LATENCY_FLOOR_MS} ms")
+                        cand.evidence_ids.add(ev.evidence_id)
+                    else:
+                        cand.add("current", text, ev)
         elif ev.tool == "query_logs" and ev.service:
             if (cand := c(ev.service)) is not None and (v.get("count") or 0) > 0:
                 lines = v.get("lines") or []
@@ -215,7 +259,8 @@ def build(evidence: Iterable[Any], known: set[str] | None = None) -> dict[str, C
 
 
 def rank(evidence: Iterable[Any], known: set[str] | None = None) -> list[Candidate]:
-    return sorted((x for x in build(evidence, known).values() if x.direct or x.current or x.old or x.symptom_of),
+    return sorted((x for x in build(evidence, known).values()
+                   if x.direct or x.current or x.minor or x.old or x.symptom_of),
                   key=lambda x: x.key(), reverse=True)
 
 
@@ -234,7 +279,9 @@ def summary(evidence: Iterable[Any], limit: int = 6, known: set[str] | None = No
                      + (f"; its newest log message began {x.newest_min} min ago" if x.newest_min is not None else "")
                      + ("; its log messages all began long ago or stopped (lowered one tier)" if x.started_before else "")
                      + ("; mostly a symptom of another service (lowered one tier)" if x.mostly_symptom else "") + "]")
-        for label, items in (("direct", x.direct), ("current", x.current), ("old", x.old)):
+        for label, items in (("direct", x.direct), ("current", x.current),
+                             (f"minor (latency below {LATENCY_FLOOR_MS} ms or from < {MIN_LATENCY_REQUESTS} requests, "
+                              "not ranked)", x.minor), ("old", x.old)):
             for it in items[:3]:
                 lines.append(f"   {label}: {it}")
         if x.symptom_of:

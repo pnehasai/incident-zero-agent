@@ -97,3 +97,35 @@ def test_nothing_named_from_the_inventory_is_left_to_other_gates():
     evidence = [ev("resource_overview", {"flagged": [{"container": "svc-a", "reasons": ["crash loop"], "severity": 4}]})]
     assert candidates.consistency(diag("network partition"), evidence, KNOWN) is None
     assert "svc-a" in candidates.consistency(diag("svc-c"), evidence, KNOWN)  # known but without evidence
+
+
+def test_small_latency_changes_are_listed_but_not_ranked():
+    # Live 3 Dec (F13): a 3.4 s delay at the edge lost to a callee whose p95 rose to 860 ms on ~5 requests.
+    evidence = [
+        ev("overview", {
+            "changed_since_previous_window": ["svc-c: p95 up 300 -> 860 ms", "gateway: p95 up 196 -> 2332 ms"],
+            "operations_changed": [
+                'svc-c "POST /send": p95 up 350 -> 930 ms (now 0.042 req/s, error_rate 0.000, p95 930 ms)',
+                'svc-a "PlaceOrder": p95 up 750 -> 1790 ms (now 0.042 req/s, error_rate 0.000, p95 1790 ms)',
+                'gateway "GET": p95 up 103 -> 3365 ms (now 7.007 req/s, error_rate 0.000, p95 3365 ms)'],
+            "services": [{"service": "svc-c", "request_rate": 0.17}, {"service": "gateway", "request_rate": 14.4}]}),
+        ev("search_traces", {"patterns": [{"count": 1, "latency_origin": {"service": "svc-c", "duration_ms": 874}}],
+                             "latency_origin_counts": {"svc-c (unexplained)": 1}}, service="svc-a", source="jaeger"),
+    ]
+    ranked = {x.service: x for x in candidates.rank(evidence, KNOWN)}
+    assert candidates.rank(evidence, KNOWN)[0].service == "gateway" and ranked["gateway"].tier == 1
+    assert ranked["svc-c"].tier == 0 and len(ranked["svc-c"].minor) == 3   # below 1 s: shown, not ranked
+    assert ranked["svc-a"].tier == 0 and ranked["svc-a"].minor             # 1.8 s but from ~8 requests
+    assert "minor" in candidates.summary(evidence, known=KNOWN)
+    assert "gateway" in candidates.consistency(diag("svc-c"), evidence, KNOWN)
+
+
+def test_error_changes_are_never_minor():
+    evidence = [ev("overview", {"operations_changed": [
+        'svc-b "GET /x": error_rate up 0.000 -> 0.400; p95 up 100 -> 300 ms (now 0.05 req/s, error_rate 0.400, p95 300 ms)']})]
+    assert candidates.rank(evidence, KNOWN)[0].current
+
+
+def test_latency_floor_matches_the_detector():
+    import detector
+    assert candidates.LATENCY_FLOOR_MS == detector.P95_MIN_MS

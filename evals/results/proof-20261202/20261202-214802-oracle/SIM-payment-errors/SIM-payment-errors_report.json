@@ -1,0 +1,1342 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-payment-errors",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-payment-errors",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: error rate of checkout is 45.0% (its 30-min baseline 0.0%); error rate of frontend is 3.0% (its 30-min baseline 0.4%); error rate of frontend-proxy is 2.5% (its 30-min baseline 0.4%); error rate of payment is 50.0% (its 30-min baseline 0.0%)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:18:02.644340Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:15:02.644340Z",
+      "end_time": "2026-12-02T16:18:02.644340Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:18:02.672504Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:02.672532Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:02.714858Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:02.855023Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-f17e51c2]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:02.729715+00:00",
+        "window_end": "2026-12-02T16:18:02.729715+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:02.914279Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-098d3925]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:02.858997+00:00",
+        "window_end": "2026-12-02T16:18:02.858997+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:02.942390Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-b3480734]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:02.924573+00:00",
+        "window_end": "2026-12-02T16:18:02.924573+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:02.973101Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 4 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.010276Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'payment', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-d29a6ac6]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:02.977032+00:00",
+        "window_end": "2026-12-02T16:18:02.977032+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.058016Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'checkout', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-8ad89fb7]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.015484+00:00",
+        "window_end": "2026-12-02T16:18:03.015484+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.083376Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'payment', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> ok [ev-query_logs-6c0267a5]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.066547+00:00",
+        "window_end": "2026-12-02T16:18:03.066547+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.232298Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'payment', 'window_minutes': 3}) -> ok [ev-service_health-09c0e8c7]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.090726+00:00",
+        "window_end": "2026-12-02T16:18:03.090726+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.259859Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: payment (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.259965Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 3 model calls, 7 tool calls, 0.6s",
+      "metadata": {
+        "model_calls": 3,
+        "tool_calls": 7,
+        "tool_requests_rejected": 0,
+        "tokens": 0,
+        "elapsed_s": 0.59,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 7,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-f17e51c2",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:02.729715Z",
+        "end_time": "2026-12-02T16:18:02.729715Z"
+      },
+      "collection_time": "2026-12-02T16:18:02.830825Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "payment: error_rate up 0.000 -> 0.500",
+            "checkout: error_rate up 0.000 -> 0.450",
+            "frontend: error_rate up 0.004 -> 0.030",
+            "frontend-proxy: error_rate up 0.004 -> 0.025"
+          ],
+          "operations_changed": [
+            "payment \"payment.Handle\": error_rate up 0.000 -> 0.500 (now 0.300 req/s, error_rate 0.500, p95 22 ms)",
+            "checkout \"checkout.Handle\": error_rate up 0.000 -> 0.450 (now 0.300 req/s, error_rate 0.450, p95 420 ms)"
+          ],
+          "services": [
+            {
+              "service": "payment",
+              "request_rate": 0.3,
+              "error_rate": 0.5,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.500"
+              ]
+            },
+            {
+              "service": "checkout",
+              "request_rate": 0.3,
+              "error_rate": 0.45,
+              "p95_ms": 420.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.450"
+              ]
+            },
+            {
+              "service": "frontend",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 130.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.030"
+              ]
+            },
+            {
+              "service": "frontend-proxy",
+              "request_rate": 6.0,
+              "error_rate": 0.025,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.025"
+              ]
+            },
+            {
+              "service": "load-generator",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "cart",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "product-catalog",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "currency",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "shipping",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "quote",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "email",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "recommendation",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "ad",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "image-provider",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "accounting",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "fraud-detection",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-overview-f17e51c2.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-098d3925",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:02.858997Z",
+        "end_time": "2026-12-02T16:18:02.858997Z"
+      },
+      "collection_time": "2026-12-02T16:18:02.907816Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "accounting",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "ad",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "cart",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "checkout",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "currency",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "email",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "fraud-detection",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend-proxy",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "image-provider",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "load-generator",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "payment",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "postgresql",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "product-catalog",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "quote",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "recommendation",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "shipping",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "valkey-cart",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [
+            "jaeger",
+            "opensearch",
+            "otel-collector",
+            "prometheus"
+          ],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-resource_overview-098d3925.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-b3480734",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:02.924573Z",
+        "end_time": "2026-12-02T16:18:02.924573Z"
+      },
+      "collection_time": "2026-12-02T16:18:02.930200Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:15:02' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:45:02' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "payment",
+              "severity": "ERROR",
+              "message": "Payment request failed. Invalid token.",
+              "count_now": 20,
+              "count_last_33m": 120,
+              "first_seen_min_ago": 2.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": true
+            },
+            {
+              "service": "checkout",
+              "severity": "WARN",
+              "message": "failed to charge card: Invalid token",
+              "count_now": 18,
+              "count_last_33m": 108,
+              "first_seen_min_ago": 2.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": true
+            },
+            {
+              "service": "load-generator",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-log_overview-b3480734.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-d29a6ac6",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "payment",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:02.977032Z",
+        "end_time": "2026-12-02T16:18:02.977032Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.000838Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"payment\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:02Z\", \"query.start_time_max\": \"2026-12-02T16:18:02Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"payment\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:02Z\", \"query.start_time_max\": \"2026-12-02T16:18:02Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 11,
+          "error_origin_counts": {
+            "payment": 8
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 11,
+            "frontend -> checkout": 11,
+            "checkout -> payment": 11
+          },
+          "patterns": [
+            {
+              "count": 8,
+              "origin_service": "payment",
+              "origin_operation": "payment.Handle",
+              "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 13,
+              "example_trace_ids": [
+                "95677d7a160c791ec95bef5c9409f68b",
+                "b97afe9096408288a52120e18100d6f4",
+                "8befa164d6d6645e2428661cd5d2b839"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "95677d7a160c791ec95bef5c9409f68b",
+              "age_s": 13,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "payment.Handle",
+                "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+                "span_id": "8f0677d9f9db67b8"
+              }
+            },
+            {
+              "trace_id": "b97afe9096408288a52120e18100d6f4",
+              "age_s": 27,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "payment.Handle",
+                "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+                "span_id": "66e13054efcff17e"
+              }
+            },
+            {
+              "trace_id": "8befa164d6d6645e2428661cd5d2b839",
+              "age_s": 41,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "payment.Handle",
+                "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+                "span_id": "a52723aa935bcd26"
+              }
+            }
+          ],
+          "more_traces": "5 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "95677d7a160c791ec95bef5c9409f68b",
+        "b97afe9096408288a52120e18100d6f4",
+        "8befa164d6d6645e2428661cd5d2b839",
+        "5a9d003ae199fb64aadd96e9cd38897c",
+        "748484e2997b200e83f81d107def96cb",
+        "5d24b6b04967b1fa5991a55d90d7433d",
+        "ae4e442253658fd40163ab2e8398aee4",
+        "18672a729c4501b157b231643e5965d9"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-search_traces-d29a6ac6.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-8ad89fb7",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.015484Z",
+        "end_time": "2026-12-02T16:18:03.015484Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.047206Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 17,
+          "error_origin_counts": {
+            "payment": 8
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 17,
+            "frontend -> checkout": 17,
+            "checkout -> payment": 11,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3,
+            "checkout -> email": 3
+          },
+          "patterns": [
+            {
+              "count": 8,
+              "origin_service": "payment",
+              "origin_operation": "payment.Handle",
+              "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 14,
+              "example_trace_ids": [
+                "95677d7a160c791ec95bef5c9409f68b",
+                "b97afe9096408288a52120e18100d6f4",
+                "8befa164d6d6645e2428661cd5d2b839"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "95677d7a160c791ec95bef5c9409f68b",
+              "age_s": 14,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "payment.Handle",
+                "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+                "span_id": "8f0677d9f9db67b8"
+              }
+            },
+            {
+              "trace_id": "b97afe9096408288a52120e18100d6f4",
+              "age_s": 28,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "payment.Handle",
+                "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+                "span_id": "66e13054efcff17e"
+              }
+            },
+            {
+              "trace_id": "8befa164d6d6645e2428661cd5d2b839",
+              "age_s": 42,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "payment.Handle",
+                "error_message": "Payment request failed. Invalid token. app.loyalty.level=gold",
+                "span_id": "a52723aa935bcd26"
+              }
+            }
+          ],
+          "more_traces": "5 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "95677d7a160c791ec95bef5c9409f68b",
+        "b97afe9096408288a52120e18100d6f4",
+        "8befa164d6d6645e2428661cd5d2b839",
+        "5a9d003ae199fb64aadd96e9cd38897c",
+        "748484e2997b200e83f81d107def96cb",
+        "5d24b6b04967b1fa5991a55d90d7433d",
+        "ae4e442253658fd40163ab2e8398aee4",
+        "18672a729c4501b157b231643e5965d9"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-search_traces-8ad89fb7.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-6c0267a5",
+      "status": "ok",
+      "source": "opensearch",
+      "service": "payment",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.066547Z",
+        "end_time": "2026-12-02T16:18:03.066547Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.071918Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'payment' and `@timestamp` >= '2026-12-02 16:15:03' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": {
+          "min_severity": "WARN",
+          "count": 10,
+          "lines": [
+            {
+              "time": "2026-12-02 16:18:02.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "47c4fa7d7599e8dce7baaf68e112cdf0",
+              "log_id": "9d8a57ea69a5f6c08657"
+            },
+            {
+              "time": "2026-12-02 16:17:50.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "6944a44dcb8febed5c9a0ed15e901488",
+              "log_id": "b929dac2c3c817024173"
+            },
+            {
+              "time": "2026-12-02 16:17:38.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "da525b2be06d96cdf0b9b1b393bccc56",
+              "log_id": "88491dc031bd137c96b5"
+            },
+            {
+              "time": "2026-12-02 16:17:26.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "62358d949ac250cbc2e336bbb8105ee0",
+              "log_id": "8f1691073dd752aea101"
+            },
+            {
+              "time": "2026-12-02 16:17:14.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "adaa496e6245fb1d0f3cb3b7ba0b2bc2",
+              "log_id": "9c11245da3b44d60740c"
+            },
+            {
+              "time": "2026-12-02 16:17:02.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "5ecab020e6cd49a1a39a8bd24f30a50f",
+              "log_id": "9134641899eddd524e9e"
+            },
+            {
+              "time": "2026-12-02 16:16:50.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "d3202fa4f53c39d9bd8aaf87c8baab71",
+              "log_id": "e7ee073f73aa017fea46"
+            },
+            {
+              "time": "2026-12-02 16:16:38.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "1b339ae31a95d5bc3b3b5bd64200f85b",
+              "log_id": "7fa57071ca0f321da736"
+            },
+            {
+              "time": "2026-12-02 16:16:26.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "c39a59594fddd715e4044d09ac2504fb",
+              "log_id": "0ba81c8ce1ab87b9d5d8"
+            },
+            {
+              "time": "2026-12-02 16:16:14.506",
+              "severity": "ERROR",
+              "body": "Payment request failed. Invalid token.",
+              "trace_id": "8f38623f4cb23d49cd901558875d6e72",
+              "log_id": "6ddf7a7d7e13afefe89f"
+            }
+          ]
+        },
+        "excerpt": "Payment request failed. Invalid token.",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "1b339ae31a95d5bc3b3b5bd64200f85b",
+        "47c4fa7d7599e8dce7baaf68e112cdf0",
+        "5ecab020e6cd49a1a39a8bd24f30a50f",
+        "62358d949ac250cbc2e336bbb8105ee0",
+        "6944a44dcb8febed5c9a0ed15e901488",
+        "8f38623f4cb23d49cd901558875d6e72",
+        "adaa496e6245fb1d0f3cb3b7ba0b2bc2",
+        "c39a59594fddd715e4044d09ac2504fb",
+        "d3202fa4f53c39d9bd8aaf87c8baab71",
+        "da525b2be06d96cdf0b9b1b393bccc56"
+      ],
+      "log_ids": [
+        "9d8a57ea69a5f6c08657",
+        "b929dac2c3c817024173",
+        "88491dc031bd137c96b5",
+        "8f1691073dd752aea101",
+        "9c11245da3b44d60740c",
+        "9134641899eddd524e9e",
+        "e7ee073f73aa017fea46",
+        "7fa57071ca0f321da736",
+        "0ba81c8ce1ab87b9d5d8",
+        "6ddf7a7d7e13afefe89f"
+      ],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-query_logs-6c0267a5.json"
+    },
+    {
+      "evidence_id": "ev-service_health-09c0e8c7",
+      "status": "ok",
+      "source": "derived",
+      "service": "payment",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.090726Z",
+        "end_time": "2026-12-02T16:18:03.090726Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.212349Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 0.3,
+            "error_rate": 0.5,
+            "p95_latency_ms": 22.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-errors\\evidence\\ev-service_health-09c0e8c7.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "payment",
+    "suspected_cause": "failing spans originate here in 8 trace(s) (searched from payment); failing spans originate here in 8 trace(s) (searched from checkout); payment: error_rate up 0.000 -> 0.500",
+    "supporting_evidence_ids": [
+      "ev-log_overview-b3480734",
+      "ev-overview-f17e51c2",
+      "ev-query_logs-6c0267a5",
+      "ev-search_traces-8ad89fb7",
+      "ev-search_traces-d29a6ac6"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [],
+    "uncertainty": "cause inside the service unknown",
+    "confidence_label": "high",
+    "next_step": "inspect payment"
+  },
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

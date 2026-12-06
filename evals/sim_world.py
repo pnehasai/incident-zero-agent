@@ -133,6 +133,8 @@ class SimWorld:
         by_op = "span_name" in q
         if "histogram_quantile" in q:
             kind = "p95"
+        elif 'le="+Inf"' in q:
+            kind = "slow"  # requests slower than the detector's p95 floor in the window (detector "slow_calls")
         elif "STATUS_CODE_ERROR" in q and "/" in q:
             kind = "err"
         elif "STATUS_CODE_ERROR" in q:
@@ -148,7 +150,14 @@ class SimWorld:
                 continue
             if v["rate"] <= 0:
                 continue  # no traffic: no series
-            val = {"p95": v["p95"], "err": v["err"], "errors_per_s": v["err"] * v["rate"], "rate": v["rate"]}[kind]
+            if kind == "slow":
+                # a scripted slowdown is service-wide (every fault trace is slow): with the p95 over the floor, all
+                # requests of the window count as slow; under it, none
+                window = re.search(r"\[(\d+)m\]", q)
+                window_s = 60 * (int(window.group(1)) if window else 2)
+                val = v["rate"] * window_s if v["p95"] >= 1000 else 0.0
+            else:
+                val = {"p95": v["p95"], "err": v["err"], "errors_per_s": v["err"] * v["rate"], "rate": v["rate"]}[kind]
             if kind == "errors_per_s" and val <= 0:
                 continue
             labels: dict[str, str] = {}

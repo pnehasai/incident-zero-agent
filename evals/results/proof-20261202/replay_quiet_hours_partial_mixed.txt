@@ -1,0 +1,22 @@
+##### 2026-11-25 23:15-23:59
+
+=== baseline 30 min: 2 alert(s), 2 false alarm(s)
+  23:18:15 FALSE CPU of load-generator is 207% of a core (its 30-min average 13%)
+  23:55:00 FALSE p95 latency of checkout is 1.2 s (its 30-min baseline 0.2 s)
+##### 2026-11-26 11:05-11:50
+
+=== baseline 30 min: 1 alert(s), 1 false alarm(s)
+  11:07:15 FALSE CPU of load-generator is 209% of a core (its 30-min average 30%)
+##### 2026-11-26 19:25-20:35
+
+=== baseline 30 min: 2 alert(s), 2 false alarm(s)
+  19:26:15 FALSE CPU of load-generator is 199% of a core (its 30-min average 40%)
+  20:18:00 FALSE p95 latency of email is 1.2 s (its 30-min baseline 0.2 s)
+##### 2026-11-27 10:20-11:20
+
+=== baseline 30 min: 1 alert(s), 1 false alarm(s)
+  10:23:15 FALSE CPU of load-generator is 212% of a core (its 30-min average 22%)
+##### 2026-11-27 18:40-20:35
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-28 07:05-07:35

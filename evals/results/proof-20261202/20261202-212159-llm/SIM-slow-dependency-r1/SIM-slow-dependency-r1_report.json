@@ -1,0 +1,1491 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-slow-dependency-r1",
+  "status": "ESCALATED",
+  "incident": {
+    "id": "SIM-slow-dependency-r1",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: p95 latency of checkout is 4.5 s (its 30-min baseline 0.3 s); p95 latency of frontend is 1.8 s (its 30-min baseline 0.1 s); error rate of frontend-proxy is 3.0% (its 30-min baseline 0.4%); p95 latency of frontend-proxy is 2.5 s (its 30-min baseline 0.2 s); p95 latency of shipping is 4.2 s (its 30-min baseline 0.0 s)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T15:54:38.887247Z",
+    "observation_window": {
+      "start_time": "2026-12-02T15:51:38.887247Z",
+      "end_time": "2026-12-02T15:54:38.887247Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T15:54:45.799191Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T15:54:45.799207Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T15:54:52.204678Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T15:54:52.242301Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-ed32db09]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:52.206458+00:00",
+        "window_end": "2026-12-02T15:54:52.206458+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:52.263509Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-7dfbcba9]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:52.243653+00:00",
+        "window_end": "2026-12-02T15:54:52.243653+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:52.272177Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-6783faf4]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:52.264540+00:00",
+        "window_end": "2026-12-02T15:54:52.264540+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:53.912189Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T15:54:53.973411Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'frontend-proxy', 'window_minutes': 3, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-52857adf]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:53.916834+00:00",
+        "window_end": "2026-12-02T15:54:53.916834+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:53.989049Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'frontend-proxy', 'window_minutes': 3, 'errors_only': False, 'limit': 5}) -> ok [ev-search_traces-6d697613]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:53.975956+00:00",
+        "window_end": "2026-12-02T15:54:53.975956+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:54.008934Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'checkout', 'window_minutes': 3, 'errors_only': False, 'limit': 5}) -> ok [ev-search_traces-b8206d08]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:53.990389+00:00",
+        "window_end": "2026-12-02T15:54:53.990389+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:55.574838Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T15:54:55.580550Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'shipping', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> empty [ev-query_logs-44267c22]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:55.575530+00:00",
+        "window_end": "2026-12-02T15:54:55.575530+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:55.585977Z",
+      "status": "INVESTIGATING",
+      "description": "query_metrics({'service': 'shipping', 'metric': 'p95_latency_by_operation', 'window_minutes': 3}) -> ok [ev-query_metrics-54bef24c]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:55.581305+00:00",
+        "window_end": "2026-12-02T15:54:55.581305+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:55.626365Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'shipping', 'window_minutes': 3}) -> ok [ev-service_health-1cf3e9f6]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:55.586790+00:00",
+        "window_end": "2026-12-02T15:54:55.586790+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:57.953162Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T15:54:57.958848Z",
+      "status": "INVESTIGATING",
+      "description": "query_metrics({'service': 'quote', 'metric': 'p95_latency_ms', 'window_minutes': 3}) -> ok [ev-query_metrics-91c7751d]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:57.953942+00:00",
+        "window_end": "2026-12-02T15:54:57.953942+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:57.995487Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'quote', 'window_minutes': 3}) -> ok [ev-service_health-a9817583]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:57.959577+00:00",
+        "window_end": "2026-12-02T15:54:57.959577+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:54:58.006347Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'shipping', 'window_minutes': 3, 'errors_only': False, 'limit': 5}) -> ok [ev-search_traces-a9acce1f]",
+      "metadata": {
+        "window_start": "2026-12-02T15:51:57.996342+00:00",
+        "window_end": "2026-12-02T15:54:57.996342+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:00:30.605236Z",
+      "status": "ESCALATED",
+      "description": "Finished: model_error; 5 model calls, 12 tool calls, 344.8s",
+      "metadata": {
+        "model_calls": 5,
+        "tool_calls": 12,
+        "tool_requests_rejected": 0,
+        "tokens": 31293,
+        "elapsed_s": 344.81,
+        "terminal_reason": "model_error",
+        "evidence_count": 12,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-ed32db09",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:52.206458Z",
+        "end_time": "2026-12-02T15:54:52.206458Z"
+      },
+      "collection_time": "2026-12-02T15:54:52.234265Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "frontend-proxy: error_rate up 0.004 -> 0.030; p95 up 160 -> 2500 ms",
+            "shipping: p95 up 30 -> 4200 ms",
+            "checkout: p95 up 320 -> 4500 ms",
+            "frontend: p95 up 130 -> 1800 ms"
+          ],
+          "operations_changed": [
+            "frontend-proxy \"frontend-proxy.Handle\": p95 up 160 -> 2500 ms (now 6.000 req/s, error_rate 0.030, p95 2500 ms)",
+            "frontend \"frontend.Handle\": p95 up 130 -> 1800 ms (now 5.000 req/s, error_rate 0.004, p95 1800 ms)",
+            "checkout \"checkout.Handle\": p95 up 320 -> 4500 ms (now 0.300 req/s, error_rate 0.000, p95 4500 ms)",
+            "shipping \"shipping.Handle\": p95 up 30 -> 4200 ms (now 0.600 req/s, error_rate 0.000, p95 4200 ms)"
+          ],
+          "services": [
+            {
+              "service": "frontend-proxy",
+              "request_rate": 6.0,
+              "error_rate": 0.03,
+              "p95_ms": 2500.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.030",
+                "p95 up 160 -> 2500 ms"
+              ]
+            },
+            {
+              "service": "shipping",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 4200.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": [
+                "p95 up 30 -> 4200 ms"
+              ]
+            },
+            {
+              "service": "checkout",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 4500.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "p95 up 320 -> 4500 ms"
+              ]
+            },
+            {
+              "service": "frontend",
+              "request_rate": 5.0,
+              "error_rate": 0.004,
+              "p95_ms": 1800.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "p95 up 130 -> 1800 ms"
+              ]
+            },
+            {
+              "service": "load-generator",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "payment",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": []
+            },
+            {
+              "service": "cart",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "product-catalog",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "currency",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "quote",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "email",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "recommendation",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "ad",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "image-provider",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "accounting",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "fraud-detection",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-overview-ed32db09.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-7dfbcba9",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:52.243653Z",
+        "end_time": "2026-12-02T15:54:52.243653Z"
+      },
+      "collection_time": "2026-12-02T15:54:52.257728Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "accounting",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "ad",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "cart",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "checkout",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "currency",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "email",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "fraud-detection",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend-proxy",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "image-provider",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "load-generator",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "payment",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "postgresql",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "product-catalog",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "quote",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "recommendation",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "shipping",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "valkey-cart",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [
+            "jaeger",
+            "opensearch",
+            "otel-collector",
+            "prometheus"
+          ],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-resource_overview-7dfbcba9.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-6783faf4",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:52.264540Z",
+        "end_time": "2026-12-02T15:54:52.264540Z"
+      },
+      "collection_time": "2026-12-02T15:54:52.266894Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:51:52' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:21:52' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "load-generator",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.2,
+              "last_seen_min_ago": 0.2,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-log_overview-6783faf4.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-52857adf",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "frontend-proxy",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:53.916834Z",
+        "end_time": "2026-12-02T15:54:53.916834Z"
+      },
+      "collection_time": "2026-12-02T15:54:53.960635Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend-proxy\", \"query.num_traces\": 10, \"query.start_time_min\": \"2026-12-02T15:51:53Z\", \"query.start_time_max\": \"2026-12-02T15:54:53Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend-proxy\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T15:51:53Z\", \"query.start_time_max\": \"2026-12-02T15:54:53Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 26,
+          "error_origin_counts": {
+            "frontend-proxy": 6
+          },
+          "latency_origin_counts": {
+            "shipping (unexplained)": 6
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 26,
+            "frontend -> checkout": 15,
+            "checkout -> shipping": 9,
+            "shipping -> quote": 9,
+            "frontend -> product-catalog": 3,
+            "frontend -> cart": 3,
+            "checkout -> payment": 3,
+            "checkout -> email": 3,
+            "recommendation -> product-catalog": 3,
+            "frontend -> recommendation": 3,
+            "frontend -> ad": 2
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": "frontend-proxy",
+              "origin_operation": "frontend-proxy.Handle",
+              "error_message": "deadline exceeded while waiting for downstream",
+              "timed_out_waiting": true,
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "certainty": "unexplained"
+              },
+              "error_services": [
+                "frontend-proxy"
+              ],
+              "newest_age_s": 32,
+              "example_trace_ids": [
+                "f85a6c20be11ad24da4f648a4fad5b34",
+                "558fe3090217141fb2b432a470429ee0",
+                "f40181cc9400077544d2daebcda78c0c"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "f85a6c20be11ad24da4f648a4fad5b34",
+              "age_s": 32,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 4016.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "deadline exceeded while waiting for downstream",
+                  "duration_ms": 4016.0,
+                  "attributes": {
+                    "http.status_code": "504"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "frontend-proxy",
+                "operation": "frontend-proxy.Handle",
+                "error_message": "deadline exceeded while waiting for downstream",
+                "span_id": "b4b57025254399fa",
+                "timed_out_waiting": true,
+                "note": "this span failed because it waited too long; the time was spent in shipping (shipping.Handle), see latency_origin"
+              },
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "trace_duration_ms": 4016.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call shipping",
+                  "shipping: shipping.Handle"
+                ],
+                "certainty": "unexplained",
+                "note": "no finished child span explains this time: either work inside this service, or a downstream call still running (its span is not exported until it ends)"
+              }
+            },
+            {
+              "trace_id": "558fe3090217141fb2b432a470429ee0",
+              "age_s": 46,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 4016.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "deadline exceeded while waiting for downstream",
+                  "duration_ms": 4016.0,
+                  "attributes": {
+                    "http.status_code": "504"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "frontend-proxy",
+                "operation": "frontend-proxy.Handle",
+                "error_message": "deadline exceeded while waiting for downstream",
+                "span_id": "033ea776b3658872",
+                "timed_out_waiting": true,
+                "note": "this span failed because it waited too long; the time was spent in shipping (shipping.Handle), see latency_origin"
+              },
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "trace_duration_ms": 4016.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call shipping",
+                  "shipping: shipping.Handle"
+                ],
+                "certainty": "unexplained",
+                "note": "no finished child span explains this time: either work inside this service, or a downstream call still running (its span is not exported until it ends)"
+              }
+            },
+            {
+              "trace_id": "f40181cc9400077544d2daebcda78c0c",
+              "age_s": 60,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 4016.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "deadline exceeded while waiting for downstream",
+                  "duration_ms": 4016.0,
+                  "attributes": {
+                    "http.status_code": "504"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "frontend-proxy",
+                "operation": "frontend-proxy.Handle",
+                "error_message": "deadline exceeded while waiting for downstream",
+                "span_id": "85986e05c7e81293",
+                "timed_out_waiting": true,
+                "note": "this span failed because it waited too long; the time was spent in shipping (shipping.Handle), see latency_origin"
+              },
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "trace_duration_ms": 4016.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call shipping",
+                  "shipping: shipping.Handle"
+                ],
+                "certainty": "unexplained",
+                "note": "no finished child span explains this time: either work inside this service, or a downstream call still running (its span is not exported until it ends)"
+              }
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "f85a6c20be11ad24da4f648a4fad5b34",
+        "558fe3090217141fb2b432a470429ee0",
+        "f40181cc9400077544d2daebcda78c0c",
+        "31c25d59edcfea9f34ea65c72a663637",
+        "38906bf8fa8abb434f28a48572515231"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-search_traces-52857adf.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-6d697613",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "frontend-proxy",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:53.975956Z",
+        "end_time": "2026-12-02T15:54:53.975956Z"
+      },
+      "collection_time": "2026-12-02T15:54:53.982324Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend-proxy\", \"query.num_traces\": 5, \"query.start_time_min\": \"2026-12-02T15:51:53Z\", \"query.start_time_max\": \"2026-12-02T15:54:53Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 5,
+          "error_origin_counts": {},
+          "edges": {
+            "frontend-proxy -> frontend": 5,
+            "frontend -> product-catalog": 3,
+            "frontend -> cart": 2
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": null,
+              "origin_operation": null,
+              "error_message": null,
+              "error_services": [],
+              "newest_age_s": 25,
+              "example_trace_ids": [
+                "778f3b12adef7917aca873487b3a61eb",
+                "90dc7b83d893c8b426a34ace2277f50b",
+                "42d29038fc12be42ef0dc17abf123a09"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "778f3b12adef7917aca873487b3a61eb",
+              "age_s": 25,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 11.0,
+              "services": [
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            },
+            {
+              "trace_id": "90dc7b83d893c8b426a34ace2277f50b",
+              "age_s": 28,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 11.0,
+              "services": [
+                "cart",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            },
+            {
+              "trace_id": "42d29038fc12be42ef0dc17abf123a09",
+              "age_s": 39,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 11.0,
+              "services": [
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "778f3b12adef7917aca873487b3a61eb",
+        "90dc7b83d893c8b426a34ace2277f50b",
+        "42d29038fc12be42ef0dc17abf123a09",
+        "8e0ece079a547652e08c1806a7aa9e03",
+        "d22747d76b27df94c8af6c53c408b1d9"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-search_traces-6d697613.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-b8206d08",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:53.990389Z",
+        "end_time": "2026-12-02T15:54:53.990389Z"
+      },
+      "collection_time": "2026-12-02T15:54:54.000735Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 5, \"query.start_time_min\": \"2026-12-02T15:51:53Z\", \"query.start_time_max\": \"2026-12-02T15:54:53Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 5,
+          "error_origin_counts": {},
+          "edges": {
+            "frontend-proxy -> frontend": 5,
+            "frontend -> checkout": 5,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 2,
+            "shipping -> quote": 2
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": null,
+              "origin_operation": null,
+              "error_message": null,
+              "error_services": [],
+              "newest_age_s": 27,
+              "example_trace_ids": [
+                "a79cf7abf1c24fcf16813ec10b606ce8",
+                "66e11cb84fa1e8c3e71255c0d679b984",
+                "1ea8a03c5ee690ce6a5156258a459ca0"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "a79cf7abf1c24fcf16813ec10b606ce8",
+              "age_s": 27,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 19.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            },
+            {
+              "trace_id": "66e11cb84fa1e8c3e71255c0d679b984",
+              "age_s": 31,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            },
+            {
+              "trace_id": "1ea8a03c5ee690ce6a5156258a459ca0",
+              "age_s": 38,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "payment"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "a79cf7abf1c24fcf16813ec10b606ce8",
+        "66e11cb84fa1e8c3e71255c0d679b984",
+        "1ea8a03c5ee690ce6a5156258a459ca0",
+        "1df96056ee82446b6ab459303a6636f1",
+        "1bcd0f9fd97f0ad5f50edf1edff1eb3c"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-search_traces-b8206d08.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-44267c22",
+      "status": "empty",
+      "source": "opensearch",
+      "service": "shipping",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:55.575530Z",
+        "end_time": "2026-12-02T15:54:55.575530Z"
+      },
+      "collection_time": "2026-12-02T15:54:55.576499Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'shipping' and `@timestamp` >= '2026-12-02 15:51:55' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": null,
+        "excerpt": null,
+        "message": "no WARN+ logs in window"
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-query_logs-44267c22.json"
+    },
+    {
+      "evidence_id": "ev-query_metrics-54bef24c",
+      "status": "ok",
+      "source": "prometheus",
+      "service": "shipping",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:55.581305Z",
+        "end_time": "2026-12-02T15:54:55.581305Z"
+      },
+      "collection_time": "2026-12-02T15:54:55.582357Z",
+      "tool": "query_metrics",
+      "query": "topk(10, histogram_quantile(0.95, sum by (le, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{service_name=\"shipping\"}[3m]))))",
+      "observed_value": {
+        "value": {
+          "metric": "p95_latency_by_operation",
+          "unit": "ms",
+          "series": [
+            {
+              "span_name": "shipping.Handle",
+              "value": 4200.0
+            }
+          ]
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-query_metrics-54bef24c.json"
+    },
+    {
+      "evidence_id": "ev-service_health-1cf3e9f6",
+      "status": "ok",
+      "source": "derived",
+      "service": "shipping",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:55.586790Z",
+        "end_time": "2026-12-02T15:54:55.586790Z"
+      },
+      "collection_time": "2026-12-02T15:54:55.622516Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 0.6,
+            "error_rate": 0.0,
+            "p95_latency_ms": 4200.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-service_health-1cf3e9f6.json"
+    },
+    {
+      "evidence_id": "ev-query_metrics-91c7751d",
+      "status": "ok",
+      "source": "prometheus",
+      "service": "quote",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:57.953942Z",
+        "end_time": "2026-12-02T15:54:57.953942Z"
+      },
+      "collection_time": "2026-12-02T15:54:57.955652Z",
+      "tool": "query_metrics",
+      "query": "histogram_quantile(0.95, sum by (le) (rate(traces_span_metrics_duration_milliseconds_bucket{service_name=\"quote\"}[3m])))",
+      "observed_value": {
+        "value": {
+          "metric": "p95_latency_ms",
+          "unit": "ms",
+          "value": 8.0
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-query_metrics-91c7751d.json"
+    },
+    {
+      "evidence_id": "ev-service_health-a9817583",
+      "status": "ok",
+      "source": "derived",
+      "service": "quote",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:57.959577Z",
+        "end_time": "2026-12-02T15:54:57.959577Z"
+      },
+      "collection_time": "2026-12-02T15:54:57.992503Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 0.3,
+            "error_rate": 0.0,
+            "p95_latency_ms": 8.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-service_health-a9817583.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-a9acce1f",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "shipping",
+      "event_time_window": {
+        "start_time": "2026-12-02T15:51:57.996342Z",
+        "end_time": "2026-12-02T15:54:57.996342Z"
+      },
+      "collection_time": "2026-12-02T15:54:58.001942Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"shipping\", \"query.num_traces\": 5, \"query.start_time_min\": \"2026-12-02T15:51:57Z\", \"query.start_time_max\": \"2026-12-02T15:54:57Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 5,
+          "error_origin_counts": {
+            "frontend-proxy": 2
+          },
+          "latency_origin_counts": {
+            "shipping (unexplained)": 2
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 5,
+            "frontend -> checkout": 5,
+            "checkout -> shipping": 5,
+            "shipping -> quote": 5
+          },
+          "patterns": [
+            {
+              "count": 3,
+              "origin_service": null,
+              "origin_operation": null,
+              "error_message": null,
+              "error_services": [],
+              "newest_age_s": 31,
+              "example_trace_ids": [
+                "a79cf7abf1c24fcf16813ec10b606ce8",
+                "1df96056ee82446b6ab459303a6636f1",
+                "98e562e19ba9f00498416df1e132275d"
+              ]
+            },
+            {
+              "count": 2,
+              "origin_service": "frontend-proxy",
+              "origin_operation": "frontend-proxy.Handle",
+              "error_message": "deadline exceeded while waiting for downstream",
+              "timed_out_waiting": true,
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "certainty": "unexplained"
+              },
+              "error_services": [
+                "frontend-proxy"
+              ],
+              "newest_age_s": 36,
+              "example_trace_ids": [
+                "f85a6c20be11ad24da4f648a4fad5b34",
+                "558fe3090217141fb2b432a470429ee0"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "f85a6c20be11ad24da4f648a4fad5b34",
+              "age_s": 36,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 4016.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "deadline exceeded while waiting for downstream",
+                  "duration_ms": 4016.0,
+                  "attributes": {
+                    "http.status_code": "504"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "frontend-proxy",
+                "operation": "frontend-proxy.Handle",
+                "error_message": "deadline exceeded while waiting for downstream",
+                "span_id": "b4b57025254399fa",
+                "timed_out_waiting": true,
+                "note": "this span failed because it waited too long; the time was spent in shipping (shipping.Handle), see latency_origin"
+              },
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "trace_duration_ms": 4016.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call shipping",
+                  "shipping: shipping.Handle"
+                ],
+                "certainty": "unexplained",
+                "note": "no finished child span explains this time: either work inside this service, or a downstream call still running (its span is not exported until it ends)"
+              }
+            },
+            {
+              "trace_id": "558fe3090217141fb2b432a470429ee0",
+              "age_s": 50,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 4016.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "deadline exceeded while waiting for downstream",
+                  "duration_ms": 4016.0,
+                  "attributes": {
+                    "http.status_code": "504"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "frontend-proxy",
+                "operation": "frontend-proxy.Handle",
+                "error_message": "deadline exceeded while waiting for downstream",
+                "span_id": "033ea776b3658872",
+                "timed_out_waiting": true,
+                "note": "this span failed because it waited too long; the time was spent in shipping (shipping.Handle), see latency_origin"
+              },
+              "latency_origin": {
+                "service": "shipping",
+                "operation": "shipping.Handle",
+                "duration_ms": 4004.0,
+                "trace_duration_ms": 4016.0,
+                "path": [
+                  "frontend: frontend.Handle",
+                  "frontend: call checkout",
+                  "checkout: checkout.Handle",
+                  "checkout: call shipping",
+                  "shipping: shipping.Handle"
+                ],
+                "certainty": "unexplained",
+                "note": "no finished child span explains this time: either work inside this service, or a downstream call still running (its span is not exported until it ends)"
+              }
+            },
+            {
+              "trace_id": "a79cf7abf1c24fcf16813ec10b606ce8",
+              "age_s": 31,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 19.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "quote",
+                "shipping"
+              ],
+              "error_spans": [],
+              "suspected_origin": null
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "f85a6c20be11ad24da4f648a4fad5b34",
+        "558fe3090217141fb2b432a470429ee0",
+        "a79cf7abf1c24fcf16813ec10b606ce8",
+        "1df96056ee82446b6ab459303a6636f1",
+        "98e562e19ba9f00498416df1e132275d"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-212159-llm\\SIM-slow-dependency-r1\\evidence\\ev-search_traces-a9acce1f.json"
+    }
+  ],
+  "diagnosis": null,
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Model request failed: LLM request failed (google_genai/gemini-3.5-flash-lite) after 1 attempt(s): ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+    "No diagnosis accepted: escalate to a human operator.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

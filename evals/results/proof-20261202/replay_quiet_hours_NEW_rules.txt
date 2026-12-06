@@ -1,0 +1,44 @@
+##### 2026-11-25 23:15-23:59
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-26 11:05-11:50
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-26 19:25-20:35
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-27 10:20-11:20
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-27 18:40-20:35
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-28 07:05-07:35
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-28 09:35-11:40
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-29 20:15-22:00
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-11-30 22:05-22:50
+
+=== baseline 30 min: 3 alert(s), 3 false alarm(s)
+  22:12:30 FALSE p95 latency of recommendation is 1.9 s (its 10-min baseline 0.4 s)
+  22:20:45 FALSE p95 latency of cart is 1.1 s (its 10-min baseline 0.3 s)
+  22:21:30 FALSE p95 latency of checkout is 4.4 s (its 10-min baseline 0.8 s)
+##### 2026-12-01 09:40-11:10
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-12-01 12:40-13:10
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+##### 2026-12-01 21:25-22:15
+
+=== baseline 30 min: 1 alert(s), 1 false alarm(s)
+  21:34:15 FALSE operation oteldemo.CheckoutService/PlaceOrder of checkout fails 86% of calls (26 of 30 in 10 min; before 0%); operation oteldemo.PaymentService/Charge
+##### 2026-12-02 12:35-14:15
+
+=== baseline 30 min: 0 alert(s), 0 false alarm(s)
+DONE

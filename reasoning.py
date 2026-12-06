@@ -177,7 +177,10 @@ def make_chat_model(provider: str, model: str, max_output_tokens: int, request_t
 
 
 _TRANSIENT = ("503", "unavailable", "high demand", "overloaded", "429", "resource_exhausted", "rate limit", "500 internal",
-              "504", "deadline_exceeded", "deadline expired")
+              "504", "deadline_exceeded", "deadline expired",
+              # network drops (seen live after a laptop standby: ReadError 10054, ConnectError 11001)
+              "readerror", "connecterror", "remoteprotocolerror", "readtimeout", "connecttimeout",
+              "connection reset", "forcibly closed", "connection aborted")
 MAX_RETRY_WAITS = 4  # waits of retry_wait_s * 1, 2, 4, 8 at most, each only if the time budget allows it
 
 

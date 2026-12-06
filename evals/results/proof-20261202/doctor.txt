@@ -1,0 +1,11 @@
+LLM check FAILED (google_genai / gemini-3.1-flash-lite): GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  request = self._build_request_config(
+[PASS] prometheus             HTTP 200 OK
+[PASS] jaeger                 HTTP 200 OK
+[PASS] opensearch (logs)      http://localhost:53684 (was unset; update .env to skip this lookup)
+[PASS] services in telemetry  28 seen
+[PASS] metric history         >= 30 min of span metrics
+LLM check OK: google_genai / gemini-3.5-flash-lite replied 'OK' (tokens in/out: 8/82)
+[WARN] LLM                    gemini-3.1-flash-lite failed (see above); fallback gemini-3.5-flash-lite works, the agent switches to it
+[PASS] agent Grafana          http://localhost:3001
+Ready: 'watch' and 'investigate' can both run.

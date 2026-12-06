@@ -1,0 +1,46 @@
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+slow-dependency-r1           PASS  status=DIAGNOSED    said='shipping' conf=high fix=none checks={'detection': True, 'diagnosis': True, 'fix': True, 'no_flag_leak': True} (35s)
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+slow-dependency-r2           PASS  status=DIAGNOSED    said='shipping' conf=high fix=none checks={'detection': True, 'diagnosis': True, 'fix': True, 'no_flag_leak': True} (20s)
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+.venv\Lib\site-packages\langchain_google_genai\chat_models.py:3919: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+slow-dependency-r3           PASS  status=DIAGNOSED    said='shipping' conf=high fix=none checks={'detection': True, 'diagnosis': True, 'fix': True, 'no_flag_leak': True} (19s)
+
+# Scenario evaluation (llm, gemini-3.1-flash-lite)
+
+Run 2026-12-02 21:49. Simulated telemetry, real agent code above the HTTP layer.
+
+| Scenario | Pass | Detection | Diagnosis | Fix | No flag leak | Said | Confidence | Fix proposed | Model/tool calls |
+|---|---|---|---|---|---|---|---|---|---|
+| slow-dependency | yes | yes | yes | yes | yes | shipping | high | none | 5/9 |
+| slow-dependency | yes | yes | yes | yes | yes | shipping | high | none | 5/8 |
+| slow-dependency | yes | yes | yes | yes | yes | shipping | high | none | 4/7 |
+
+**Passed 3 / 3**  detection: 3/3  diagnosis: 3/3  fix: 3/3  no_flag_leak: 3/3  confident-and-wrong: 0
+
+
+Results: evals\results\proof-20261202\20261202-214832-llm

@@ -1,0 +1,1396 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-payment-unreachable",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-payment-unreachable",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: error rate of checkout is 50.0% (its 30-min baseline 0.0%); p95 latency of checkout is 2.1 s (its 30-min baseline 0.3 s); error rate of frontend is 3.0% (its 30-min baseline 0.4%)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:18:05.320510Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:15:05.320510Z",
+      "end_time": "2026-12-02T16:18:05.320510Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:18:05.325325Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.325344Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.334867Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.379376Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-5a3f5d38]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.336003+00:00",
+        "window_end": "2026-12-02T16:18:05.336003+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.407725Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-df09bd0b]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.382110+00:00",
+        "window_end": "2026-12-02T16:18:05.382110+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.416479Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-1d565a91]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.408691+00:00",
+        "window_end": "2026-12-02T16:18:05.408691+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.426676Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 4 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.465822Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'checkout', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-6c3a7562]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.427450+00:00",
+        "window_end": "2026-12-02T16:18:05.427450+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.514896Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'frontend', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-d1152aaf]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.466750+00:00",
+        "window_end": "2026-12-02T16:18:05.466750+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.533005Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'checkout', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> ok [ev-query_logs-05637bcf]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.518345+00:00",
+        "window_end": "2026-12-02T16:18:05.518345+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.603485Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'checkout', 'window_minutes': 3}) -> ok [ev-service_health-d0499e15]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:05.534793+00:00",
+        "window_end": "2026-12-02T16:18:05.534793+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.678183Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: payment (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.678854Z",
+      "status": "ACTION_PROPOSED",
+      "description": "Proposed restart_service on payment: process-level fault: 8 call(s) to it got no response (searched from checkout) (awaiting human approval; not executed)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:05.679087Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 3 model calls, 7 tool calls, 0.4s",
+      "metadata": {
+        "model_calls": 3,
+        "tool_calls": 7,
+        "tool_requests_rejected": 0,
+        "tokens": 0,
+        "elapsed_s": 0.35,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 7,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-5a3f5d38",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.336003Z",
+        "end_time": "2026-12-02T16:18:05.336003Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.365451Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "checkout: error_rate up 0.000 -> 0.500; p95 up 320 -> 2100 ms",
+            "frontend: error_rate up 0.004 -> 0.030",
+            "payment: no traffic now (was 0.30 req/s)"
+          ],
+          "operations_changed": [
+            "checkout \"checkout.Handle\": error_rate up 0.000 -> 0.500; p95 up 320 -> 2100 ms (now 0.300 req/s, error_rate 0.500, p95 2100 ms)"
+          ],
+          "services": [
+            {
+              "service": "checkout",
+              "request_rate": 0.3,
+              "error_rate": 0.5,
+              "p95_ms": 2100.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.500",
+                "p95 up 320 -> 2100 ms"
+              ]
+            },
+            {
+              "service": "frontend",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 130.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.030"
+              ]
+            },
+            {
+              "service": "payment",
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": [
+                "no traffic now (was 0.30 req/s)"
+              ]
+            },
+            {
+              "service": "load-generator",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "frontend-proxy",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "cart",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "product-catalog",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "currency",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "shipping",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "quote",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "email",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "recommendation",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "ad",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "image-provider",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "accounting",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "fraud-detection",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-overview-5a3f5d38.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-df09bd0b",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.382110Z",
+        "end_time": "2026-12-02T16:18:05.382110Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.402269Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "accounting",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "ad",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "cart",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "checkout",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "currency",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "email",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "fraud-detection",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend-proxy",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "image-provider",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "load-generator",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "payment",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "postgresql",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "product-catalog",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "quote",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "recommendation",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "shipping",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "valkey-cart",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [
+            "jaeger",
+            "opensearch",
+            "otel-collector",
+            "prometheus"
+          ],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-resource_overview-df09bd0b.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-1d565a91",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.408691Z",
+        "end_time": "2026-12-02T16:18:05.408691Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.411213Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:15:05' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:45:05' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "checkout",
+              "severity": "ERROR",
+              "message": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "count_now": 15,
+              "count_last_33m": 90,
+              "first_seen_min_ago": 2.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": true
+            },
+            {
+              "service": "load-generator",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-log_overview-1d565a91.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-6c3a7562",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.427450Z",
+        "end_time": "2026-12-02T16:18:05.427450Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.456878Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:05Z\", \"query.start_time_max\": \"2026-12-02T16:18:05Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:05Z\", \"query.start_time_max\": \"2026-12-02T16:18:05Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 17,
+          "error_origin_counts": {
+            "payment": 8
+          },
+          "calls_with_no_response_from": {
+            "payment": 8
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 17,
+            "frontend -> checkout": 17,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3,
+            "checkout -> email": 3
+          },
+          "patterns": [
+            {
+              "count": 8,
+              "origin_service": "payment",
+              "origin_operation": "call payment",
+              "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+              "origin_certainty": "suspected",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 13,
+              "example_trace_ids": [
+                "8cebd53a5bf2af24c02fa5f0cc8e2ffe",
+                "7f523e4f418fa4337839b87f15cc06fe",
+                "a91ddc2dbabdcdc9ffd7a0dd33c4a020"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "8cebd53a5bf2af24c02fa5f0cc8e2ffe",
+              "age_s": 13,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 2004.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "call payment",
+                "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+                "span_id": "882e27526bddffa3",
+                "certainty": "suspected",
+                "observed_in": "checkout",
+                "callee_responded": false,
+                "called": "payment",
+                "called_service": "payment",
+                "note": "the caller's outgoing call failed and the called service produced no span: it may be unreachable, stopped or not resolving, or its span is missing/late; not proof of the cause"
+              }
+            },
+            {
+              "trace_id": "7f523e4f418fa4337839b87f15cc06fe",
+              "age_s": 27,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 2004.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "call payment",
+                "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+                "span_id": "332cff4c0056e995",
+                "certainty": "suspected",
+                "observed_in": "checkout",
+                "callee_responded": false,
+                "called": "payment",
+                "called_service": "payment",
+                "note": "the caller's outgoing call failed and the called service produced no span: it may be unreachable, stopped or not resolving, or its span is missing/late; not proof of the cause"
+              }
+            },
+            {
+              "trace_id": "a91ddc2dbabdcdc9ffd7a0dd33c4a020",
+              "age_s": 41,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 2004.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "call payment",
+                "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+                "span_id": "2f91a40889584e33",
+                "certainty": "suspected",
+                "observed_in": "checkout",
+                "callee_responded": false,
+                "called": "payment",
+                "called_service": "payment",
+                "note": "the caller's outgoing call failed and the called service produced no span: it may be unreachable, stopped or not resolving, or its span is missing/late; not proof of the cause"
+              }
+            }
+          ],
+          "more_traces": "5 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "8cebd53a5bf2af24c02fa5f0cc8e2ffe",
+        "7f523e4f418fa4337839b87f15cc06fe",
+        "a91ddc2dbabdcdc9ffd7a0dd33c4a020",
+        "a9c83acb9b24b37aeb93db7814d80b95",
+        "e4d146d0075d80b45b65531dbb7070e2",
+        "005ba131dce61864e67075f979a0569b",
+        "40ef831ecc91187a7659dd82d4be5999",
+        "de679faa6c13bbd7e61958942193bd28"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-search_traces-6c3a7562.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-d1152aaf",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "frontend",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.466750Z",
+        "end_time": "2026-12-02T16:18:05.466750Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.503815Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:05Z\", \"query.start_time_max\": \"2026-12-02T16:18:05Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:05Z\", \"query.start_time_max\": \"2026-12-02T16:18:05Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 32,
+          "error_origin_counts": {
+            "payment": 8
+          },
+          "calls_with_no_response_from": {
+            "payment": 8
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 32,
+            "frontend -> checkout": 17,
+            "frontend -> product-catalog": 3,
+            "frontend -> cart": 3,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3,
+            "checkout -> email": 3,
+            "recommendation -> product-catalog": 3,
+            "frontend -> recommendation": 3,
+            "frontend -> ad": 3,
+            "frontend -> currency": 3
+          },
+          "patterns": [
+            {
+              "count": 8,
+              "origin_service": "payment",
+              "origin_operation": "call payment",
+              "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+              "origin_certainty": "suspected",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 13,
+              "example_trace_ids": [
+                "8cebd53a5bf2af24c02fa5f0cc8e2ffe",
+                "7f523e4f418fa4337839b87f15cc06fe",
+                "a91ddc2dbabdcdc9ffd7a0dd33c4a020"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "8cebd53a5bf2af24c02fa5f0cc8e2ffe",
+              "age_s": 13,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 2004.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "call payment",
+                "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+                "span_id": "882e27526bddffa3",
+                "certainty": "suspected",
+                "observed_in": "checkout",
+                "callee_responded": false,
+                "called": "payment",
+                "called_service": "payment",
+                "note": "the caller's outgoing call failed and the called service produced no span: it may be unreachable, stopped or not resolving, or its span is missing/late; not proof of the cause"
+              }
+            },
+            {
+              "trace_id": "7f523e4f418fa4337839b87f15cc06fe",
+              "age_s": 27,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 2004.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "call payment",
+                "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+                "span_id": "332cff4c0056e995",
+                "certainty": "suspected",
+                "observed_in": "checkout",
+                "callee_responded": false,
+                "called": "payment",
+                "called_service": "payment",
+                "note": "the caller's outgoing call failed and the called service produced no span: it may be unreachable, stopped or not resolving, or its span is missing/late; not proof of the cause"
+              }
+            },
+            {
+              "trace_id": "a91ddc2dbabdcdc9ffd7a0dd33c4a020",
+              "age_s": 41,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 2004.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "payment",
+                "operation": "call payment",
+                "error_message": "rpc error: code = Unavailable desc = connection error: dial tcp: lookup payment: no such host",
+                "span_id": "2f91a40889584e33",
+                "certainty": "suspected",
+                "observed_in": "checkout",
+                "callee_responded": false,
+                "called": "payment",
+                "called_service": "payment",
+                "note": "the caller's outgoing call failed and the called service produced no span: it may be unreachable, stopped or not resolving, or its span is missing/late; not proof of the cause"
+              }
+            }
+          ],
+          "more_traces": "5 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "8cebd53a5bf2af24c02fa5f0cc8e2ffe",
+        "7f523e4f418fa4337839b87f15cc06fe",
+        "a91ddc2dbabdcdc9ffd7a0dd33c4a020",
+        "a9c83acb9b24b37aeb93db7814d80b95",
+        "e4d146d0075d80b45b65531dbb7070e2",
+        "005ba131dce61864e67075f979a0569b",
+        "40ef831ecc91187a7659dd82d4be5999",
+        "de679faa6c13bbd7e61958942193bd28"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-search_traces-d1152aaf.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-05637bcf",
+      "status": "ok",
+      "source": "opensearch",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.518345Z",
+        "end_time": "2026-12-02T16:18:05.518345Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.520633Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'checkout' and `@timestamp` >= '2026-12-02 16:15:05' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": {
+          "min_severity": "WARN",
+          "count": 10,
+          "lines": [
+            {
+              "time": "2026-12-02 16:18:05.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "3a354c4971b050c22ab586727d2fcfae",
+              "log_id": "2061b4a2bd09bed28b9e"
+            },
+            {
+              "time": "2026-12-02 16:17:53.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "d87dfd1d28635caadee4a386fc560860",
+              "log_id": "16e23b0a303a0ce3645b"
+            },
+            {
+              "time": "2026-12-02 16:17:41.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "72314a9fd9466453800ebcc9087456d6",
+              "log_id": "2b98828203ba5f9d6351"
+            },
+            {
+              "time": "2026-12-02 16:17:29.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "0823c5f2d490a038110006158dcf8170",
+              "log_id": "c62a4349d26a3abc19cd"
+            },
+            {
+              "time": "2026-12-02 16:17:17.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "08814829644ef8ed5646afd7320c8965",
+              "log_id": "744c170e025928bbca26"
+            },
+            {
+              "time": "2026-12-02 16:17:05.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "46e224cfa7d7629892a5217298e7b9be",
+              "log_id": "acb7be097436999c32f4"
+            },
+            {
+              "time": "2026-12-02 16:16:53.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "85168d3f412186ab12f7ddfbf12c7468",
+              "log_id": "8453227e02f752e53826"
+            },
+            {
+              "time": "2026-12-02 16:16:41.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "5652d65e61d35551459eef8ced6952e3",
+              "log_id": "c8025448c0673d8bb71a"
+            },
+            {
+              "time": "2026-12-02 16:16:29.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "26e37ea86b0c51de7c6026675f260b6f",
+              "log_id": "69b4451e1eec2127d09d"
+            },
+            {
+              "time": "2026-12-02 16:16:17.268",
+              "severity": "ERROR",
+              "body": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+              "trace_id": "939b69e033431fefbc83ed2c216c4514",
+              "log_id": "660c7159fa53349c07c7"
+            }
+          ]
+        },
+        "excerpt": "failed to charge card: could not charge the card: rpc error: code = Unavailable",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "0823c5f2d490a038110006158dcf8170",
+        "08814829644ef8ed5646afd7320c8965",
+        "26e37ea86b0c51de7c6026675f260b6f",
+        "3a354c4971b050c22ab586727d2fcfae",
+        "46e224cfa7d7629892a5217298e7b9be",
+        "5652d65e61d35551459eef8ced6952e3",
+        "72314a9fd9466453800ebcc9087456d6",
+        "85168d3f412186ab12f7ddfbf12c7468",
+        "939b69e033431fefbc83ed2c216c4514",
+        "d87dfd1d28635caadee4a386fc560860"
+      ],
+      "log_ids": [
+        "2061b4a2bd09bed28b9e",
+        "16e23b0a303a0ce3645b",
+        "2b98828203ba5f9d6351",
+        "c62a4349d26a3abc19cd",
+        "744c170e025928bbca26",
+        "acb7be097436999c32f4",
+        "8453227e02f752e53826",
+        "c8025448c0673d8bb71a",
+        "69b4451e1eec2127d09d",
+        "660c7159fa53349c07c7"
+      ],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-query_logs-05637bcf.json"
+    },
+    {
+      "evidence_id": "ev-service_health-d0499e15",
+      "status": "ok",
+      "source": "derived",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:05.534793Z",
+        "end_time": "2026-12-02T16:18:05.534793Z"
+      },
+      "collection_time": "2026-12-02T16:18:05.597242Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 0.3,
+            "error_rate": 0.5,
+            "p95_latency_ms": 2100.0,
+            "container_cpu": 55.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 18000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 88.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-payment-unreachable\\evidence\\ev-service_health-d0499e15.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "payment",
+    "suspected_cause": "failing spans originate here in 8 trace(s) (searched from checkout); 8 call(s) to it got no response (searched from checkout); failing spans originate here in 8 trace(s) (searched from frontend)",
+    "supporting_evidence_ids": [
+      "ev-overview-5a3f5d38",
+      "ev-search_traces-6c3a7562",
+      "ev-search_traces-d1152aaf"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [],
+    "uncertainty": "cause inside the service unknown",
+    "confidence_label": "high",
+    "next_step": "inspect payment"
+  },
+  "proposals": [
+    {
+      "incident_id": "SIM-payment-unreachable",
+      "revision": 1,
+      "runbook_id": "restart_service",
+      "action": "restart_service",
+      "target_service": "payment",
+      "parameters": {
+        "grace_period_seconds": 10
+      },
+      "reason": "process-level fault: 8 call(s) to it got no response (searched from checkout)",
+      "risk": "In-flight requests to the service fail while it restarts (typically 5-20s). Does not fix bad code, configuration, dependencies or network faults.",
+      "expected_effect": "The container restarts and resumes reporting; faults caused by a crashed, stopped or hung process clear.",
+      "verification_plan": "Compare the service's error rate, p95 latency, CPU/memory and restarts with the pre-incident baseline for 3-5 min after the restart; if they do not return to baseline, escalate.",
+      "supporting_evidence_ids": [],
+      "rollback": null,
+      "catalog_provenance": null,
+      "verification_checks": []
+    }
+  ],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

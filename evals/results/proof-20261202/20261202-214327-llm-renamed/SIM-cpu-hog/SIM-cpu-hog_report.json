@@ -1,0 +1,995 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-cpu-hog",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-cpu-hog",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: CPU of svc-ab is 390% of a core (its 30-min average 6%); p95 latency of svc-ab is 1.5 s (its 30-min baseline 0.0 s)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:14:14.822575Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:11:14.822575Z",
+      "end_time": "2026-12-02T16:14:14.822575Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:14:19.025435Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:14:19.025457Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:14:38.094100Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:14:38.147305Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-52c2f665]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:38.095448+00:00",
+        "window_end": "2026-12-02T16:14:38.095448+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:38.176465Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-1780e6a8]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:38.149384+00:00",
+        "window_end": "2026-12-02T16:14:38.149384+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:38.195412Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-1986112f]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:38.177530+00:00",
+        "window_end": "2026-12-02T16:14:38.177530+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:44.810109Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:14:44.841135Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'svc-ab', 'window_minutes': 3, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-498e3692]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:44.813266+00:00",
+        "window_end": "2026-12-02T16:14:44.813266+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:44.851535Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'svc-ab', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> empty [ev-query_logs-bfcff530]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:44.845054+00:00",
+        "window_end": "2026-12-02T16:14:44.845054+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:44.919142Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'svc-ab', 'window_minutes': 3}) -> ok [ev-service_health-972a6407]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:44.855686+00:00",
+        "window_end": "2026-12-02T16:14:44.855686+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:48.207383Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 2 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:14:48.215272Z",
+      "status": "INVESTIGATING",
+      "description": "query_metrics({'service': 'svc-ab', 'metric': 'container_cpu', 'window_minutes': 3}) -> ok [ev-query_metrics-f67137fb]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:48.208956+00:00",
+        "window_end": "2026-12-02T16:14:48.208956+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:48.227330Z",
+      "status": "INVESTIGATING",
+      "description": "query_metrics({'service': 'svc-ab', 'metric': 'p95_latency_ms', 'window_minutes': 3}) -> ok [ev-query_metrics-7a5b3b84]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:48.217785+00:00",
+        "window_end": "2026-12-02T16:14:48.217785+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:14:50.205855Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: svc-ab (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:14:50.205944Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 4 model calls, 8 tool calls, 31.2s",
+      "metadata": {
+        "model_calls": 4,
+        "tool_calls": 8,
+        "tool_requests_rejected": 0,
+        "tokens": 27416,
+        "elapsed_s": 31.18,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 8,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-52c2f665",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:38.095448Z",
+        "end_time": "2026-12-02T16:14:38.095448Z"
+      },
+      "collection_time": "2026-12-02T16:14:38.138815Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "svc-ab: p95 up 7 -> 1500 ms",
+            "svc-ah: p95 up 130 -> 420 ms"
+          ],
+          "operations_changed": [
+            "svc-ah \"frontend.Handle\": p95 up 130 -> 420 ms (now 5.000 req/s, error_rate 0.004, p95 420 ms)",
+            "svc-ab \"ad.Handle\": p95 up 7 -> 1500 ms (now 1.500 req/s, error_rate 0.000, p95 1500 ms)"
+          ],
+          "services": [
+            {
+              "service": "svc-ab",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 1500.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": [
+                "p95 up 7 -> 1500 ms"
+              ]
+            },
+            {
+              "service": "svc-ah",
+              "request_rate": 5.0,
+              "error_rate": 0.004,
+              "p95_ms": 420.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "p95 up 130 -> 420 ms"
+              ]
+            },
+            {
+              "service": "svc-al",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ai",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ad",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 320.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ao",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ac",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aq",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ae",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "svc-au",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "svc-as",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "svc-af",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "svc-at",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aj",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aa",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ag",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-overview-52c2f665.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-1780e6a8",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:38.149384Z",
+        "end_time": "2026-12-02T16:14:38.149384Z"
+      },
+      "collection_time": "2026-12-02T16:14:38.170489Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [
+            {
+              "container": "svc-ab",
+              "reasons": [
+                "cpu 390% is 65.0x its prior-window average (6.0%)",
+                "cpu 390% is 65.0x the fleet median (6.0%)"
+              ],
+              "severity": 3
+            }
+          ],
+          "flagged_total": 1,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "svc-aa",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ab",
+                390.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ac",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ad",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ae",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-af",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ag",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ah",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ai",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-aj",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ak",
+                8.0,
+                8.0,
+                30.0,
+                29.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-al",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-am",
+                30.0,
+                30.0,
+                90.0,
+                89.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-an",
+                15.0,
+                15.0,
+                50.0,
+                49.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ao",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ap",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-aq",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ar",
+                10.0,
+                10.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-as",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-at",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-au",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-av",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [],
+          "baseline_available": true
+        },
+        "excerpt": "svc-ab: cpu 390% is 65.0x its prior-window average (6.0%), cpu 390% is 65.0x the fleet median (6.0%)",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-resource_overview-1780e6a8.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-1986112f",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:38.177530Z",
+        "end_time": "2026-12-02T16:14:38.177530Z"
+      },
+      "collection_time": "2026-12-02T16:14:38.180342Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:11:38' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:41:38' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "svc-al",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.4,
+              "last_seen_min_ago": 0.4,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-log_overview-1986112f.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-498e3692",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "svc-ab",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:44.813266Z",
+        "end_time": "2026-12-02T16:14:44.813266Z"
+      },
+      "collection_time": "2026-12-02T16:14:44.834237Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-ab\", \"query.num_traces\": 10, \"query.start_time_min\": \"2026-12-02T16:11:44Z\", \"query.start_time_max\": \"2026-12-02T16:14:44Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-ab\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:11:44Z\", \"query.start_time_max\": \"2026-12-02T16:14:44Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 9,
+          "error_origin_counts": {},
+          "latency_origin_counts": {
+            "svc-ab": 6
+          },
+          "edges": {
+            "svc-ai -> svc-ah": 9,
+            "svc-ah -> svc-ab": 9
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": null,
+              "origin_operation": null,
+              "error_message": null,
+              "latency_origin": {
+                "service": "svc-ab",
+                "operation": "svc-ab.Handle",
+                "duration_ms": 1500.0
+              },
+              "error_services": [],
+              "newest_age_s": 45,
+              "example_trace_ids": [
+                "4f410d9835a3cf40152bdd003c60223c",
+                "3d3344debee4888c328f7c38150aea38",
+                "0a55ac59313d43adc25c09c84a299b47"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "4f410d9835a3cf40152bdd003c60223c",
+              "age_s": 45,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 1508.0,
+              "services": [
+                "svc-ab",
+                "svc-ah",
+                "svc-ai"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "svc-ab",
+                "operation": "svc-ab.Handle",
+                "duration_ms": 1500.0,
+                "trace_duration_ms": 1508.0,
+                "path": [
+                  "svc-ai: svc-ai.Handle",
+                  "svc-ai: call svc-ah",
+                  "svc-ah: svc-ah.Handle",
+                  "svc-ah: call svc-ab",
+                  "svc-ab: svc-ab.Handle"
+                ]
+              }
+            },
+            {
+              "trace_id": "3d3344debee4888c328f7c38150aea38",
+              "age_s": 59,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 1508.0,
+              "services": [
+                "svc-ab",
+                "svc-ah",
+                "svc-ai"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "svc-ab",
+                "operation": "svc-ab.Handle",
+                "duration_ms": 1500.0,
+                "trace_duration_ms": 1508.0,
+                "path": [
+                  "svc-ai: svc-ai.Handle",
+                  "svc-ai: call svc-ah",
+                  "svc-ah: svc-ah.Handle",
+                  "svc-ah: call svc-ab",
+                  "svc-ab: svc-ab.Handle"
+                ]
+              }
+            },
+            {
+              "trace_id": "0a55ac59313d43adc25c09c84a299b47",
+              "age_s": 73,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 1508.0,
+              "services": [
+                "svc-ab",
+                "svc-ah",
+                "svc-ai"
+              ],
+              "error_spans": [],
+              "suspected_origin": null,
+              "latency_origin": {
+                "service": "svc-ab",
+                "operation": "svc-ab.Handle",
+                "duration_ms": 1500.0,
+                "trace_duration_ms": 1508.0,
+                "path": [
+                  "svc-ai: svc-ai.Handle",
+                  "svc-ai: call svc-ah",
+                  "svc-ah: svc-ah.Handle",
+                  "svc-ah: call svc-ab",
+                  "svc-ab: svc-ab.Handle"
+                ]
+              }
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "4f410d9835a3cf40152bdd003c60223c",
+        "3d3344debee4888c328f7c38150aea38",
+        "0a55ac59313d43adc25c09c84a299b47",
+        "339609b3a05135151411c82d303088fa",
+        "35b64cc45e766b8d659fd64c288b43c9"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-search_traces-498e3692.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-bfcff530",
+      "status": "empty",
+      "source": "opensearch",
+      "service": "svc-ab",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:44.845054Z",
+        "end_time": "2026-12-02T16:14:44.845054Z"
+      },
+      "collection_time": "2026-12-02T16:14:44.846640Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'svc-ab' and `@timestamp` >= '2026-12-02 16:11:44' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": null,
+        "excerpt": null,
+        "message": "no WARN+ logs in window"
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-query_logs-bfcff530.json"
+    },
+    {
+      "evidence_id": "ev-service_health-972a6407",
+      "status": "ok",
+      "source": "derived",
+      "service": "svc-ab",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:44.855686Z",
+        "end_time": "2026-12-02T16:14:44.855686Z"
+      },
+      "collection_time": "2026-12-02T16:14:44.915344Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 1.5,
+            "error_rate": 0.0,
+            "p95_latency_ms": 1500.0,
+            "container_cpu": 390.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-service_health-972a6407.json"
+    },
+    {
+      "evidence_id": "ev-query_metrics-f67137fb",
+      "status": "ok",
+      "source": "prometheus",
+      "service": "svc-ab",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:48.208956Z",
+        "end_time": "2026-12-02T16:14:48.208956Z"
+      },
+      "collection_time": "2026-12-02T16:14:48.210383Z",
+      "tool": "query_metrics",
+      "query": "sum(rate(container_cpu_usage_nanoseconds_total{container_name=\"svc-ab\"}[3m])) / 1e7",
+      "observed_value": {
+        "value": {
+          "metric": "container_cpu",
+          "unit": "percent of one core, current (can exceed 100)",
+          "value": 390.0
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-query_metrics-f67137fb.json"
+    },
+    {
+      "evidence_id": "ev-query_metrics-7a5b3b84",
+      "status": "ok",
+      "source": "prometheus",
+      "service": "svc-ab",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:48.217785Z",
+        "end_time": "2026-12-02T16:14:48.217785Z"
+      },
+      "collection_time": "2026-12-02T16:14:48.219106Z",
+      "tool": "query_metrics",
+      "query": "histogram_quantile(0.95, sum by (le) (rate(traces_span_metrics_duration_milliseconds_bucket{service_name=\"svc-ab\"}[3m])))",
+      "observed_value": {
+        "value": {
+          "metric": "p95_latency_ms",
+          "unit": "ms",
+          "value": 1500.0
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-cpu-hog\\evidence\\ev-query_metrics-7a5b3b84.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "svc-ab",
+    "suspected_cause": "svc-ab experienced an extreme CPU spike to 390% of a core (65x its baseline), causing its p95 latency to jump from 7ms to 1500ms and impacting callers like svc-ah.",
+    "supporting_evidence_ids": [
+      "ev-resource_overview-1780e6a8",
+      "ev-overview-52c2f665",
+      "ev-search_traces-498e3692"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [
+      "also active: svc-ah - p95 latency increased from 130ms to 420ms due to downstream dependency svc-ab"
+    ],
+    "uncertainty": "The exact internal code path or algorithmic trigger causing the CPU exhaustion in svc-ab cannot be determined from telemetry alone.",
+    "confidence_label": "high",
+    "next_step": "Inspect svc-ab code or configuration for CPU-heavy processing loops or algorithmic bottlenecks during request handling."
+  },
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "No fix proposed: restart_service may not target 'svc-ab' (Action API allowlist)",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

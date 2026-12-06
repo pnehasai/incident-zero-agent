@@ -1,0 +1,866 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-no-incident",
+  "status": "INCONCLUSIVE",
+  "incident": {
+    "id": "SIM-no-incident",
+    "source": "manual",
+    "symptom": "A user reports that the shop feels a bit slow today.",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:18:17.372440Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:15:17.372440Z",
+      "end_time": "2026-12-02T16:18:17.372440Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:18:17.377613Z",
+      "status": "RECEIVED",
+      "description": "Incident received from manual",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.377640Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.393817Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.448914Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-fd9e2366]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:17.394617+00:00",
+        "window_end": "2026-12-02T16:18:17.394617+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.477649Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-e9b8112b]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:17.454414+00:00",
+        "window_end": "2026-12-02T16:18:17.454414+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.487259Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-45c18dfc]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:17.478568+00:00",
+        "window_end": "2026-12-02T16:18:17.478568+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.496596Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.504788Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'svc-al', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> empty [ev-search_traces-969932ea]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:17.497286+00:00",
+        "window_end": "2026-12-02T16:18:17.497286+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.515277Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'svc-al', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> ok [ev-query_logs-a60d4dcb]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:17.506299+00:00",
+        "window_end": "2026-12-02T16:18:17.506299+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.575879Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'svc-al', 'window_minutes': 3}) -> ok [ev-service_health-e893338e]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:17.519052+00:00",
+        "window_end": "2026-12-02T16:18:17.519052+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.583786Z",
+      "status": "INCONCLUSIVE",
+      "description": "Inconclusive: no candidate with strong evidence",
+      "metadata": {
+        "relevant": [
+          "ev-overview-fd9e2366",
+          "ev-resource_overview-e9b8112b",
+          "ev-log_overview-45c18dfc",
+          "ev-search_traces-969932ea",
+          "ev-query_logs-a60d4dcb"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:17.583846Z",
+      "status": "INCONCLUSIVE",
+      "description": "Finished: model_inconclusive; 3 model calls, 6 tool calls, 0.2s",
+      "metadata": {
+        "model_calls": 3,
+        "tool_calls": 6,
+        "tool_requests_rejected": 0,
+        "tokens": 0,
+        "elapsed_s": 0.21,
+        "terminal_reason": "model_inconclusive",
+        "evidence_count": 6,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-fd9e2366",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:17.394617Z",
+        "end_time": "2026-12-02T16:18:17.394617Z"
+      },
+      "collection_time": "2026-12-02T16:18:17.431214Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "no clear change in any service"
+          ],
+          "services": [
+            {
+              "service": "svc-ah",
+              "request_rate": 5.0,
+              "error_rate": 0.004,
+              "p95_ms": 210.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": []
+            },
+            {
+              "service": "svc-al",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ai",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ad",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 320.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ao",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ac",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aq",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ae",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "svc-au",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "svc-as",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "svc-af",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "svc-at",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ab",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aj",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aa",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ag",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214813-oracle-renamed\\SIM-no-incident\\evidence\\ev-overview-fd9e2366.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-e9b8112b",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:17.454414Z",
+        "end_time": "2026-12-02T16:18:17.454414Z"
+      },
+      "collection_time": "2026-12-02T16:18:17.467659Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "svc-aa",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ab",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ac",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ad",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ae",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-af",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ag",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ah",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ai",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-aj",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ak",
+                8.0,
+                8.0,
+                30.0,
+                29.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-al",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-am",
+                30.0,
+                30.0,
+                90.0,
+                89.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-an",
+                15.0,
+                15.0,
+                50.0,
+                49.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ao",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ap",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-aq",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ar",
+                10.0,
+                10.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-as",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-at",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-au",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-av",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214813-oracle-renamed\\SIM-no-incident\\evidence\\ev-resource_overview-e9b8112b.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-45c18dfc",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:17.478568Z",
+        "end_time": "2026-12-02T16:18:17.478568Z"
+      },
+      "collection_time": "2026-12-02T16:18:17.480243Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:15:17' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:45:17' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "svc-al",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214813-oracle-renamed\\SIM-no-incident\\evidence\\ev-log_overview-45c18dfc.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-969932ea",
+      "status": "empty",
+      "source": "jaeger",
+      "service": "svc-al",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:17.497286Z",
+        "end_time": "2026-12-02T16:18:17.497286Z"
+      },
+      "collection_time": "2026-12-02T16:18:17.499227Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-al\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:17Z\", \"query.start_time_max\": \"2026-12-02T16:18:17Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-al\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:17Z\", \"query.start_time_max\": \"2026-12-02T16:18:17Z\"}",
+      "observed_value": {
+        "value": null,
+        "excerpt": null,
+        "message": "no traces in window"
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214813-oracle-renamed\\SIM-no-incident\\evidence\\ev-search_traces-969932ea.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-a60d4dcb",
+      "status": "ok",
+      "source": "opensearch",
+      "service": "svc-al",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:17.506299Z",
+        "end_time": "2026-12-02T16:18:17.506299Z"
+      },
+      "collection_time": "2026-12-02T16:18:17.509036Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'svc-al' and `@timestamp` >= '2026-12-02 16:15:17' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": {
+          "min_severity": "WARN",
+          "count": 9,
+          "lines": [
+            {
+              "time": "2026-12-02 16:18:17.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "ca080206dd9407439d30dafafc603c26",
+              "log_id": "a055658bf182e0dc0624"
+            },
+            {
+              "time": "2026-12-02 16:18:05.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "7b24c5b2d705f1f3565a3f413c29fc2a",
+              "log_id": "21661667373b575f6ecd"
+            },
+            {
+              "time": "2026-12-02 16:17:53.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "ef9b9ec356d97db906d65ff618cf3a08",
+              "log_id": "ba409ef4c7144e0dc80c"
+            },
+            {
+              "time": "2026-12-02 16:17:41.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "98859b2fd597136d27251162a41ea790",
+              "log_id": "41834a5a6e1801e5a499"
+            },
+            {
+              "time": "2026-12-02 16:17:29.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "e9efe2dc940d0ee25eef913790549e96",
+              "log_id": "de2c9627ee2e5f5edaa5"
+            },
+            {
+              "time": "2026-12-02 16:17:17.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "3ae431bbc10d711241c2318522f5d453",
+              "log_id": "8162a0188fb70528d1c0"
+            },
+            {
+              "time": "2026-12-02 16:17:05.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "cce278bcf53aa0bef1957450f3bb9a4f",
+              "log_id": "0860b6bc6bb164c05a16"
+            },
+            {
+              "time": "2026-12-02 16:16:53.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "711ab2178b1dfc0d7da83631e073c28f",
+              "log_id": "ed05d063b6f0b694fd41"
+            },
+            {
+              "time": "2026-12-02 16:16:41.302",
+              "severity": "WARN",
+              "body": "request to agent failed: connection refused",
+              "trace_id": "986444453277d58f1337fadca578e9b8",
+              "log_id": "0be9963a5bb0fe582d7d"
+            }
+          ]
+        },
+        "excerpt": "request to agent failed: connection refused",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "3ae431bbc10d711241c2318522f5d453",
+        "711ab2178b1dfc0d7da83631e073c28f",
+        "7b24c5b2d705f1f3565a3f413c29fc2a",
+        "986444453277d58f1337fadca578e9b8",
+        "98859b2fd597136d27251162a41ea790",
+        "ca080206dd9407439d30dafafc603c26",
+        "cce278bcf53aa0bef1957450f3bb9a4f",
+        "e9efe2dc940d0ee25eef913790549e96",
+        "ef9b9ec356d97db906d65ff618cf3a08"
+      ],
+      "log_ids": [
+        "a055658bf182e0dc0624",
+        "21661667373b575f6ecd",
+        "ba409ef4c7144e0dc80c",
+        "41834a5a6e1801e5a499",
+        "de2c9627ee2e5f5edaa5",
+        "8162a0188fb70528d1c0",
+        "0860b6bc6bb164c05a16",
+        "ed05d063b6f0b694fd41",
+        "0be9963a5bb0fe582d7d"
+      ],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214813-oracle-renamed\\SIM-no-incident\\evidence\\ev-query_logs-a60d4dcb.json"
+    },
+    {
+      "evidence_id": "ev-service_health-e893338e",
+      "status": "ok",
+      "source": "derived",
+      "service": "svc-al",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:17.519052Z",
+        "end_time": "2026-12-02T16:18:17.519052Z"
+      },
+      "collection_time": "2026-12-02T16:18:17.571574Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 5.0,
+            "error_rate": 0.03,
+            "p95_latency_ms": 220.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214813-oracle-renamed\\SIM-no-incident\\evidence\\ev-service_health-e893338e.json"
+    }
+  ],
+  "diagnosis": null,
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Model stopped without a diagnosis: no candidate with strong evidence",
+    "No diagnosis accepted: escalate to a human operator.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

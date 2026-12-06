@@ -1,0 +1,1581 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-catalog-partial-errors",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-catalog-partial-errors",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: error rate of checkout is 20.0% (its 30-min baseline 0.0%); error rate of frontend is 5.0% (its 30-min baseline 0.4%); error rate of product-catalog is 4.0% (its 30-min baseline 0.0%)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:18:03.485306Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:15:03.485306Z",
+      "end_time": "2026-12-02T16:18:03.485306Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:18:03.497884Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.497906Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.525809Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.606943Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-9feba83b]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.534949+00:00",
+        "window_end": "2026-12-02T16:18:03.534949+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.656176Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-b9caeb31]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.611983+00:00",
+        "window_end": "2026-12-02T16:18:03.611983+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.673127Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-781a8459]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.657764+00:00",
+        "window_end": "2026-12-02T16:18:03.657764+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.690515Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 5 tool call(s): oracle policy",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.728210Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'checkout', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-58da7c23]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.694280+00:00",
+        "window_end": "2026-12-02T16:18:03.694280+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.760926Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'product-catalog', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-52430df8]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.730643+00:00",
+        "window_end": "2026-12-02T16:18:03.730643+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.804759Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'frontend', 'window_minutes': 3, 'errors_only': True, 'limit': 10}) -> ok [ev-search_traces-14bef5a4]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.761851+00:00",
+        "window_end": "2026-12-02T16:18:03.761851+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.814075Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'frontend', 'window_minutes': 3, 'min_severity': 'WARN', 'limit': 20}) -> ok [ev-query_logs-edb9a859]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.806024+00:00",
+        "window_end": "2026-12-02T16:18:03.806024+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.886353Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'frontend', 'window_minutes': 3}) -> ok [ev-service_health-552baf51]",
+      "metadata": {
+        "window_start": "2026-12-02T16:15:03.823855+00:00",
+        "window_end": "2026-12-02T16:18:03.823855+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.910101Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: product-catalog (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:18:03.910205Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 3 model calls, 8 tool calls, 0.4s",
+      "metadata": {
+        "model_calls": 3,
+        "tool_calls": 8,
+        "tool_requests_rejected": 0,
+        "tokens": 0,
+        "elapsed_s": 0.41,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 8,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-9feba83b",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.534949Z",
+        "end_time": "2026-12-02T16:18:03.534949Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.584442Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "checkout: error_rate up 0.000 -> 0.200",
+            "frontend: error_rate up 0.004 -> 0.050",
+            "product-catalog: error_rate up 0.000 -> 0.040"
+          ],
+          "operations_changed": [
+            "checkout \"checkout.Handle\": error_rate up 0.000 -> 0.200 (now 0.300 req/s, error_rate 0.200, p95 320 ms)",
+            "product-catalog \"oteldemo.ProductCatalogService/GetProduct\": error_rate up 0.000 -> 0.060 (now 4.000 req/s, error_rate 0.060, p95 6 ms)"
+          ],
+          "services": [
+            {
+              "service": "checkout",
+              "request_rate": 0.3,
+              "error_rate": 0.2,
+              "p95_ms": 320.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.200"
+              ]
+            },
+            {
+              "service": "frontend",
+              "request_rate": 5.0,
+              "error_rate": 0.05,
+              "p95_ms": 130.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.050"
+              ]
+            },
+            {
+              "service": "product-catalog",
+              "request_rate": 6.0,
+              "error_rate": 0.04,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.040"
+              ]
+            },
+            {
+              "service": "load-generator",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "frontend-proxy",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "payment",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": []
+            },
+            {
+              "service": "cart",
+              "request_rate": 2.0,
+              "error_rate": 0.0,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "currency",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "shipping",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "quote",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "email",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "recommendation",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "ad",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "image-provider",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "accounting",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "fraud-detection",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-overview-9feba83b.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-b9caeb31",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.611983Z",
+        "end_time": "2026-12-02T16:18:03.611983Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.641826Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "accounting",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "ad",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "cart",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "checkout",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "currency",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "email",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "fraud-detection",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "frontend-proxy",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "image-provider",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "load-generator",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "payment",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "postgresql",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "product-catalog",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "quote",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "recommendation",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "shipping",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "valkey-cart",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [
+            "jaeger",
+            "opensearch",
+            "otel-collector",
+            "prometheus"
+          ],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-resource_overview-b9caeb31.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-781a8459",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.657764Z",
+        "end_time": "2026-12-02T16:18:03.657764Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.659719Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:15:03' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:45:03' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "frontend",
+              "severity": "ERROR",
+              "message": "[message text withheld by policy]",
+              "count_now": 15,
+              "count_last_33m": 90,
+              "first_seen_min_ago": 2.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": true
+            },
+            {
+              "service": "load-generator",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.0,
+              "last_seen_min_ago": 0.0,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-log_overview-781a8459.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-58da7c23",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "checkout",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.694280Z",
+        "end_time": "2026-12-02T16:18:03.694280Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.719627Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"checkout\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 12,
+          "error_origin_counts": {
+            "product-catalog": 3
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 12,
+            "frontend -> checkout": 12,
+            "checkout -> product-catalog": 3,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3,
+            "checkout -> email": 3
+          },
+          "patterns": [
+            {
+              "count": 3,
+              "origin_service": "product-catalog",
+              "origin_operation": "product-catalog.Handle",
+              "error_message": "[message text withheld by policy]",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 12,
+              "example_trace_ids": [
+                "7b52d2004a9bbb7da54e6c10341a76b1",
+                "b0e2d7f9b65db496525311e91f7b26d6",
+                "0651496b68e4d67f87a9ae7df2edd50d"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "7b52d2004a9bbb7da54e6c10341a76b1",
+              "age_s": 12,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "9c8b375b5edd313f"
+              }
+            },
+            {
+              "trace_id": "b0e2d7f9b65db496525311e91f7b26d6",
+              "age_s": 26,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "5d94bb92749d3f0f"
+              }
+            },
+            {
+              "trace_id": "0651496b68e4d67f87a9ae7df2edd50d",
+              "age_s": 40,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "966c27b0a92e4faf"
+              }
+            }
+          ]
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "7b52d2004a9bbb7da54e6c10341a76b1",
+        "b0e2d7f9b65db496525311e91f7b26d6",
+        "0651496b68e4d67f87a9ae7df2edd50d"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-search_traces-58da7c23.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-52430df8",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "product-catalog",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.730643Z",
+        "end_time": "2026-12-02T16:18:03.730643Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.752328Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"product-catalog\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"product-catalog\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 15,
+          "error_origin_counts": {
+            "product-catalog": 9
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 15,
+            "frontend -> product-catalog": 9,
+            "checkout -> product-catalog": 3,
+            "frontend -> checkout": 3,
+            "recommendation -> product-catalog": 3,
+            "frontend -> recommendation": 3
+          },
+          "patterns": [
+            {
+              "count": 9,
+              "origin_service": "product-catalog",
+              "origin_operation": "product-catalog.Handle",
+              "error_message": "[message text withheld by policy]",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 12,
+              "example_trace_ids": [
+                "7b52d2004a9bbb7da54e6c10341a76b1",
+                "3b260835838d6b97d807c886d0c78347",
+                "b0e2d7f9b65db496525311e91f7b26d6"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "7b52d2004a9bbb7da54e6c10341a76b1",
+              "age_s": 12,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "9c8b375b5edd313f"
+              }
+            },
+            {
+              "trace_id": "3b260835838d6b97d807c886d0c78347",
+              "age_s": 13,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 11.0,
+              "services": [
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to product-catalog failed",
+                  "duration_ms": 7.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call product-catalog",
+                  "error_message": "product-catalog returned an error",
+                  "duration_ms": 4.0,
+                  "attributes": {
+                    "rpc.service": "product-catalog",
+                    "server.address": "product-catalog"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "b95aa8be1f5fd06a"
+              }
+            },
+            {
+              "trace_id": "b0e2d7f9b65db496525311e91f7b26d6",
+              "age_s": 26,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "5d94bb92749d3f0f"
+              }
+            }
+          ],
+          "more_traces": "6 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "7b52d2004a9bbb7da54e6c10341a76b1",
+        "3b260835838d6b97d807c886d0c78347",
+        "b0e2d7f9b65db496525311e91f7b26d6",
+        "eaa0ed3937b1c2d681a91edace999a2d",
+        "0651496b68e4d67f87a9ae7df2edd50d",
+        "81b104ef801161bdad41f7adbb19ec0b",
+        "743f9b863aa63335a93b13e5e1e4c2f2",
+        "5b5797ca21d7c57e80f2913b81deebbb",
+        "83ec6529c7dfcad1f9d5b6f9f51a084d"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-search_traces-52430df8.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-14bef5a4",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "frontend",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.761851Z",
+        "end_time": "2026-12-02T16:18:03.761851Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.793859Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"frontend\", \"query.num_traces\": 40, \"query.start_time_min\": \"2026-12-02T16:15:03Z\", \"query.start_time_max\": \"2026-12-02T16:18:03Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 33,
+          "error_origin_counts": {
+            "product-catalog": 9
+          },
+          "edges": {
+            "frontend-proxy -> frontend": 33,
+            "frontend -> checkout": 12,
+            "frontend -> product-catalog": 9,
+            "checkout -> product-catalog": 3,
+            "frontend -> cart": 3,
+            "checkout -> payment": 3,
+            "checkout -> shipping": 3,
+            "shipping -> quote": 3,
+            "checkout -> email": 3,
+            "recommendation -> product-catalog": 3,
+            "frontend -> recommendation": 3,
+            "frontend -> ad": 3,
+            "frontend -> currency": 3
+          },
+          "patterns": [
+            {
+              "count": 9,
+              "origin_service": "product-catalog",
+              "origin_operation": "product-catalog.Handle",
+              "error_message": "[message text withheld by policy]",
+              "error_services": [
+                "frontend",
+                "frontend-proxy"
+              ],
+              "newest_age_s": 12,
+              "example_trace_ids": [
+                "7b52d2004a9bbb7da54e6c10341a76b1",
+                "3b260835838d6b97d807c886d0c78347",
+                "b0e2d7f9b65db496525311e91f7b26d6"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "7b52d2004a9bbb7da54e6c10341a76b1",
+              "age_s": 12,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "9c8b375b5edd313f"
+              }
+            },
+            {
+              "trace_id": "3b260835838d6b97d807c886d0c78347",
+              "age_s": 13,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 11.0,
+              "services": [
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to product-catalog failed",
+                  "duration_ms": 7.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call product-catalog",
+                  "error_message": "product-catalog returned an error",
+                  "duration_ms": 4.0,
+                  "attributes": {
+                    "rpc.service": "product-catalog",
+                    "server.address": "product-catalog"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "b95aa8be1f5fd06a"
+              }
+            },
+            {
+              "trace_id": "b0e2d7f9b65db496525311e91f7b26d6",
+              "age_s": 26,
+              "root": "frontend-proxy: frontend-proxy.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "checkout",
+                "frontend",
+                "frontend-proxy",
+                "product-catalog"
+              ],
+              "error_spans": [
+                {
+                  "service": "frontend-proxy",
+                  "name": "frontend-proxy.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "frontend-proxy",
+                  "name": "call frontend",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "frontend",
+                    "server.address": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "frontend.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "frontend"
+                  }
+                },
+                {
+                  "service": "frontend",
+                  "name": "call checkout",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "checkout",
+                    "server.address": "checkout"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "product-catalog",
+                "operation": "product-catalog.Handle",
+                "error_message": "[message text withheld by policy]",
+                "span_id": "5d94bb92749d3f0f"
+              }
+            }
+          ],
+          "more_traces": "6 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "7b52d2004a9bbb7da54e6c10341a76b1",
+        "3b260835838d6b97d807c886d0c78347",
+        "b0e2d7f9b65db496525311e91f7b26d6",
+        "eaa0ed3937b1c2d681a91edace999a2d",
+        "0651496b68e4d67f87a9ae7df2edd50d",
+        "81b104ef801161bdad41f7adbb19ec0b",
+        "743f9b863aa63335a93b13e5e1e4c2f2",
+        "5b5797ca21d7c57e80f2913b81deebbb",
+        "83ec6529c7dfcad1f9d5b6f9f51a084d"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-search_traces-14bef5a4.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-edb9a859",
+      "status": "ok",
+      "source": "opensearch",
+      "service": "frontend",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.806024Z",
+        "end_time": "2026-12-02T16:18:03.806024Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.807626Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'frontend' and `@timestamp` >= '2026-12-02 16:15:03' and `severity.number` >= 13 | sort - `@timestamp` | head 40 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": {
+          "min_severity": "WARN",
+          "count": 10,
+          "lines": [
+            {
+              "time": "2026-12-02 16:18:03.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "8b97da8b04f6d51a8dfe47d5562c2a0c",
+              "log_id": "095b8f97ec10f9784e5f"
+            },
+            {
+              "time": "2026-12-02 16:17:51.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "468a252e82c954f098aba77beb5bb4a9",
+              "log_id": "cc71ca9812f825d1cc2f"
+            },
+            {
+              "time": "2026-12-02 16:17:39.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "8f4e6e0f9432e33734116ad726d5e058",
+              "log_id": "709fec9d0abed0c5de1d"
+            },
+            {
+              "time": "2026-12-02 16:17:27.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "2b4328a0a850c7ff3e85cb1ec40967aa",
+              "log_id": "a45e623900b8f9f3d1d4"
+            },
+            {
+              "time": "2026-12-02 16:17:15.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "45f44e38ce0c479cdb6b77110c094fbe",
+              "log_id": "b428492ac199fe64251f"
+            },
+            {
+              "time": "2026-12-02 16:17:03.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "6662febaf37b755cab934c0f41df6eee",
+              "log_id": "6057b0f8063ea86e244f"
+            },
+            {
+              "time": "2026-12-02 16:16:51.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "c7a855f4a74329b25b684f94e79e049a",
+              "log_id": "be1a30f673e45470681f"
+            },
+            {
+              "time": "2026-12-02 16:16:39.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "3f9cd31222a1526cb915ae20e78b1f04",
+              "log_id": "d8c23ad9dc957abc07aa"
+            },
+            {
+              "time": "2026-12-02 16:16:27.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "2066dba20d87d1fac556edae9fa9dd43",
+              "log_id": "497dbc11f2215c4762d4"
+            },
+            {
+              "time": "2026-12-02 16:16:15.401",
+              "severity": "ERROR",
+              "body": "[message text withheld by policy]",
+              "trace_id": "09ab4c68e6865b6104700568c71b9393",
+              "log_id": "de8bdefe0b3d683add8f"
+            }
+          ]
+        },
+        "excerpt": "[message text withheld by policy]",
+        "message": "text of 10 line(s) withheld by policy"
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "09ab4c68e6865b6104700568c71b9393",
+        "2066dba20d87d1fac556edae9fa9dd43",
+        "2b4328a0a850c7ff3e85cb1ec40967aa",
+        "3f9cd31222a1526cb915ae20e78b1f04",
+        "45f44e38ce0c479cdb6b77110c094fbe",
+        "468a252e82c954f098aba77beb5bb4a9",
+        "6662febaf37b755cab934c0f41df6eee",
+        "8b97da8b04f6d51a8dfe47d5562c2a0c",
+        "8f4e6e0f9432e33734116ad726d5e058",
+        "c7a855f4a74329b25b684f94e79e049a"
+      ],
+      "log_ids": [
+        "095b8f97ec10f9784e5f",
+        "cc71ca9812f825d1cc2f",
+        "709fec9d0abed0c5de1d",
+        "a45e623900b8f9f3d1d4",
+        "b428492ac199fe64251f",
+        "6057b0f8063ea86e244f",
+        "be1a30f673e45470681f",
+        "d8c23ad9dc957abc07aa",
+        "497dbc11f2215c4762d4",
+        "de8bdefe0b3d683add8f"
+      ],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-query_logs-edb9a859.json"
+    },
+    {
+      "evidence_id": "ev-service_health-552baf51",
+      "status": "ok",
+      "source": "derived",
+      "service": "frontend",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:15:03.823855Z",
+        "end_time": "2026-12-02T16:18:03.823855Z"
+      },
+      "collection_time": "2026-12-02T16:18:03.880853Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 5.0,
+            "error_rate": 0.05,
+            "p95_latency_ms": 130.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214802-oracle\\SIM-catalog-partial-errors\\evidence\\ev-service_health-552baf51.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "product-catalog",
+    "suspected_cause": "failing spans originate here in 3 trace(s) (searched from checkout); failing spans originate here in 9 trace(s) (searched from product-catalog); failing spans originate here in 9 trace(s) (searched from frontend)",
+    "supporting_evidence_ids": [
+      "ev-overview-9feba83b",
+      "ev-search_traces-14bef5a4",
+      "ev-search_traces-52430df8",
+      "ev-search_traces-58da7c23"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [],
+    "uncertainty": "cause inside the service unknown",
+    "confidence_label": "high",
+    "next_step": "inspect product-catalog"
+  },
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}

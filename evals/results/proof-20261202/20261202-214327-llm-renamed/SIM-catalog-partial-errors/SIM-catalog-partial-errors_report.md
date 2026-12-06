@@ -1,0 +1,83 @@
+# Incident Response Report: SIM-catalog-partial-errors
+
+**Status**: `DIAGNOSED`  
+**Remediation Outcome**: `not attempted`  
+**Affected Service**: `Unknown`  
+**Detection Time (UTC)**: `2026-12-02T16:13:49.483842+00:00`  
+**Observation Window**: `2026-12-02T16:10:49.483842+00:00` to `2026-12-02T16:13:49.483842+00:00`
+
+## 1. Symptom & Recovery Condition
+- **Symptom**: Threshold alert: error rate of svc-ad is 20.0% (its 30-min baseline 0.0%); error rate of svc-ah is 5.0% (its 30-min baseline 0.4%); error rate of svc-aq is 4.0% (its 30-min baseline 0.0%)
+- **Recovery Condition**: not provided - diagnosis only (CP0-CP2, no remediation)
+
+## 2. Investigation Timeline
+| Timestamp (UTC) | State | Description |
+| --- | --- | --- |
+| 2026-12-02T16:13:54.032528+00:00 | `RECEIVED` | Incident received from threshold-alert |
+| 2026-12-02T16:13:54.032548+00:00 | `INVESTIGATING` | Investigation started |
+| 2026-12-02T16:14:02.989148+00:00 | `INVESTIGATING` | Model requested 3 tool call(s):  |
+| 2026-12-02T16:14:03.084277+00:00 | `INVESTIGATING` | overview({'window_minutes': 3}) -> ok [ev-overview-b78e8bd8] |
+| 2026-12-02T16:14:03.121043+00:00 | `INVESTIGATING` | resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-66a45ac9] |
+| 2026-12-02T16:14:03.135818+00:00 | `INVESTIGATING` | log_overview({'window_minutes': 3}) -> ok [ev-log_overview-6ad25736] |
+| 2026-12-02T16:14:04.899999+00:00 | `INVESTIGATING` | Model requested 5 tool call(s):  |
+| 2026-12-02T16:14:04.976403+00:00 | `INVESTIGATING` | search_traces({'service': 'svc-ad', 'window_minutes': 5, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-79710007] |
+| 2026-12-02T16:14:05.029537+00:00 | `INVESTIGATING` | search_traces({'service': 'svc-ah', 'window_minutes': 5, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-9f6774fa] |
+| 2026-12-02T16:14:05.068666+00:00 | `INVESTIGATING` | search_traces({'service': 'svc-aq', 'window_minutes': 5, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-99b8f70d] |
+| 2026-12-02T16:14:05.079883+00:00 | `INVESTIGATING` | query_logs({'service': 'svc-ad', 'window_minutes': 5, 'min_severity': 'WARN', 'limit': 20}) -> empty [ev-query_logs-cfdab9ad] |
+| 2026-12-02T16:14:05.090904+00:00 | `INVESTIGATING` | query_logs({'service': 'svc-ah', 'window_minutes': 5, 'min_severity': 'WARN', 'limit': 20}) -> ok [ev-query_logs-859cf63d] |
+| 2026-12-02T16:14:08.983958+00:00 | `INVESTIGATING` | Model requested 1 tool call(s):  |
+| 2026-12-02T16:14:09.059531+00:00 | `INVESTIGATING` | service_health({'service': 'svc-aq', 'window_minutes': 5}) -> ok [ev-service_health-45b494ea] |
+| 2026-12-02T16:14:11.959267+00:00 | `INVESTIGATING` | Unusable model output: invalid finish arguments (supporting_evidence_ids: Field required). Use exactly these field names: suspected_component, suspected_cause, supporting_evidence_ids, conflicting_evidence_ids, alternatives, uncertainty, confidence_label, next_step, proposed_fix |
+| 2026-12-02T16:14:14.615370+00:00 | `DIAGNOSED` | Diagnosis validated: svc-aq (confidence high) |
+| 2026-12-02T16:14:14.615466+00:00 | `DIAGNOSED` | Finished: diagnosed; 5 model calls, 9 tool calls, 20.6s |
+
+## 3. Evidence Collection
+| ID | Source | Service | Status | Tool / Query | Observed / Capture |
+| --- | --- | --- | --- | --- | --- |
+| `ev-overview-b78e8bd8` | `prometheus` | `-` | `ok` | `overview: {"request_rate": "sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))", "error_rate": "(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\"STATUS_CODE_ERROR\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))", "p95_ms": "histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))", "request_rate_before": "sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))", "error_rate_before": "(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\"STATUS_CODE_ERROR\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))", "p95_ms_before": "histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))", "request_rate_baseline": "sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))", "error_rate_baseline": "(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\"STATUS_CODE_ERROR\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))", "p95_ms_baseline": "histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))", "operation_request_rate": "sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m]))", "operation_error_rate": "(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m]))", "operation_p95_ms": "histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\"}[3m])))", "operation_request_rate_before": "sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m))", "operation_error_rate_before": "(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m))", "operation_p95_ms_before": "histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\"}[3m] offset 3m)))", "operation_request_rate_baseline": "sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m))", "operation_error_rate_baseline": "(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",status_code=\"STATUS_CODE_ERROR\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m))", "operation_p95_ms_baseline": "histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\"SPAN_KIND_SERVER\"}[30m] offset 3m)))"}` | changed_since_previous_window: ["svc-ad: error_rate up 0.000 -> 0.200", "svc-ah: error_rate up 0.004 -> 0.050", "svc-aq: error_rate up 0.000 -> 0.040"] (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-overview-b78e8bd8.json`) |
+| `ev-resource_overview-66a45ac9` | `prometheus` | `-` | `ok` | `resource_overview: cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])` | {"fleet": {"cpu_median_pct": 6.0, "uptime_median_s": 3600.0, "containers": 22}, "flagged": [], "flagged_total": 0, "restart_clusters": [], "telemetry_silence... (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-resource_overview-66a45ac9.json`) |
+| `ev-log_overview-6ad25736` | `opensearch` | `-` | `ok` | `` log_overview: {"now": "source=otel-logs-* \| where `@timestamp` >= '2026-12-02 16:11:03' and `severity.number` >= 13 \| stats count() as n by `resource.service.name`, `severity.text`, body \| sort - n \| head 200", "history": "source=otel-logs-* \| where `@timestamp` >= '2026-12-02 15:41:03' and `severity.number` >= 13 \| stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body \| sort - n \| head 200"} `` | {"logging_now": [{"service": "svc-ah", "severity": "ERROR", "message": "[message text withheld by policy]", "count_now": 15, "count_last_33m": 90, "first_see... (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-log_overview-6ad25736.json`) |
+| `ev-search_traces-79710007` | `jaeger` | `svc-ad` | `ok` | `search_traces: GET /jaeger/ui/api/v3/traces {"query.service_name": "svc-ad", "query.num_traces": 10, "query.start_time_min": "2026-12-02T16:09:04Z", "query.start_time_max": "2026-12-02T16:14:04Z", "query.attributes": "{\"error\": \"true\"}"} + GET /jaeger/ui/api/v3/traces {"query.service_name": "svc-ad", "query.num_traces": 20, "query.start_time_min": "2026-12-02T16:09:04Z", "query.start_time_max": "2026-12-02T16:14:04Z"}` | error_origin_counts: {"svc-aq": 3} (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-search_traces-79710007.json`) |
+| `ev-search_traces-9f6774fa` | `jaeger` | `svc-ah` | `ok` | `search_traces: GET /jaeger/ui/api/v3/traces {"query.service_name": "svc-ah", "query.num_traces": 10, "query.start_time_min": "2026-12-02T16:09:04Z", "query.start_time_max": "2026-12-02T16:14:04Z", "query.attributes": "{\"error\": \"true\"}"} + GET /jaeger/ui/api/v3/traces {"query.service_name": "svc-ah", "query.num_traces": 20, "query.start_time_min": "2026-12-02T16:09:04Z", "query.start_time_max": "2026-12-02T16:14:04Z"}` | error_origin_counts: {"svc-aq": 9} (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-search_traces-9f6774fa.json`) |
+| `ev-search_traces-99b8f70d` | `jaeger` | `svc-aq` | `ok` | `search_traces: GET /jaeger/ui/api/v3/traces {"query.service_name": "svc-aq", "query.num_traces": 10, "query.start_time_min": "2026-12-02T16:09:05Z", "query.start_time_max": "2026-12-02T16:14:05Z", "query.attributes": "{\"error\": \"true\"}"} + GET /jaeger/ui/api/v3/traces {"query.service_name": "svc-aq", "query.num_traces": 20, "query.start_time_min": "2026-12-02T16:09:05Z", "query.start_time_max": "2026-12-02T16:14:05Z"}` | error_origin_counts: {"svc-aq": 9} (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-search_traces-99b8f70d.json`) |
+| `ev-query_logs-cfdab9ad` | `opensearch` | `svc-ad` | `empty` | `` query_logs: source=otel-logs-* \| where resource.service.name = 'svc-ad' and `@timestamp` >= '2026-12-02 16:09:05' and `severity.number` >= 13 \| sort - `@timestamp` \| head 40 \| fields `@timestamp`, severity, body, traceId, _id `` | no WARN+ logs in window (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-query_logs-cfdab9ad.json`) |
+| `ev-query_logs-859cf63d` | `opensearch` | `svc-ah` | `ok` | `` query_logs: source=otel-logs-* \| where resource.service.name = 'svc-ah' and `@timestamp` >= '2026-12-02 16:09:05' and `severity.number` >= 13 \| sort - `@timestamp` \| head 40 \| fields `@timestamp`, severity, body, traceId, _id `` | [message text withheld by policy] (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-query_logs-859cf63d.json`) |
+| `ev-service_health-45b494ea` | `derived` | `svc-aq` | `ok` | `service_health: request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s` | summary: {"request_rate": 6.0, "error_rate": 0.04, "p95_latency_ms": 6.0, "container_cpu": 60.0, "container_memory": [{"__name__": "container_memory_usage_to... (`evals\results\proof-20261202\20261202-214327-llm-renamed\SIM-catalog-partial-errors\evidence\ev-service_health-45b494ea.json`) |
+
+**Navigate to the evidence** (backend URLs from the operator's .env):
+- `ev-overview-b78e8bd8`: <http://localhost:9090/query?g0.expr=sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%5B3m%5D%29%29&g0.tab=table>
+- `ev-overview-b78e8bd8`: <http://localhost:9090/query?g0.expr=%28sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%7Bstatus_code%3D%22STATUS_CODE_ERROR%22%7D%5B3m%5D%29%29+or+sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%5B3m%5D%29%29+%2A+0%29+%2F+sum+by+%28service_name%29+%28rate%28traces_span_metrics_calls_total%5B3m%5D%29%29&g0.tab=table>
+- `ev-overview-b78e8bd8`: <http://localhost:9090/query?g0.expr=histogram_quantile%280.95%2C+sum+by+%28le%2C+service_name%29+%28rate%28traces_span_metrics_duration_milliseconds_bucket%5B3m%5D%29%29%29&g0.tab=table>
+- `ev-resource_overview-66a45ac9`: <http://localhost:9090/query?g0.expr=rate%28container_cpu_usage_nanoseconds_total%5B3m%5D%29+%2F+1e7&g0.tab=table>
+- `ev-resource_overview-66a45ac9`: <http://localhost:9090/query?g0.expr=avg_over_time%28%28rate%28container_cpu_usage_nanoseconds_total%5B3m%5D%29+%2F+1e7%29%5B30m%3A1m%5D+offset+3m%29&g0.tab=table>
+- `ev-resource_overview-66a45ac9`: <http://localhost:9090/query?g0.expr=avg_over_time%28%28rate%28container_cpu_usage_nanoseconds_total%5B3m%5D%29+%2F+1e7%29%5B30m%3A1m%5D+offset+33m%29&g0.tab=table>
+- `ev-search_traces-79710007`: <http://localhost:8080/jaeger/ui/trace/5d077b8a1b33196688ef4e182e6f5744>
+- `ev-search_traces-79710007`: <http://localhost:8080/jaeger/ui/trace/097451fb555989bfce1d84345e035257>
+- `ev-search_traces-79710007`: <http://localhost:8080/jaeger/ui/trace/8890e6f5589d15e18ea752f2ebc9b50f>
+- `ev-search_traces-9f6774fa`: <http://localhost:8080/jaeger/ui/trace/5d077b8a1b33196688ef4e182e6f5744>
+- `ev-search_traces-9f6774fa`: <http://localhost:8080/jaeger/ui/trace/f09f6c705b3588d53c82c955401d0fae>
+- `ev-search_traces-9f6774fa`: <http://localhost:8080/jaeger/ui/trace/097451fb555989bfce1d84345e035257>
+- `ev-search_traces-99b8f70d`: <http://localhost:8080/jaeger/ui/trace/5d077b8a1b33196688ef4e182e6f5744>
+- `ev-search_traces-99b8f70d`: <http://localhost:8080/jaeger/ui/trace/f09f6c705b3588d53c82c955401d0fae>
+- `ev-search_traces-99b8f70d`: <http://localhost:8080/jaeger/ui/trace/097451fb555989bfce1d84345e035257>
+
+## 4. Diagnosis
+- **Suspected Component**: `svc-aq`
+- **Suspected Root Cause**: svc-aq error rate increased to 4.0% (with ProductCatalogService/GetProduct error rate reaching 6.0%), causing errors in downstream services svc-ad and svc-ah as seen in distributed traces.
+- **Confidence**: `high`
+- **Uncertainty / Notes**: The exact internal code exception or database/dependency failure causing svc-aq requests to fail is withheld by policy.
+- **Supporting Evidence**: `ev-overview-b78e8bd8`, `ev-search_traces-99b8f70d`, `ev-service_health-45b494ea`
+- **Conflicting Evidence**: None
+- **Alternative Hypotheses**: also active: svc-ad - error rate up to 20.0% due to failing downstream product catalog dependencies, also active: svc-ah - error rate up to 5.0% due to failing downstream product catalog dependencies
+- **Next Step**: Investigate svc-aq application logs and code for ProductCatalogService/GetProduct failures.
+
+## 5. Action Proposals & Approvals
+No remediation actions proposed.
+
+## 6. Verification
+Verification not performed or pending.
+
+## 7. Known Limitations & Escalation Notes
+- No recovery condition supplied; recovery is out of scope for CP0-CP2.
+- Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.
+- Telemetry tools are live-only; queried windows are recorded per evidence item.

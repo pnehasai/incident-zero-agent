@@ -1,0 +1,1422 @@
+{
+  "schema_version": "team6.incident-report/1.0",
+  "incident_id": "SIM-leftover-plus-new",
+  "status": "DIAGNOSED",
+  "incident": {
+    "id": "SIM-leftover-plus-new",
+    "source": "threshold-alert",
+    "symptom": "Threshold alert: error rate of svc-ad is 30.0% (its 30-min baseline 0.0%); error rate of svc-ah is 2.5% (its 30-min baseline 0.4%); error rate of svc-ao is 30.0% (its 30-min baseline 0.0%)",
+    "affected_service": null,
+    "detection_time": "2026-12-02T16:16:20.604950Z",
+    "observation_window": {
+      "start_time": "2026-12-02T16:13:20.604950Z",
+      "end_time": "2026-12-02T16:16:20.604950Z"
+    },
+    "recovery_condition": "not provided - diagnosis only (CP0-CP2, no remediation)"
+  },
+  "timeline": [
+    {
+      "timestamp": "2026-12-02T16:16:27.154470Z",
+      "status": "RECEIVED",
+      "description": "Incident received from threshold-alert",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:16:27.154500Z",
+      "status": "INVESTIGATING",
+      "description": "Investigation started",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:16:34.260570Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 3 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:16:34.320432Z",
+      "status": "INVESTIGATING",
+      "description": "overview({'window_minutes': 3}) -> ok [ev-overview-ba613eb3]",
+      "metadata": {
+        "window_start": "2026-12-02T16:13:34.261545+00:00",
+        "window_end": "2026-12-02T16:16:34.261545+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:34.354297Z",
+      "status": "INVESTIGATING",
+      "description": "resource_overview({'window_minutes': 3}) -> ok [ev-resource_overview-ed41aa92]",
+      "metadata": {
+        "window_start": "2026-12-02T16:13:34.323110+00:00",
+        "window_end": "2026-12-02T16:16:34.323110+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:34.390840Z",
+      "status": "INVESTIGATING",
+      "description": "log_overview({'window_minutes': 3}) -> ok [ev-log_overview-4b546cf0]",
+      "metadata": {
+        "window_start": "2026-12-02T16:13:34.355633+00:00",
+        "window_end": "2026-12-02T16:16:34.355633+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:35.965379Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 4 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:16:36.006808Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'svc-ad', 'window_minutes': 5, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-578bc20f]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:35.966941+00:00",
+        "window_end": "2026-12-02T16:16:35.966941+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:36.029689Z",
+      "status": "INVESTIGATING",
+      "description": "search_traces({'service': 'svc-ao', 'window_minutes': 5, 'errors_only': True, 'limit': 5}) -> ok [ev-search_traces-81f77f14]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:36.007901+00:00",
+        "window_end": "2026-12-02T16:16:36.007901+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:36.037998Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'svc-ad', 'window_minutes': 5, 'min_severity': 'WARN', 'limit': 10}) -> empty [ev-query_logs-b43ad146]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:36.030722+00:00",
+        "window_end": "2026-12-02T16:16:36.030722+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:36.045478Z",
+      "status": "INVESTIGATING",
+      "description": "query_logs({'service': 'svc-ao', 'window_minutes': 5, 'min_severity': 'WARN', 'limit': 10}) -> ok [ev-query_logs-1b499750]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:36.038938+00:00",
+        "window_end": "2026-12-02T16:16:36.038938+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:38.167680Z",
+      "status": "INVESTIGATING",
+      "description": "Model requested 1 tool call(s): ",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:16:38.235192Z",
+      "status": "INVESTIGATING",
+      "description": "service_health({'service': 'svc-ao', 'window_minutes': 5}) -> ok [ev-service_health-4f9b622b]",
+      "metadata": {
+        "window_start": "2026-12-02T16:11:38.174924+00:00",
+        "window_end": "2026-12-02T16:16:38.174924+00:00"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T16:16:41.602664Z",
+      "status": "DIAGNOSED",
+      "description": "Diagnosis validated: svc-ao (confidence high)",
+      "metadata": {}
+    },
+    {
+      "timestamp": "2026-12-02T16:16:41.602749Z",
+      "status": "DIAGNOSED",
+      "description": "Finished: diagnosed; 4 model calls, 8 tool calls, 14.4s",
+      "metadata": {
+        "model_calls": 4,
+        "tool_calls": 8,
+        "tool_requests_rejected": 0,
+        "tokens": 35378,
+        "elapsed_s": 14.45,
+        "terminal_reason": "diagnosed",
+        "evidence_count": 8,
+        "rejected_diagnosis_errors": []
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-overview-ba613eb3",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:13:34.261545Z",
+        "end_time": "2026-12-02T16:16:34.261545Z"
+      },
+      "collection_time": "2026-12-02T16:16:34.298825Z",
+      "tool": "overview",
+      "query": "{\"request_rate\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"error_rate\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m])) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m]))\", \"p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m])))\", \"request_rate_before\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"error_rate_before\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[3m] offset 3m))\", \"p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[3m] offset 3m)))\", \"request_rate_baseline\": \"sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"error_rate_baseline\": \"(sum by (service_name) (rate(traces_span_metrics_calls_total{status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m)) * 0) / sum by (service_name) (rate(traces_span_metrics_calls_total[30m] offset 3m))\", \"p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name) (rate(traces_span_metrics_duration_milliseconds_bucket[30m] offset 3m)))\", \"operation_request_rate\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_error_rate\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m])) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m]))\", \"operation_p95_ms\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m])))\", \"operation_request_rate_before\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_error_rate_before\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[3m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m))\", \"operation_p95_ms_before\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[3m] offset 3m)))\", \"operation_request_rate_baseline\": \"sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_error_rate_baseline\": \"(sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\",status_code=\\\"STATUS_CODE_ERROR\\\"}[30m] offset 3m)) or sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)) * 0) / sum by (service_name, span_name) (rate(traces_span_metrics_calls_total{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m))\", \"operation_p95_ms_baseline\": \"histogram_quantile(0.95, sum by (le, service_name, span_name) (rate(traces_span_metrics_duration_milliseconds_bucket{span_kind=\\\"SPAN_KIND_SERVER\\\"}[30m] offset 3m)))\"}",
+      "observed_value": {
+        "value": {
+          "baseline_available": true,
+          "changed_since_previous_window": [
+            "svc-ad: error_rate up 0.000 -> 0.300",
+            "svc-ao: error_rate up 0.000 -> 0.300",
+            "svc-ah: error_rate up 0.004 -> 0.025"
+          ],
+          "operations_changed": [
+            "svc-ad \"checkout.Handle\": error_rate up 0.000 -> 0.300 (now 0.300 req/s, error_rate 0.300, p95 320 ms)",
+            "svc-ao \"payment.Handle\": error_rate up 0.000 -> 0.300 (now 0.300 req/s, error_rate 0.300, p95 22 ms)"
+          ],
+          "services": [
+            {
+              "service": "svc-ad",
+              "request_rate": 0.3,
+              "error_rate": 0.3,
+              "p95_ms": 320.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 320.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 320.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.300"
+              ]
+            },
+            {
+              "service": "svc-ao",
+              "request_rate": 0.3,
+              "error_rate": 0.3,
+              "p95_ms": 22.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 22.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 22.0,
+              "changes": [
+                "error_rate up 0.000 -> 0.300"
+              ]
+            },
+            {
+              "service": "svc-ah",
+              "request_rate": 5.0,
+              "error_rate": 0.025,
+              "p95_ms": 130.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 130.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 130.0,
+              "changes": [
+                "error_rate up 0.004 -> 0.025"
+              ]
+            },
+            {
+              "service": "svc-ac",
+              "request_rate": 2.0,
+              "error_rate": 0.03,
+              "p95_ms": 14.0,
+              "request_rate_before": 2.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 14.0,
+              "request_rate_baseline": 2.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 14.0,
+              "changes": []
+            },
+            {
+              "service": "svc-al",
+              "request_rate": 5.0,
+              "error_rate": 0.03,
+              "p95_ms": 220.0,
+              "request_rate_before": 5.0,
+              "error_rate_before": 0.03,
+              "p95_ms_before": 220.0,
+              "request_rate_baseline": 5.0,
+              "error_rate_baseline": 0.03,
+              "p95_ms_baseline": 220.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ai",
+              "request_rate": 6.0,
+              "error_rate": 0.004,
+              "p95_ms": 160.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.004,
+              "p95_ms_before": 160.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.004,
+              "p95_ms_baseline": 160.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aq",
+              "request_rate": 6.0,
+              "error_rate": 0.0,
+              "p95_ms": 6.0,
+              "request_rate_before": 6.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 6.0,
+              "request_rate_baseline": 6.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 6.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ae",
+              "request_rate": 4.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 4.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 4.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "svc-au",
+              "request_rate": 0.6,
+              "error_rate": 0.0,
+              "p95_ms": 30.0,
+              "request_rate_before": 0.6,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 30.0,
+              "request_rate_baseline": 0.6,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 30.0,
+              "changes": []
+            },
+            {
+              "service": "svc-as",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 8.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 8.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 8.0,
+              "changes": []
+            },
+            {
+              "service": "svc-af",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 45.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 45.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 45.0,
+              "changes": []
+            },
+            {
+              "service": "svc-at",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 25.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 25.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 25.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ab",
+              "request_rate": 1.5,
+              "error_rate": 0.0,
+              "p95_ms": 7.0,
+              "request_rate_before": 1.5,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 7.0,
+              "request_rate_baseline": 1.5,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 7.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aj",
+              "request_rate": 1.0,
+              "error_rate": 0.0,
+              "p95_ms": 3.0,
+              "request_rate_before": 1.0,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 3.0,
+              "request_rate_baseline": 1.0,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 3.0,
+              "changes": []
+            },
+            {
+              "service": "svc-aa",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 12.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 12.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 12.0,
+              "changes": []
+            },
+            {
+              "service": "svc-ag",
+              "request_rate": 0.3,
+              "error_rate": 0.0,
+              "p95_ms": 15.0,
+              "request_rate_before": 0.3,
+              "error_rate_before": 0.0,
+              "p95_ms_before": 15.0,
+              "request_rate_baseline": 0.3,
+              "error_rate_baseline": 0.0,
+              "p95_ms_baseline": 15.0,
+              "changes": []
+            }
+          ],
+          "note": "*_before = the 3 min window before this one; *_baseline = the 30 min before this one ('ongoing' = still high against it). The demo's normal baseline can already show slow or erroring services; judge changes, not absolute levels. 'recovering' = a problem from the previous window is ending, not the current incident. operations_changed compares each incoming (server) operation on its own: a failing operation that is a small share of its service's calls shows there and not in the service-wide numbers.",
+          "units": {
+            "request_rate": "req/s",
+            "error_rate": "ratio 0-1",
+            "p95_ms": "ms"
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-overview-ba613eb3.json"
+    },
+    {
+      "evidence_id": "ev-resource_overview-ed41aa92",
+      "status": "ok",
+      "source": "prometheus",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:13:34.323110Z",
+        "end_time": "2026-12-02T16:16:34.323110Z"
+      },
+      "collection_time": "2026-12-02T16:16:34.341960Z",
+      "tool": "resource_overview",
+      "query": "cpu: rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7; cpu_prior: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 3m); cpu_prior_old: avg_over_time((rate(container_cpu_usage_nanoseconds_total[3m]) / 1e7)[30m:1m] offset 33m); mem: container_memory_percent_ratio; mem_prior: avg_over_time(container_memory_percent_ratio[30m] offset 3m); mem_prior_max: max_over_time(container_memory_percent_ratio[30m] offset 3m); mem_growth: deriv(container_memory_usage_total_bytes[3m]) * 180 / container_memory_usage_total_bytes; uptime: container_uptime_seconds; restarts: resets(container_uptime_seconds[30m]); mem_bytes: container_memory_usage_total_bytes; mem_slope: deriv(container_memory_usage_total_bytes[3m]); last_seen_age: time() - max_over_time(timestamp(container_uptime_seconds)[60m:10s])",
+      "observed_value": {
+        "value": {
+          "fleet": {
+            "cpu_median_pct": 6.0,
+            "uptime_median_s": 3600.0,
+            "containers": 22
+          },
+          "flagged": [],
+          "flagged_total": 0,
+          "restart_clusters": [],
+          "telemetry_silence": null,
+          "note": "Flags are changes against each container's own prior window, to investigate; they are not proven causes. Steady high levels are the demo's baseline and are not flagged. High CPU may be effect or load; clustered restarts may be a cause, a side effect or environmental.",
+          "containers": {
+            "columns": [
+              "container",
+              "cpu_pct",
+              "cpu_prior_pct",
+              "memory_pct",
+              "memory_prior_pct",
+              "memory_growth_frac",
+              "uptime_s",
+              "restarts_30m"
+            ],
+            "rows": [
+              [
+                "svc-aa",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ab",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ac",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ad",
+                55.0,
+                55.0,
+                88.0,
+                87.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ae",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-af",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ag",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ah",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ai",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-aj",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ak",
+                8.0,
+                8.0,
+                30.0,
+                29.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-al",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-am",
+                30.0,
+                30.0,
+                90.0,
+                89.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-an",
+                15.0,
+                15.0,
+                50.0,
+                49.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ao",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ap",
+                3.0,
+                3.0,
+                20.0,
+                19.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-aq",
+                60.0,
+                60.0,
+                84.0,
+                83.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-ar",
+                10.0,
+                10.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-as",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-at",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-au",
+                6.0,
+                6.0,
+                40.0,
+                39.0,
+                0.0,
+                3600.0,
+                0
+              ],
+              [
+                "svc-av",
+                2.0,
+                2.0,
+                10.0,
+                9.0,
+                0.0,
+                3600.0,
+                0
+              ]
+            ]
+          },
+          "observability_containers_not_assessed": [],
+          "baseline_available": true
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-resource_overview-ed41aa92.json"
+    },
+    {
+      "evidence_id": "ev-log_overview-4b546cf0",
+      "status": "ok",
+      "source": "opensearch",
+      "service": null,
+      "event_time_window": {
+        "start_time": "2026-12-02T16:13:34.355633Z",
+        "end_time": "2026-12-02T16:16:34.355633Z"
+      },
+      "collection_time": "2026-12-02T16:16:34.358170Z",
+      "tool": "log_overview",
+      "query": "{\"now\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 16:13:34' and `severity.number` >= 13 | stats count() as n by `resource.service.name`, `severity.text`, body | sort - n | head 200\", \"history\": \"source=otel-logs-* | where `@timestamp` >= '2026-12-02 15:43:34' and `severity.number` >= 13 | stats count() as n, min(`@timestamp`) as first, max(`@timestamp`) as last by `resource.service.name`, `severity.text`, body | sort - n | head 200\"}",
+      "observed_value": {
+        "value": {
+          "logging_now": [
+            {
+              "service": "svc-ao",
+              "severity": "ERROR",
+              "message": "svc-ao request failed. Invalid token.",
+              "count_now": 14,
+              "count_last_33m": 84,
+              "first_seen_min_ago": 2.2,
+              "last_seen_min_ago": 0.2,
+              "started_recently": true
+            },
+            {
+              "service": "svc-al",
+              "severity": "WARN",
+              "message": "request to agent failed: connection refused",
+              "count_now": 9,
+              "count_last_33m": 54,
+              "first_seen_min_ago": 33.2,
+              "last_seen_min_ago": 0.2,
+              "started_recently": false
+            },
+            {
+              "service": "svc-ac",
+              "severity": "ERROR",
+              "message": "Can't access svc-ac storage",
+              "count_now": 3,
+              "count_last_33m": 60,
+              "first_seen_min_ago": 45.2,
+              "last_seen_min_ago": 0.2,
+              "started_recently": false
+            }
+          ],
+          "note": "WARN and above in the last 33 min, grouped by service and exact message. started_recently=true: the message first appeared within the last 15 min (first_seen_min_ago), a strong lead for the current incident; the smaller first_seen_min_ago, the newer. Older messages are the demo's baseline or an earlier incident unless their count jumped. stopped_earlier = an earlier problem that ended, not the current incident. A slow failure can log nothing until its first call gives up, so a quiet log is not proof of health. Not assessed: grafana, jaeger, opensearch, otel-collector, otelcol-contrib, prometheus."
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-log_overview-4b546cf0.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-578bc20f",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "svc-ad",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:35.966941Z",
+        "end_time": "2026-12-02T16:16:35.966941Z"
+      },
+      "collection_time": "2026-12-02T16:16:35.995574Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-ad\", \"query.num_traces\": 10, \"query.start_time_min\": \"2026-12-02T16:11:35Z\", \"query.start_time_max\": \"2026-12-02T16:16:35Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-ad\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:11:35Z\", \"query.start_time_max\": \"2026-12-02T16:16:35Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 17,
+          "error_origin_counts": {
+            "svc-ao": 6,
+            "svc-ac": 2
+          },
+          "edges": {
+            "svc-ai -> svc-ah": 17,
+            "svc-ah -> svc-ad": 17,
+            "svc-ad -> svc-ao": 9,
+            "svc-ad -> svc-au": 3,
+            "svc-au -> svc-as": 3,
+            "svc-ad -> svc-af": 3,
+            "svc-ad -> svc-ac": 2
+          },
+          "patterns": [
+            {
+              "count": 3,
+              "origin_service": "svc-ao",
+              "origin_operation": "svc-ao.Handle",
+              "error_message": "svc-ao request failed. Invalid token.",
+              "error_services": [
+                "svc-ah",
+                "svc-ai"
+              ],
+              "newest_age_s": 30,
+              "example_trace_ids": [
+                "d523b014bbea16ad0b8f1752c50d1956",
+                "74ab48433e81686b4e5480b7053e02f4",
+                "a940319538e9f441fde4886ccfc4dfbb"
+              ]
+            },
+            {
+              "count": 2,
+              "origin_service": "svc-ac",
+              "origin_operation": "svc-ac.Handle",
+              "error_message": "Can't access svc-ac storage",
+              "error_services": [
+                "svc-ah",
+                "svc-ai"
+              ],
+              "newest_age_s": 28,
+              "example_trace_ids": [
+                "34de1e5c571a786d8e6abab5a9326c1b",
+                "f05a4a7490b54f75ed3521fcdec814d9"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "34de1e5c571a786d8e6abab5a9326c1b",
+              "age_s": 28,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "svc-ac",
+                "svc-ad",
+                "svc-ah",
+                "svc-ai"
+              ],
+              "error_spans": [
+                {
+                  "service": "svc-ai",
+                  "name": "svc-ai.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "svc-ai",
+                  "name": "call svc-ah",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah",
+                    "server.address": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "svc-ah.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "call svc-ad",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "svc-ad",
+                    "server.address": "svc-ad"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "svc-ac",
+                "operation": "svc-ac.Handle",
+                "error_message": "Can't access svc-ac storage",
+                "span_id": "1301ff577df5e93f"
+              }
+            },
+            {
+              "trace_id": "d523b014bbea16ad0b8f1752c50d1956",
+              "age_s": 30,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "svc-ad",
+                "svc-ah",
+                "svc-ai",
+                "svc-ao"
+              ],
+              "error_spans": [
+                {
+                  "service": "svc-ai",
+                  "name": "svc-ai.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "svc-ai",
+                  "name": "call svc-ah",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah",
+                    "server.address": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "svc-ah.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "call svc-ad",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "svc-ad",
+                    "server.address": "svc-ad"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "svc-ao",
+                "operation": "svc-ao.Handle",
+                "error_message": "svc-ao request failed. Invalid token.",
+                "span_id": "f769f066a2de0c4b"
+              }
+            },
+            {
+              "trace_id": "f05a4a7490b54f75ed3521fcdec814d9",
+              "age_s": 42,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "svc-ac",
+                "svc-ad",
+                "svc-ah",
+                "svc-ai"
+              ],
+              "error_spans": [
+                {
+                  "service": "svc-ai",
+                  "name": "svc-ai.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "svc-ai",
+                  "name": "call svc-ah",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah",
+                    "server.address": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "svc-ah.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "call svc-ad",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "svc-ad",
+                    "server.address": "svc-ad"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "svc-ac",
+                "operation": "svc-ac.Handle",
+                "error_message": "Can't access svc-ac storage",
+                "span_id": "40a8aa842bd92e91"
+              }
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "34de1e5c571a786d8e6abab5a9326c1b",
+        "d523b014bbea16ad0b8f1752c50d1956",
+        "f05a4a7490b54f75ed3521fcdec814d9",
+        "74ab48433e81686b4e5480b7053e02f4",
+        "a940319538e9f441fde4886ccfc4dfbb"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-search_traces-578bc20f.json"
+    },
+    {
+      "evidence_id": "ev-search_traces-81f77f14",
+      "status": "ok",
+      "source": "jaeger",
+      "service": "svc-ao",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:36.007901Z",
+        "end_time": "2026-12-02T16:16:36.007901Z"
+      },
+      "collection_time": "2026-12-02T16:16:36.022570Z",
+      "tool": "search_traces",
+      "query": "GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-ao\", \"query.num_traces\": 10, \"query.start_time_min\": \"2026-12-02T16:11:36Z\", \"query.start_time_max\": \"2026-12-02T16:16:36Z\", \"query.attributes\": \"{\\\"error\\\": \\\"true\\\"}\"} + GET /jaeger/ui/api/v3/traces {\"query.service_name\": \"svc-ao\", \"query.num_traces\": 20, \"query.start_time_min\": \"2026-12-02T16:11:36Z\", \"query.start_time_max\": \"2026-12-02T16:16:36Z\"}",
+      "observed_value": {
+        "value": {
+          "traces_scanned": 9,
+          "error_origin_counts": {
+            "svc-ao": 6
+          },
+          "edges": {
+            "svc-ai -> svc-ah": 9,
+            "svc-ah -> svc-ad": 9,
+            "svc-ad -> svc-ao": 9
+          },
+          "patterns": [
+            {
+              "count": 5,
+              "origin_service": "svc-ao",
+              "origin_operation": "svc-ao.Handle",
+              "error_message": "svc-ao request failed. Invalid token.",
+              "error_services": [
+                "svc-ah",
+                "svc-ai"
+              ],
+              "newest_age_s": 31,
+              "example_trace_ids": [
+                "d523b014bbea16ad0b8f1752c50d1956",
+                "74ab48433e81686b4e5480b7053e02f4",
+                "a940319538e9f441fde4886ccfc4dfbb"
+              ]
+            }
+          ],
+          "traces": [
+            {
+              "trace_id": "d523b014bbea16ad0b8f1752c50d1956",
+              "age_s": 31,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "svc-ad",
+                "svc-ah",
+                "svc-ai",
+                "svc-ao"
+              ],
+              "error_spans": [
+                {
+                  "service": "svc-ai",
+                  "name": "svc-ai.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "svc-ai",
+                  "name": "call svc-ah",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah",
+                    "server.address": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "svc-ah.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "call svc-ad",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "svc-ad",
+                    "server.address": "svc-ad"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "svc-ao",
+                "operation": "svc-ao.Handle",
+                "error_message": "svc-ao request failed. Invalid token.",
+                "span_id": "f769f066a2de0c4b"
+              }
+            },
+            {
+              "trace_id": "74ab48433e81686b4e5480b7053e02f4",
+              "age_s": 45,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "svc-ad",
+                "svc-ah",
+                "svc-ai",
+                "svc-ao"
+              ],
+              "error_spans": [
+                {
+                  "service": "svc-ai",
+                  "name": "svc-ai.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "svc-ai",
+                  "name": "call svc-ah",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah",
+                    "server.address": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "svc-ah.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "call svc-ad",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "svc-ad",
+                    "server.address": "svc-ad"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "svc-ao",
+                "operation": "svc-ao.Handle",
+                "error_message": "svc-ao request failed. Invalid token.",
+                "span_id": "324a6a0744c862cf"
+              }
+            },
+            {
+              "trace_id": "a940319538e9f441fde4886ccfc4dfbb",
+              "age_s": 52,
+              "root": "svc-ai: svc-ai.Handle",
+              "duration_ms": 15.0,
+              "services": [
+                "svc-ad",
+                "svc-ah",
+                "svc-ai",
+                "svc-ao"
+              ],
+              "error_spans": [
+                {
+                  "service": "svc-ai",
+                  "name": "svc-ai.Handle",
+                  "error_message": "call to frontend failed",
+                  "duration_ms": 15.0,
+                  "attributes": {
+                    "http.status_code": "500"
+                  }
+                },
+                {
+                  "service": "svc-ai",
+                  "name": "call svc-ah",
+                  "error_message": "frontend returned an error",
+                  "duration_ms": 12.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah",
+                    "server.address": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "svc-ah.Handle",
+                  "error_message": "call to checkout failed",
+                  "duration_ms": 11.0,
+                  "attributes": {
+                    "rpc.service": "svc-ah"
+                  }
+                },
+                {
+                  "service": "svc-ah",
+                  "name": "call svc-ad",
+                  "error_message": "checkout returned an error",
+                  "duration_ms": 8.0,
+                  "attributes": {
+                    "rpc.service": "svc-ad",
+                    "server.address": "svc-ad"
+                  }
+                }
+              ],
+              "suspected_origin": {
+                "service": "svc-ao",
+                "operation": "svc-ao.Handle",
+                "error_message": "svc-ao request failed. Invalid token.",
+                "span_id": "4356f7def9dfacab"
+              }
+            }
+          ],
+          "more_traces": "2 more traces summarised in patterns"
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "d523b014bbea16ad0b8f1752c50d1956",
+        "74ab48433e81686b4e5480b7053e02f4",
+        "a940319538e9f441fde4886ccfc4dfbb",
+        "d1b06bbe8755b92f8f29dd365606ab3c",
+        "dd8a3ae92a6955847a650d195a18f468"
+      ],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-search_traces-81f77f14.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-b43ad146",
+      "status": "empty",
+      "source": "opensearch",
+      "service": "svc-ad",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:36.030722Z",
+        "end_time": "2026-12-02T16:16:36.030722Z"
+      },
+      "collection_time": "2026-12-02T16:16:36.031738Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'svc-ad' and `@timestamp` >= '2026-12-02 16:11:36' and `severity.number` >= 13 | sort - `@timestamp` | head 20 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": null,
+        "excerpt": null,
+        "message": "no WARN+ logs in window"
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-query_logs-b43ad146.json"
+    },
+    {
+      "evidence_id": "ev-query_logs-1b499750",
+      "status": "ok",
+      "source": "opensearch",
+      "service": "svc-ao",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:36.038938Z",
+        "end_time": "2026-12-02T16:16:36.038938Z"
+      },
+      "collection_time": "2026-12-02T16:16:36.040497Z",
+      "tool": "query_logs",
+      "query": "source=otel-logs-* | where resource.service.name = 'svc-ao' and `@timestamp` >= '2026-12-02 16:11:36' and `severity.number` >= 13 | sort - `@timestamp` | head 20 | fields `@timestamp`, severity, body, traceId, _id",
+      "observed_value": {
+        "value": {
+          "min_severity": "WARN",
+          "count": 10,
+          "lines": [
+            {
+              "time": "2026-12-02 16:16:20.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "c63e3192b178f0a49a74c0b530a4ad65",
+              "log_id": "9d53cf9f63dfb369477c"
+            },
+            {
+              "time": "2026-12-02 16:16:08.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "ea932914807b78937929a0059596f850",
+              "log_id": "8a5ebba2d782dabba64e"
+            },
+            {
+              "time": "2026-12-02 16:15:56.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "0470a815607e1d573fea7b569618d27f",
+              "log_id": "87d318cdad3045b0ee53"
+            },
+            {
+              "time": "2026-12-02 16:15:44.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "834f6e30a51a0c378c7c12f19e75ebcc",
+              "log_id": "772548d3d63bf13f80b1"
+            },
+            {
+              "time": "2026-12-02 16:15:32.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "84c220063221dc9c8176ad1e46f54363",
+              "log_id": "b35ece98b39dd72e6f34"
+            },
+            {
+              "time": "2026-12-02 16:15:20.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "36f5486290d2c47ed66c84e0b68cb80e",
+              "log_id": "d0a24c10be3308dda461"
+            },
+            {
+              "time": "2026-12-02 16:15:08.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "e8b7910b4b98b93421d2785296d50a93",
+              "log_id": "826fc2d8904f3609fe6e"
+            },
+            {
+              "time": "2026-12-02 16:14:56.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "bf5cdcac6fe43e4a698d101ddef523e8",
+              "log_id": "98036d1c6b977f1be71d"
+            },
+            {
+              "time": "2026-12-02 16:14:44.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "90877fd2173bc623cdb74984017288ba",
+              "log_id": "dcbfd25bca06f8c26527"
+            },
+            {
+              "time": "2026-12-02 16:14:32.498",
+              "severity": "ERROR",
+              "body": "svc-ao request failed. Invalid token.",
+              "trace_id": "b6c717fbed09caf2dad806e126205ab8",
+              "log_id": "06105cc03f87395e9187"
+            }
+          ]
+        },
+        "excerpt": "svc-ao request failed. Invalid token.",
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [
+        "0470a815607e1d573fea7b569618d27f",
+        "36f5486290d2c47ed66c84e0b68cb80e",
+        "834f6e30a51a0c378c7c12f19e75ebcc",
+        "84c220063221dc9c8176ad1e46f54363",
+        "90877fd2173bc623cdb74984017288ba",
+        "b6c717fbed09caf2dad806e126205ab8",
+        "bf5cdcac6fe43e4a698d101ddef523e8",
+        "c63e3192b178f0a49a74c0b530a4ad65",
+        "e8b7910b4b98b93421d2785296d50a93",
+        "ea932914807b78937929a0059596f850"
+      ],
+      "log_ids": [
+        "9d53cf9f63dfb369477c",
+        "8a5ebba2d782dabba64e",
+        "87d318cdad3045b0ee53",
+        "772548d3d63bf13f80b1",
+        "b35ece98b39dd72e6f34",
+        "d0a24c10be3308dda461",
+        "826fc2d8904f3609fe6e",
+        "98036d1c6b977f1be71d",
+        "dcbfd25bca06f8c26527",
+        "06105cc03f87395e9187"
+      ],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-query_logs-1b499750.json"
+    },
+    {
+      "evidence_id": "ev-service_health-4f9b622b",
+      "status": "ok",
+      "source": "derived",
+      "service": "svc-ao",
+      "event_time_window": {
+        "start_time": "2026-12-02T16:11:38.174924Z",
+        "end_time": "2026-12-02T16:16:38.174924Z"
+      },
+      "collection_time": "2026-12-02T16:16:38.229797Z",
+      "tool": "service_health",
+      "query": "request_rate, error_rate, p95_latency_ms, container_cpu, container_memory, container_memory_trend, container_uptime, container_last_seen_age_s",
+      "observed_value": {
+        "value": {
+          "summary": {
+            "request_rate": 0.3,
+            "error_rate": 0.3,
+            "p95_latency_ms": 22.0,
+            "container_cpu": 6.0,
+            "container_memory": [
+              {
+                "__name__": "container_memory_usage_total_bytes",
+                "value": 80000000.0
+              },
+              {
+                "__name__": "container_memory_percent_ratio",
+                "value": 40.0
+              }
+            ],
+            "container_memory_trend": 0.0,
+            "container_uptime": 3600.0,
+            "container_last_seen_age_s": 5.0,
+            "recently_restarted": false,
+            "stopped_reporting": false
+          }
+        },
+        "excerpt": null,
+        "message": null
+      },
+      "trace_or_log_id": null,
+      "trace_ids": [],
+      "log_ids": [],
+      "local_capture_reference": "evals\\results\\proof-20261202\\20261202-214327-llm-renamed\\SIM-leftover-plus-new\\evidence\\ev-service_health-4f9b622b.json"
+    }
+  ],
+  "diagnosis": {
+    "suspected_component": "svc-ao",
+    "suspected_cause": "svc-ao request failed with 'Invalid token.' error causing payment failures and propagating errors to checkout (svc-ad) and downstream callers (error rate 30.0%).",
+    "supporting_evidence_ids": [
+      "ev-overview-ba613eb3",
+      "ev-query_logs-1b499750",
+      "ev-search_traces-81f77f14"
+    ],
+    "conflicting_evidence_ids": [],
+    "alternatives": [
+      "also active: svc-ac - Can't access svc-ac storage (ongoing baseline error)"
+    ],
+    "uncertainty": "Why valid tokens became invalid or why requests are sending invalid tokens cannot be determined from telemetry alone.",
+    "confidence_label": "high",
+    "next_step": "Investigate why svc-ao is receiving invalid tokens (authentication / token configuration or client request issue)."
+  },
+  "proposals": [],
+  "approval": null,
+  "verification": null,
+  "limitations": [
+    "No recovery condition supplied; recovery is out of scope for CP0-CP2.",
+    "Confidence labels are model-reported (capped by evidence rules) and not statistically calibrated.",
+    "Telemetry tools are live-only; queried windows are recorded per evidence item."
+  ],
+  "remediation_outcome": null,
+  "execution_mode": null,
+  "escalation_reason": null
+}
